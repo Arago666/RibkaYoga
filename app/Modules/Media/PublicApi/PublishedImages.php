@@ -13,8 +13,8 @@ class PublishedImages
     public function file(string $token, string $assetId): array
     {
         abort_unless(Str::isUuid($assetId), 404);
-        $workspaceId = app(PublicationMediaAccess::class)->authorize($token, $assetId);
-        $asset = Asset::where('workspace_id', $workspaceId)->findOrFail($assetId);
+        app(PublicationMediaAccess::class)->authorize($token, $assetId);
+        $asset = Asset::findOrFail(strtolower($assetId));
         abort_unless(in_array($asset->mime, ['image/png', 'image/jpeg', 'image/webp'], true), 404);
         $disk = Storage::disk($asset->disk);
         abort_unless($disk->exists($asset->original_path), 404);

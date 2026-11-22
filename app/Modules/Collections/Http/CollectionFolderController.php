@@ -2,7 +2,7 @@
 
 namespace App\Modules\Collections\Http;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Collections\FolderTree;
 use App\Modules\Collections\Models\AsanaCollection;
 use App\Modules\Collections\Models\CollectionFolder;
@@ -13,25 +13,27 @@ use Illuminate\Validation\ValidationException;
 
 class CollectionFolderController
 {
-    public function __construct(private WorkspaceContext $workspace, private FolderTree $tree) {}
+    public function __construct(private CatalogWorkspace $workspace, private FolderTree $tree) {}
 
     public function index(): JsonResponse
     {
-        return response()->json(['data' => $this->tree->serialize(), 'max_depth' => FolderTree::MAX_DEPTH]);
+        return response()->json(['data' => $this->tree->serialize($this->workspace->ids($this->workspace->library())), 'max_depth' => FolderTree::MAX_DEPTH]);
     }
 
     public function store(Request $request): JsonResponse
     {
         $data = $this->validate($request, false);
-        $id = DB::transaction(function () use ($data) {
-            $this->tree->lock();
-            $parentId = $data['parent_id'] ?? null;
+        $parentId = $data['parent_id'] ?? null;
+        $workspaceId = $this->tree->requireFolder($parentId)?->workspace_id
+            ?? $this->workspace->id($this->workspace->library() === 'common' ? 'common' : 'personal');
+        $id = DB::transaction(function () use ($data, $parentId, $workspaceId) {
+            $this->tree->lock($workspaceId);
             $name = trim($data['name']);
-            $this->tree->validateParent($parentId);
-            $this->tree->validateName($name, $parentId);
+            $this->tree->validateParent($parentId, null, $workspaceId);
+            $this->tree->validateName($name, $parentId, null, $workspaceId);
 
             return CollectionFolder::create([
-                'workspace_id' => $this->workspace->id(), 'parent_id' => $parentId, 'name' => $name,
+                'workspace_id' => $workspaceId, 'parent_id' => $parentId, 'name' => $name,
                 'revision' => 1, 'created_by' => $this->workspace->userId(), 'updated_by' => $this->workspace->userId(),
             ])->id;
         });
@@ -42,14 +44,15 @@ class CollectionFolderController
     public function update(Request $request, string $id): JsonResponse
     {
         $data = $this->validate($request, true);
-        DB::transaction(function () use ($id, $data) {
-            $this->tree->lock();
-            $folder = $this->find($id);
+        $workspaceId = $this->find($id)->workspace_id;
+        DB::transaction(function () use ($id, $data, $workspaceId) {
+            $this->tree->lock($workspaceId);
+            $folder = $this->find($id, true);
             $this->checkRevision($folder, $data['expected_revision']);
             $parentId = array_key_exists('parent_id', $data) ? $data['parent_id'] : $folder->parent_id;
             $name = trim($data['name'] ?? $folder->name);
             $this->tree->validateParent($parentId, $folder);
-            $this->tree->validateName($name, $parentId, $id);
+            $this->tree->validateName($name, $parentId, $id, $workspaceId);
             $folder->forceFill([
                 'name' => $name, 'parent_id' => $parentId, 'revision' => $folder->revision + 1,
                 'updated_by' => $this->workspace->userId(),
@@ -62,12 +65,13 @@ class CollectionFolderController
     public function destroy(Request $request, string $id): JsonResponse
     {
         $data = $request->validate(['expected_revision' => ['required', 'integer', 'min:1']]);
-        DB::transaction(function () use ($id, $data) {
-            $this->tree->lock();
-            $folder = $this->find($id);
+        $workspaceId = $this->find($id)->workspace_id;
+        DB::transaction(function () use ($id, $data, $workspaceId) {
+            $this->tree->lock($workspaceId);
+            $folder = $this->find($id, true);
             $this->checkRevision($folder, $data['expected_revision']);
-            if (CollectionFolder::where('workspace_id', $this->workspace->id())->where('parent_id', $id)->exists()
-                || AsanaCollection::where('workspace_id', $this->workspace->id())->where('folder_id', $id)->exists()) {
+            if (CollectionFolder::where('workspace_id', $workspaceId)->where('parent_id', $id)->exists()
+                || AsanaCollection::where('workspace_id', $workspaceId)->where('folder_id', $id)->exists()) {
                 throw ValidationException::withMessages(['folder' => 'Сначала переместите подборки и подпапки. Удалить можно только пустую папку; архивные подборки тоже учитываются.']);
             }
             $folder->delete();
@@ -76,9 +80,11 @@ class CollectionFolderController
         return response()->json(['data' => null]);
     }
 
-    private function find(string $id): CollectionFolder
+    private function find(string $id, bool $lock = false): CollectionFolder
     {
-        return CollectionFolder::where('workspace_id', $this->workspace->id())->lockForUpdate()->findOrFail($id);
+        $query = CollectionFolder::whereIn('workspace_id', $this->workspace->ids());
+
+        return ($lock ? $query->lockForUpdate() : $query)->findOrFail($id);
     }
 
     private function checkRevision(CollectionFolder $folder, int $revision): void

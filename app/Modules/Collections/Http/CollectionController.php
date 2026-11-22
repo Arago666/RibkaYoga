@@ -2,7 +2,7 @@
 
 namespace App\Modules\Collections\Http;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Catalog\PublicApi\AsanaReader;
 use App\Modules\Collections\FolderTree;
 use App\Modules\Collections\Models\AsanaCollection;
@@ -16,7 +16,7 @@ use Illuminate\Validation\ValidationException;
 
 class CollectionController
 {
-    public function __construct(private WorkspaceContext $workspace, private AsanaReader $asanas, private FolderTree $folders, private CollectionMembership $membership) {}
+    public function __construct(private CatalogWorkspace $workspace, private AsanaReader $asanas, private FolderTree $folders, private CollectionMembership $membership) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -25,7 +25,13 @@ class CollectionController
             'page' => ['nullable', 'integer', 'min:1'], 'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
             'folder_id' => ['nullable', 'string', 'max:40'], 'include_descendants' => ['nullable', 'boolean'],
         ]);
-        $query = AsanaCollection::where('workspace_id', $this->workspace->id());
+        $scopes = $this->workspace->ids($this->workspace->library());
+        $exact = $request->query('workspace_id');
+        if ($exact !== null) {
+            abort_unless(in_array($exact, $scopes, true), 404);
+            $scopes = [$exact];
+        }
+        $query = AsanaCollection::whereIn('workspace_id', $scopes);
         match ($input['archive'] ?? 'active') {
             'archived' => $query->whereNotNull('archived_at'), 'all' => null, default => $query->whereNull('archived_at'),
         };
@@ -58,12 +64,16 @@ class CollectionController
     public function store(Request $request): JsonResponse
     {
         $data = $this->validate($request, false);
-        $collection = DB::transaction(function () use ($data) {
-            $this->folders->lock();
-            $this->folders->requireFolder($data['folder_id'] ?? null);
-            $this->asanas->findMany($data['asana_ids'] ?? []);
+        $parent = $this->folders->requireFolder($data['folder_id'] ?? null);
+        $workspaceId = $request->query('workspace_id') ?? $parent?->workspace_id
+            ?? $this->workspace->id($this->workspace->library() === 'common' ? 'common' : 'personal');
+        abort_unless(is_string($workspaceId) && in_array($workspaceId, $this->workspace->ids(), true), 404);
+        $collection = DB::transaction(function () use ($data, $workspaceId) {
+            $this->folders->lock($workspaceId);
+            $this->folders->requireFolder($data['folder_id'] ?? null, $workspaceId);
+            $this->asanas->findMany($data['asana_ids'] ?? [], false, $workspaceId === $this->workspace->commonId() ? $workspaceId : null);
             $collection = AsanaCollection::create([
-                'workspace_id' => $this->workspace->id(), 'name' => $data['name'], 'description' => $data['description'] ?? null,
+                'workspace_id' => $workspaceId, 'name' => $data['name'], 'description' => $data['description'] ?? null,
                 'revision' => 1, 'created_by' => $this->workspace->userId(), 'updated_by' => $this->workspace->userId(),
                 'folder_id' => $data['folder_id'] ?? null,
             ]);
@@ -78,21 +88,23 @@ class CollectionController
     public function update(Request $request, string $id): JsonResponse
     {
         $data = $this->validate($request, true);
-        $collection = DB::transaction(function () use ($id, $data) {
-            $this->folders->lock();
+        $workspaceId = $this->find($id)->workspace_id;
+        $collection = DB::transaction(function () use ($id, $data, $workspaceId) {
+            $this->folders->lock($workspaceId);
             if (array_key_exists('folder_id', $data)) {
-                $this->folders->requireFolder($data['folder_id']);
+                $this->folders->requireFolder($data['folder_id'], $workspaceId);
             }
             $collection = $this->find($id, true);
             $this->checkRevision($collection, $data['expected_revision']);
             if (array_key_exists('asana_ids', $data)) {
-                $cards = $this->asanas->findMany($data['asana_ids'], true);
                 $existing = $collection->items()->pluck('asana_id')->all();
+                $added = array_values(array_diff($data['asana_ids'], $existing));
+                $cards = $this->asanas->findMany($added, true, $workspaceId === $this->workspace->commonId() ? $workspaceId : null);
                 if (! $collection->archived_at) {
-                    $this->membership->assertCanRemove($id, array_values(array_diff($existing, $data['asana_ids'])));
+                    $this->membership->assertCanRemove($id, array_values(array_diff($existing, $data['asana_ids'])), $workspaceId);
                 }
                 foreach ($cards as $card) {
-                    if ($card['archived_at'] && ! in_array($card['id'], $existing, true)) {
+                    if ($card['archived_at']) {
                         throw ValidationException::withMessages(['asana_ids' => 'Сначала восстановите архивную асану, чтобы добавить её в подборку.']);
                     }
                 }
@@ -124,12 +136,13 @@ class CollectionController
     private function setArchived(Request $request, string $id, bool $archived): JsonResponse
     {
         $data = $request->validate(['expected_revision' => ['required', 'integer', 'min:1']]);
-        $collection = DB::transaction(function () use ($id, $data, $archived) {
-            $this->folders->lock();
+        $workspaceId = $this->find($id)->workspace_id;
+        $collection = DB::transaction(function () use ($id, $data, $archived, $workspaceId) {
+            $this->folders->lock($workspaceId);
             $collection = $this->find($id, true);
             $this->checkRevision($collection, $data['expected_revision']);
             if ($archived && ! $collection->archived_at) {
-                $this->membership->assertCanRemove($id, $collection->items()->pluck('asana_id')->all());
+                $this->membership->assertCanRemove($id, $collection->items()->pluck('asana_id')->all(), $workspaceId);
             }
             $collection->forceFill(['archived_at' => $archived ? now() : null, 'revision' => $collection->revision + 1, 'updated_by' => $this->workspace->userId()])->save();
 
@@ -141,13 +154,18 @@ class CollectionController
 
     private function validate(Request $request, bool $update): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'name' => [$update ? 'sometimes' : 'required', 'required', 'string', 'max:160'],
             'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
             'folder_id' => ['sometimes', 'nullable', 'uuid'],
             'asana_ids' => ['sometimes', 'array', 'list', 'max:500'], 'asana_ids.*' => ['uuid', 'distinct:ignore_case'],
             'expected_revision' => [$update ? 'required' : 'sometimes', 'integer', 'min:1'],
         ]);
+        if (isset($data['asana_ids'])) {
+            $data['asana_ids'] = array_map('strtolower', $data['asana_ids']);
+        }
+
+        return $data;
     }
 
     private function setItems(AsanaCollection $collection, array $ids): void
@@ -163,7 +181,7 @@ class CollectionController
 
     private function find(string $id, bool $lock = false): AsanaCollection
     {
-        $query = AsanaCollection::where('workspace_id', $this->workspace->id());
+        $query = AsanaCollection::whereIn('workspace_id', $this->workspace->ids());
 
         return ($lock ? $query->lockForUpdate() : $query)->findOrFail($id);
     }
@@ -177,17 +195,27 @@ class CollectionController
     {
         $collections->loadMissing('items');
         $ids = $collections->flatMap(fn ($collection) => $collection->items->pluck('asana_id'))->unique()->values()->all();
-        $asanas = $this->asanas->findMany($ids, true);
+        $asanas = $this->asanas->findAvailableForHistory($ids);
         $folders = $this->folders->folders();
+        $commonId = $this->workspace->commonId();
+        $admin = $commonId !== null && $this->workspace->isAdmin();
 
-        return $collections->map(fn ($collection) => [
-            'id' => $collection->id, 'name' => $collection->name, 'description' => $collection->description,
-            'folder_id' => $collection->folder_id, 'folder_path' => $this->folders->path($collection->folder_id, $folders),
-            'revision' => $collection->revision, 'archived_at' => $collection->archived_at?->toISOString(),
-            'updated_at' => $collection->updated_at?->toISOString(),
-            'asana_ids' => $collection->items->pluck('asana_id')->all(),
-            'items' => $collection->items->map(fn ($item) => $asanas[$item->asana_id])->all(),
-        ])->all();
+        return $collections->map(function ($collection) use ($asanas, $folders, $commonId, $admin) {
+            $common = $collection->workspace_id === $commonId;
+            $items = $collection->items->map(fn ($item) => $asanas[$item->asana_id] ?? null)
+                ->filter(fn ($card) => $card && (! $common || $card['workspace_id'] === $commonId))->values();
+
+            return [
+                'id' => $collection->id, 'name' => $collection->name, 'description' => $collection->description,
+                'workspace_id' => $collection->workspace_id, 'library' => $common ? 'common' : 'personal',
+                'can_edit' => ! $common || $admin,
+                'folder_id' => $collection->folder_id, 'folder_path' => $this->folders->path($collection->folder_id, $folders),
+                'revision' => $collection->revision, 'archived_at' => $collection->archived_at?->toISOString(),
+                'updated_at' => $collection->updated_at?->toISOString(),
+                'asana_ids' => $items->pluck('id')->all(),
+                'items' => $items->all(),
+            ];
+        })->all();
     }
 
     private function response(AsanaCollection $collection, int $status = 200): JsonResponse

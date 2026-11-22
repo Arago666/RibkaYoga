@@ -18,7 +18,7 @@ class FigureComparisonController
     {
         $manifest = $this->readManifest();
 
-        return response()->json(['available' => ($manifest['workspace_id'] ?? null) === $this->workspace->id()]);
+        return response()->json(['available' => $this->workspace->isOwner() && ($manifest['workspace_id'] ?? null) === $this->workspace->id()]);
     }
 
     public function show(): Response
@@ -68,7 +68,7 @@ class FigureComparisonController
     private function authorizedManifest(): array
     {
         $manifest = $this->readManifest();
-        abort_unless(($manifest['workspace_id'] ?? null) === $this->workspace->id(), 404);
+        abort_unless($this->workspace->isOwner() && ($manifest['workspace_id'] ?? null) === $this->workspace->id(), 404);
 
         return $manifest;
     }

@@ -35,7 +35,7 @@ class MesocycleEditor
         $data = (array) $record;
         $data['revision'] = (int) $record->revision;
         $data['cloud_asana_ids'] = json_decode($record->cloud_asana_ids, true) ?: [];
-        $data['cloud_asanas'] = $data['cloud_asana_ids'] ? array_values($this->asanas->findMany($data['cloud_asana_ids'], true)) : [];
+        $data['cloud_asanas'] = $data['cloud_asana_ids'] ? array_values($this->asanas->findAvailableForHistory($data['cloud_asana_ids'])) : [];
         $data['weeks'] = DB::table('practice_mesocycle_weeks')->where('mesocycle_id', $record->id)->orderBy('position')->get()->map(function ($week) use ($includeDocuments) {
             $position = ['id' => $week->id, 'position' => (int) $week->position, 'title' => $week->title, 'document_id' => $week->document_id];
             if ($includeDocuments) {
@@ -86,8 +86,9 @@ class MesocycleEditor
             if (array_key_exists('cloud_asana_ids', $input)) {
                 $ids = array_map('strtolower', $input['cloud_asana_ids']);
                 $previous = json_decode($record->cloud_asana_ids, true) ?: [];
-                foreach ($this->asanas->findMany($ids, true) as $card) {
-                    if ($card['archived_at'] && ! in_array($card['id'], $previous, true)) {
+                $newIds = array_values(array_diff($ids, $previous));
+                foreach ($this->asanas->findMany($newIds, true) as $card) {
+                    if ($card['archived_at']) {
                         throw ValidationException::withMessages(['cloud_asana_ids' => 'Нельзя добавить архивную асану в облако.']);
                     }
                 }

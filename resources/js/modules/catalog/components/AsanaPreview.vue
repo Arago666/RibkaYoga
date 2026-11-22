@@ -5,9 +5,10 @@ import Modal from '@/shared/Modal.vue';
 import { relationLabels, errorText, type Asana, type LibraryImageStyle } from '../types';
 import { api } from '@/shared/api';
 import AddToCollectionDialog from '../../collections/components/AddToCollectionDialog.vue';
-const props = withDefaults(defineProps<{ card: Asana | null; imageStyle?: LibraryImageStyle }>(), {
-  imageStyle: 'original',
-});
+const props = withDefaults(
+  defineProps<{ card: Asana | null; imageStyle?: LibraryImageStyle; canAddToCollection?: boolean }>(),
+  { imageStyle: 'original', canAddToCollection: true },
+);
 const emit = defineEmits<{
   close: [];
   related: [card: Asana];
@@ -119,13 +120,19 @@ async function duplicate() {
         ><button v-if="!detail.archived_at" type="button" class="btn btn-primary" @click="insert">
           Добавить в практику</button
         ><button
-          v-if="!detail.archived_at"
+          v-if="canAddToCollection && !detail.archived_at"
           type="button"
           class="btn btn-secondary"
           @click="collectionOpen = true"
         >
           Добавить в подборку</button
-        ><button type="button" class="btn btn-secondary" :disabled="busy || loading" @click="duplicate">
+        ><button
+          v-if="detail.can_edit !== false"
+          type="button"
+          class="btn btn-secondary"
+          :disabled="busy || loading"
+          @click="duplicate"
+        >
           Создать свой вариант
         </button>
       </div>
@@ -228,6 +235,7 @@ async function duplicate() {
     </template>
   </Modal>
   <AddToCollectionDialog
+    library="personal"
     :open="collectionOpen"
     :asana-ids="detail ? [detail.id] : []"
     @close="collectionOpen = false"

@@ -477,7 +477,8 @@ class PracticeEditor
     public function resolveCards(array $asanaIds, array $variantIds = [], array $illustration = ['style' => 'original', 'character' => 'neutral']): array
     {
         return DB::transaction(function () use ($asanaIds) {
-            $asanas = $this->asanas->findMany($asanaIds);
+            // Saved cycle clouds and drafts can still select a former starter card by its exact ID.
+            $asanas = $this->asanas->findAvailableForHistory($asanaIds);
             $result = [];
             foreach ($asanaIds as $id) {
                 $asana = $asanas[$id] ?? null;
@@ -544,8 +545,10 @@ class PracticeEditor
             $this->assertEditable($document);
             $changes = array_filter($this->snapshotChanges($id), fn ($change) => in_array($change['source_asana_id'], $sourceIds, true));
             $expected = array_column($expectedAsanaRevisions, 'revision', 'asana_id');
-            foreach ($this->asanas->findMany($sourceIds, true) as $card) {
-                if ($card['archived_at'] || ($expected[$card['id']] ?? null) !== (int) $card['revision']) {
+            $selectedCards = $this->asanas->findAvailableForHistory($sourceIds);
+            foreach ($sourceIds as $sourceId) {
+                $card = $selectedCards[$sourceId] ?? null;
+                if (! $card || $card['archived_at'] || ($expected[$card['id']] ?? null) !== (int) $card['revision']) {
                     throw new HttpResponseException(response()->json(['message' => 'Карточка в библиотеке изменилась после предпросмотра. Закройте окно и проверьте изменения ещё раз.'], 409));
                 }
             }
@@ -578,7 +581,7 @@ class PracticeEditor
             ->where('practice_blocks.document_id', $id)->whereNotNull('practice_cells.card_snapshot_id')->pluck('practice_cells.card_snapshot_id')->unique()->all();
         $snapshots = $this->owned('practice_card_snapshots')->whereIn('id', $snapshotIds)->whereNotNull('source_asana_id')->get();
         $ids = $snapshots->pluck('source_asana_id')->unique()->all();
-        $cards = $this->asanas->findMany($ids, true);
+        $cards = $this->asanas->findAvailableForHistory($ids);
         $images = $this->assets->getMany($snapshots->pluck('image_asset_id')->unique()->all());
         $changes = [];
         foreach ($snapshots as $snapshot) {

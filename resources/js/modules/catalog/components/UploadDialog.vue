@@ -5,7 +5,7 @@ import { Upload, CheckCircle2, AlertCircle, X, LoaderCircle, ChevronDown, Chevro
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
 import { uid } from '@/shared/uuid';
-import { errorText, type Category, type AsanaRelation } from '../types';
+import { errorText, type Category, type AsanaRelation, type AsanaLibrary } from '../types';
 import {
   emptyAssignments,
   emptyReference,
@@ -17,7 +17,7 @@ import RelationsEditor from './RelationsEditor.vue';
 import type { DrawingDocument } from '../drawing';
 import AsanaFields from './AsanaFields.vue';
 import CollectionChoices from './CollectionChoices.vue';
-const props = defineProps<{ open: boolean; categories: Category[] }>();
+const props = defineProps<{ open: boolean; categories: Category[]; library?: AsanaLibrary }>();
 const emit = defineEmits<{ close: []; uploaded: [] }>();
 // Массовая загрузка временно скрыта по запросу владельца.
 const batchUploadEnabled = false;
@@ -188,7 +188,7 @@ async function upload() {
       data.set('category_ids', JSON.stringify(item.categoryIds));
       data.set('collection_ids', JSON.stringify(item.collectionIds));
       try {
-        await api('/api/asanas', { method: 'POST', body: data });
+        await api(`/api/asanas?library=${props.library || 'personal'}`, { method: 'POST', body: data });
         if (item.drawing) fieldRefs.get(item.id)?.saved();
         item.drawingDirty = false;
         item.state = 'done';
@@ -305,6 +305,7 @@ onBeforeUnmount(() => {
         </div>
         <div v-if="item.error" class="error-banner" role="alert">{{ item.error }}</div>
         <AsanaFields
+          :library="library"
           :ref="(component) => setFields(item.id, component)"
           v-show="items.length === 1 || item.expanded"
           :id="`upload-fields-${item.id}`"
@@ -324,8 +325,14 @@ onBeforeUnmount(() => {
           @image="(file, drawing) => replaceImage(item, file, drawing)"
           @dirty="item.drawingDirty = $event"
         />
-        <RelationsEditor v-model="item.relations" asana-id="" :disabled="busy || item.state === 'done'" />
+        <RelationsEditor
+          v-model="item.relations"
+          asana-id=""
+          :library="library"
+          :disabled="busy || item.state === 'done'"
+        />
         <CollectionChoices
+          :library="library"
           v-model="item.collectionIds"
           :open="open"
           :disabled="busy || item.state === 'done'"

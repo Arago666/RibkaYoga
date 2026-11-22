@@ -55,19 +55,23 @@ defineEmits<{
     <div v-if="actions" class="card-menu">
       <ActionMenu :label="`Действия: ${accessibleName}`">
         <template v-if="!card.archived_at">
-          <button @click="$emit('category', card)">Добавить в категорию</button>
-          <button @click="$emit('collection', card)">Добавить в подборку</button>
-          <button @click="$emit('edit', card)">Редактировать</button>
-          <button @click="$emit('duplicate', card)">Дублировать</button>
+          <button v-if="card.can_edit !== false" @click="$emit('category', card)">
+            Добавить в категорию
+          </button>
+          <button v-if="card.can_edit !== false" @click="$emit('collection', card)">
+            Добавить в подборку
+          </button>
+          <button v-if="card.can_edit !== false" @click="$emit('edit', card)">Редактировать</button>
+          <button v-if="card.can_edit !== false" @click="$emit('duplicate', card)">Дублировать</button>
           <button :disabled="favoriteBusy" @click="favorite(card)">
             {{ card.favorite ? 'Убрать из избранного' : 'В избранное' }}
           </button>
-          <button v-if="selectable" @click="$emit('select', card)">
+          <button v-if="selectable && card.can_edit !== false" @click="$emit('select', card)">
             {{ selected ? 'Снять выбор' : 'Выбрать для нескольких действий' }}
           </button>
-          <button @click="$emit('archive', card)">Удалить в архив</button>
+          <button v-if="card.can_edit !== false" @click="$emit('archive', card)">Удалить в архив</button>
         </template>
-        <button v-else @click="$emit('restore', card)">Восстановить</button>
+        <button v-else-if="card.can_edit !== false" @click="$emit('restore', card)">Восстановить</button>
       </ActionMenu>
     </div>
     <button

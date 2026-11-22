@@ -1,25 +1,34 @@
 <script setup lang="ts">
 import AppSelect from '@/shared/AppSelect.vue';
-import { onMounted, reactive, ref, watch } from 'vue';
+import { reactive, ref, watch } from 'vue';
 import { Info, ListOrdered, Package, FileCheck } from '@lucide/vue';
 import { api } from '@/shared/api';
-import { errorText } from '../types';
+import { errorText, libraryQuery, type AsanaLibrary } from '../types';
 import { type FacetAssignments, type FacetDictionary, type ReferenceFields } from '../facets';
 import FacetChoices from './FacetChoices.vue';
 const reference = defineModel<ReferenceFields>('reference', { required: true });
 const assignments = defineModel<FacetAssignments>('assignments', { required: true });
-defineProps<{ disabled?: boolean; prefix: string }>();
+const props = defineProps<{
+  disabled?: boolean;
+  prefix: string;
+  library?: AsanaLibrary;
+  workspaceId?: string;
+}>();
 const dictionary = ref<FacetDictionary>({ effect: [], anatomy: [], position: [], difficulty: [] }),
   error = ref('');
 async function load() {
   try {
-    dictionary.value = (await api<{ facets: FacetDictionary }>('/api/categories')).facets;
+    dictionary.value = (
+      await api<{ facets: FacetDictionary }>(
+        `/api/categories?${libraryQuery(props.library, props.workspaceId)}`,
+      )
+    ).facets;
     error.value = '';
   } catch (failure) {
     error.value = errorText(failure);
   }
 }
-onMounted(load);
+watch(() => [props.library, props.workspaceId], load, { immediate: true });
 const lineFields = ['steps', 'teacher_cues', 'benefits', 'equipment', 'precautions', 'adaptations'] as const;
 type LineField = (typeof lineFields)[number];
 const lineDrafts = reactive<Record<LineField, string>>({

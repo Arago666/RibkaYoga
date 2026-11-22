@@ -184,9 +184,9 @@ class ImportAsanas extends Command
                 $asset = $assets->store(new UploadedFile($path, basename($path), null, UPLOAD_ERR_OK, true));
                 DB::transaction(function () use ($item, $manifest, $workspace, $asset, $collections, $facets) {
                     // Collection locks precede card creation, matching interactive uploads.
-                    $collections->lockWorkspace();
+                    $collections->lockWorkspace($workspace->id());
                     $collectionId = isset($manifest['collection_name'])
-                        ? $collections->importCollection($manifest['collection_name']) : $collections->starterCollection();
+                        ? $collections->importCollection($manifest['collection_name'], $workspace->id()) : $collections->starterCollection($workspace->id());
                     $facets->ensure($workspace->id());
                     $assignments = $this->facetAssignments($item['facet_keys'] ?? [], $workspace->id(), $facets);
                     $name = trim($item['name']);
@@ -210,7 +210,7 @@ class ImportAsanas extends Command
                     if ($asana->classification_status === 'reviewed' && count(array_filter($assignments)) !== count(Facets::DIMENSIONS)) {
                         $asana->forceFill(['classification_status' => 'partial'])->save();
                     }
-                    $collections->addAsana($asana->id, [$collectionId]);
+                    $collections->addAsana($asana->id, [$collectionId], $workspace->id());
                 });
                 $created++;
                 $this->line('Добавлено: '.$item['name']);

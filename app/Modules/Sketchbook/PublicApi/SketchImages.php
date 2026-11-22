@@ -12,8 +12,8 @@ class SketchImages
 
     public function authorize(array $assetIds): void
     {
-        $owners = DB::table('sketchbook_image_owners')->where('workspace_id', $this->workspace->id())
-            ->whereIn('image_asset_id', $assetIds)->get(['image_asset_id', 'user_id'])->groupBy('image_asset_id');
+        $owners = DB::table('sketchbook_image_owners')->whereIn('image_asset_id', $assetIds)
+            ->get(['image_asset_id', 'user_id'])->groupBy('image_asset_id');
         foreach ($owners as $pages) {
             abort_unless($pages->contains(fn ($page) => (int) $page->user_id === $this->workspace->userId()), 404);
         }

@@ -2,11 +2,15 @@
 import PageHeading from '@/shared/PageHeading.vue';
 import { onMounted, ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { UserRound, CreditCard, Shield, Save, Send } from '@lucide/vue';
+import { UserRound, CreditCard, Shield, Save, Send, Link2 } from '@lucide/vue';
 import AppShell from '@/shared/AppShell.vue';
 import { api } from '@/shared/api';
 import { errorText } from '@/modules/catalog/types';
 import { localDate, subscriptionStatuses, type Subscription } from '../types';
+interface CatalogLinkData {
+  mode: 'telegram' | 'website' | null;
+  link: { id: number; partner: string } | null;
+}
 interface AccountData {
   user: {
     id: number;
@@ -24,6 +28,7 @@ interface AccountData {
   own_asanas: number;
   plans: Record<string, { name: string; limits: Record<string, number | null> }>;
   telegram_login: { connected: boolean; password_enabled: boolean };
+  catalog_link: CatalogLinkData;
 }
 const account = ref<AccountData | null>(null);
 const error = ref(''),
@@ -43,6 +48,11 @@ const form = useForm({
   profile_password: '',
 });
 const password = ref({ current_password: '', password: '', password_confirmation: '' });
+const catalogCode = ref(''),
+  issuedCode = ref(''),
+  catalogBusy = ref(false),
+  catalogError = ref(''),
+  catalogStatus = ref('');
 async function load() {
   loading.value = true;
   error.value = '';
@@ -114,6 +124,43 @@ async function cancelRenewal() {
     error.value = errorText(failure);
   } finally {
     busy.value = false;
+  }
+}
+async function updateCatalogLink(action: 'issue' | 'redeem' | 'revoke') {
+  if (!account.value || catalogBusy.value) return;
+  const path = '/api/account/catalog-link';
+  const link = account.value.catalog_link.link;
+  catalogError.value = catalogStatus.value = '';
+  catalogBusy.value = true;
+  try {
+    if (action === 'issue') {
+      const result = await api<{ code: string }>(`${path}/code`, { method: 'POST' });
+      issuedCode.value = result.code;
+    } else if (action === 'redeem') {
+      account.value.catalog_link = await api<CatalogLinkData>(path, {
+        method: 'POST',
+        body: JSON.stringify({ code: catalogCode.value.trim() }),
+      });
+      catalogCode.value = '';
+      catalogStatus.value = 'Личный каталог подключён.';
+    } else if (link) {
+      account.value.catalog_link = await api<CatalogLinkData>(`${path}/${link.id}`, { method: 'DELETE' });
+      issuedCode.value = '';
+      catalogStatus.value = 'Связь каталогов отключена.';
+    }
+  } catch (failure) {
+    catalogError.value = errorText(failure);
+  } finally {
+    catalogBusy.value = false;
+  }
+}
+async function copyCatalogCode() {
+  catalogStatus.value = '';
+  try {
+    await navigator.clipboard.writeText(issuedCode.value);
+    catalogStatus.value = 'Код скопирован.';
+  } catch {
+    catalogStatus.value = 'Выделите код и скопируйте его вручную.';
   }
 }
 onMounted(load);
@@ -224,6 +271,68 @@ onMounted(load);
         </form>
       </section>
       <div class="account-column">
+        <section v-if="account.catalog_link.mode" class="card account-card catalog-link-card">
+          <h2><Link2 :size="20" />Личный каталог на сайте и в Telegram</h2>
+          <template v-if="account.catalog_link.link">
+            <p>
+              {{ account.catalog_link.mode === 'telegram' ? 'Каталог сайта' : 'Кабинет Telegram' }}
+              «{{ account.catalog_link.link.partner }}» подключён. Личные асаны обоих кабинетов доступны для
+              редактирования в разделе «Мои» на сайте и в Mini App.
+            </p>
+            <button
+              type="button"
+              class="btn btn-secondary catalog-link-action"
+              :disabled="catalogBusy"
+              @click="updateCatalogLink('revoke')"
+            >
+              Отключить связь
+            </button>
+          </template>
+          <template v-else-if="account.catalog_link.mode === 'telegram'">
+            <p>Получите код и введите его в личном кабинете на сайте. Код действует 10 минут.</p>
+            <button
+              type="button"
+              class="btn btn-secondary catalog-link-action"
+              :disabled="catalogBusy"
+              @click="updateCatalogLink('issue')"
+            >
+              {{ issuedCode ? 'Получить новый код' : 'Получить код' }}
+            </button>
+            <div v-if="issuedCode" class="catalog-code">
+              <label class="field">
+                <span class="label">Код подключения</span>
+                <input class="input" :value="issuedCode" readonly />
+              </label>
+              <button type="button" class="btn btn-secondary" @click="copyCatalogCode">Скопировать</button>
+            </div>
+          </template>
+          <template v-else>
+            <p>
+              Введите код из своего кабинета в Mini App. После подключения вы сможете редактировать личные
+              асаны обоих кабинетов в разделе «Мои».
+            </p>
+            <form class="profile-form" @submit.prevent="updateCatalogLink('redeem')">
+              <label class="field">
+                <span class="label">Код из Mini App</span>
+                <input
+                  v-model.trim="catalogCode"
+                  class="input"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  :spellcheck="false"
+                  minlength="24"
+                  maxlength="24"
+                  required
+                />
+              </label>
+              <button class="btn btn-secondary catalog-link-action" :disabled="catalogBusy">
+                Подключить каталог
+              </button>
+            </form>
+          </template>
+          <p v-if="catalogError" class="field-error" role="alert">{{ catalogError }}</p>
+          <p v-if="catalogStatus" class="muted" role="status">{{ catalogStatus }}</p>
+        </section>
         <section v-if="account.telegram_login.connected" class="card account-card">
           <h2><Send :size="20" />Telegram</h2>
           <p>В Mini App вы автоматически входите в этот отдельный кабинет через свой Telegram.</p>
@@ -366,6 +475,28 @@ p {
 .profile-form {
   display: grid;
   gap: 16px;
+}
+.catalog-link-card p {
+  overflow-wrap: anywhere;
+}
+.catalog-link-action {
+  justify-self: start;
+}
+.catalog-code {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.catalog-code .field {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+.catalog-code input {
+  min-width: 0;
+  width: 100%;
+  font-family: monospace;
 }
 .avatar-field {
   display: flex;

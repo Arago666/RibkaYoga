@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppSelect from '@/shared/AppSelect.vue';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { SlidersHorizontal } from '@lucide/vue';
 import type { Category } from '../types';
 import Modal from '@/shared/Modal.vue';
@@ -39,15 +39,20 @@ const dictionary = ref<FacetDictionary>({ effect: [], anatomy: [], position: [],
 const draftDictionary = ref<FacetDictionary>({ effect: [], anatomy: [], position: [], difficulty: [] });
 const categories = ref<Category[]>([]),
   categoryError = ref('');
+let categorySequence = 0;
 async function loadCategories() {
+  const version = ++categorySequence;
   categoryError.value = '';
   try {
-    categories.value = (await api<{ data: Category[] }>('/api/categories')).data;
+    const { data } = await api<{ data: Category[] }>(
+      `/api/categories?${new URLSearchParams({ library: props.context.library || 'all' })}`,
+    );
+    if (version === categorySequence) categories.value = data;
   } catch (e) {
-    categoryError.value = errorText(e);
+    if (version === categorySequence) categoryError.value = errorText(e);
   }
 }
-onMounted(loadCategories);
+watch(() => props.context.library, loadCategories, { immediate: true });
 const selected = computed(() =>
   dimensions.flatMap((d) => (dictionary.value[d] || []).filter((v) => model.value[d].includes(v.id))),
 );
@@ -107,6 +112,7 @@ watch(
 );
 onBeforeUnmount(() => {
   sequence++;
+  categorySequence++;
   clearTimeout(timer);
 });
 </script>

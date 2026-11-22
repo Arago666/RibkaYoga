@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import { errorText, type Asana, type Category, type AsanaRelation } from '../types';
+import { errorText, libraryQuery, type Asana, type Category, type AsanaRelation } from '../types';
 import { emptyAssignments, emptyReference, referenceFromCard, appendReference } from '../facets';
 import type { DrawingDocument } from '../drawing';
 import AsanaFields from './AsanaFields.vue';
@@ -26,6 +26,7 @@ const busy = ref(false);
 const preparing = ref(false);
 const loading = ref(false);
 const currentCard = ref<Asana | null>(null);
+const formCategories = ref<Category[]>([]);
 const fields = ref<InstanceType<typeof AsanaFields> | null>(null);
 const drawingDirty = ref(false);
 const baseline = ref('');
@@ -83,6 +84,7 @@ watch(
     const version = ++loadVersion;
     clearReplacement();
     currentCard.value = card;
+    formCategories.value = props.categories;
     drawingDirty.value = false;
     error.value = '';
     loading.value = false;
@@ -103,6 +105,12 @@ watch(
     try {
       const response = await api<{ data: Asana }>(`/api/asanas/${card.id}`);
       if (version === loadVersion) populate(response.data);
+      if (response.data.workspace_id) {
+        const result = await api<{ data: Category[] }>(
+          `/api/categories?${libraryQuery(response.data.library, response.data.workspace_id)}`,
+        );
+        if (version === loadVersion) formCategories.value = result.data;
+      }
     } catch (failure) {
       if (version === loadVersion) {
         currentCard.value = null;
@@ -191,6 +199,8 @@ onBeforeUnmount(clearReplacement);
         </button>
       </div>
       <AsanaFields
+        :library="currentCard?.library || card?.library"
+        :workspace-id="currentCard?.workspace_id"
         :key="card?.id"
         ref="fields"
         v-model:reference="reference"
@@ -199,7 +209,7 @@ onBeforeUnmount(clearReplacement);
         v-model:aliases="aliases"
         v-model:category-ids="categoryIds"
         prefix="asana-edit"
-        :categories="categories"
+        :categories="formCategories"
         :disabled="busy || loading || !currentCard"
         :image-url="replacementUrl || currentCard?.image_url || currentCard?.thumbnail_url || ''"
         :image-name="replacement?.name"
@@ -224,11 +234,14 @@ onBeforeUnmount(clearReplacement);
         </template>
       </AsanaFields>
       <CollectionChoices
+        :library="currentCard?.library || card?.library"
+        :workspace-id="currentCard?.workspace_id"
         v-model="collectionIds"
         :open="Boolean(card)"
         :disabled="busy || loading || !currentCard"
       />
       <RelationsEditor
+        :library="currentCard?.library || card?.library"
         v-if="card"
         v-model="relations"
         :asana-id="card.id"

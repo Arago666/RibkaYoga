@@ -6,6 +6,10 @@ export interface Category {
   system_key?: string | null;
 }
 export type LibraryImageStyle = 'original' | 'volume';
+export type AsanaLibrary = 'common' | 'personal';
+export function libraryQuery(library: AsanaLibrary | 'all' = 'personal', workspaceId?: string): string {
+  return new URLSearchParams({ library, ...(workspaceId ? { workspace_id: workspaceId } : {}) }).toString();
+}
 export interface AsanaDisplayImage {
   image_url: string;
   thumbnail_url: string;
@@ -13,6 +17,9 @@ export interface AsanaDisplayImage {
   available: boolean;
 }
 export interface Asana {
+  library?: AsanaLibrary;
+  can_edit?: boolean;
+  workspace_id?: string;
   pose_source?: import('./pose/scene').PoseSource | null;
   illustration_variant_id?: string | null;
   id: string;

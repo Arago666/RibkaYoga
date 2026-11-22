@@ -3,10 +3,10 @@ import AppSelect from '@/shared/AppSelect.vue';
 import { ref, watch } from 'vue';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import { errorText, type Collection, type Page } from '../../catalog/types';
+import { errorText, libraryQuery, type AsanaLibrary, type Collection, type Page } from '../../catalog/types';
 import type { CollectionFolder } from '../types';
 import CollectionFolderSelect from './CollectionFolderSelect.vue';
-const props = defineProps<{ open: boolean; asanaIds: string[] }>();
+const props = defineProps<{ open: boolean; asanaIds: string[]; library?: AsanaLibrary }>();
 const emit = defineEmits<{ close: []; saved: [name: string] }>();
 const mode = ref<'new' | 'existing'>('new'),
   name = ref(''),
@@ -24,7 +24,9 @@ const folders = ref<CollectionFolder[]>([]),
 async function loadFolders() {
   foldersLoading.value = true;
   try {
-    folders.value = (await api<{ data: CollectionFolder[] }>('/api/collection-folders')).data;
+    folders.value = (
+      await api<{ data: CollectionFolder[] }>(`/api/collection-folders?${libraryQuery(props.library)}`)
+    ).data;
   } catch (failure) {
     error.value = errorText(failure);
   } finally {
@@ -35,7 +37,9 @@ async function loadMore() {
   if (loading.value || page.value >= lastPage.value) return;
   loading.value = true;
   try {
-    const response = await api<Page<Collection>>(`/api/collections?archive=active&page=${page.value + 1}`);
+    const response = await api<Page<Collection>>(
+      `/api/collections?archive=active&page=${page.value + 1}&${libraryQuery(props.library)}`,
+    );
     collections.value.push(...response.data);
     page.value = response.current_page;
     lastPage.value = response.last_page;
@@ -69,7 +73,7 @@ async function save() {
   try {
     let savedName = name.value.trim();
     if (mode.value === 'new')
-      await api('/api/collections', {
+      await api(`/api/collections?${libraryQuery(props.library)}`, {
         method: 'POST',
         body: JSON.stringify({
           name: savedName,

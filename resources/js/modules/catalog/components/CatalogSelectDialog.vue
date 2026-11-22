@@ -3,17 +3,26 @@ import { onBeforeUnmount, ref, watch } from 'vue';
 import { Search, Check, ChevronLeft, ChevronRight } from '@lucide/vue';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import { errorText, type Asana, type Page, type Category } from '../types';
+import { errorText, libraryQuery, type Asana, type Page, type Category, type AsanaLibrary } from '../types';
 import FacetFilters from './FacetFilters.vue';
 import { emptyFilters, setFilterParams } from '../facets';
 import CategoryQuickFilters from './CategoryQuickFilters.vue';
 const filters = ref(emptyFilters());
 const categories = ref<Category[]>([]),
   category = ref('');
-const props = withDefaults(defineProps<{ open: boolean; existingIds?: string[]; existingLabel?: string }>(), {
-  existingIds: () => [],
-  existingLabel: 'Уже в подборке',
-});
+const props = withDefaults(
+  defineProps<{
+    open: boolean;
+    existingIds?: string[];
+    existingLabel?: string;
+    library?: AsanaLibrary | 'all';
+  }>(),
+  {
+    existingIds: () => [],
+    existingLabel: 'Уже в подборке',
+    library: 'all',
+  },
+);
 const emit = defineEmits<{ close: []; selected: [cards: Asana[]] }>();
 const query = ref(''),
   page = ref(1),
@@ -29,7 +38,7 @@ async function load() {
   error.value = '';
   try {
     const response = await api<Page<Asana>>(
-      `/api/asanas?${setFilterParams(new URLSearchParams({ q: query.value, category: category.value, page: String(page.value), archive: 'active', sort: 'name_asc' }), filters.value)}`,
+      `/api/asanas?${setFilterParams(new URLSearchParams({ library: props.library, q: query.value, category: category.value, page: String(page.value), archive: 'active', sort: 'name_asc' }), filters.value)}`,
     );
     if (request === sequence) result.value = response;
   } catch (failure) {
@@ -47,7 +56,7 @@ watch(
       query.value = '';
       page.value = 1;
       void load();
-      void api<{ data: Category[] }>('/api/categories')
+      void api<{ data: Category[] }>(`/api/categories?${libraryQuery(props.library)}`)
         .then((result) => (categories.value = result.data))
         .catch(() => {});
     } else sequence++;
@@ -92,7 +101,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <Modal :open="open" title="Выбрать асаны" @close="$emit('close')">
-    <FacetFilters v-model="filters" :context="{ q: query, category, archive: 'active' }" compact />
+    <FacetFilters v-model="filters" :context="{ q: query, category, archive: 'active', library }" compact />
     <CategoryQuickFilters v-model="category" :categories="categories" />
     <div class="picker-search">
       <Search :size="18" /><input

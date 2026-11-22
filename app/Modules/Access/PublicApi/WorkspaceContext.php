@@ -21,6 +21,11 @@ class WorkspaceContext
         return $this->membership()->workspace_id;
     }
 
+    public function isOwner(): bool
+    {
+        return $this->membership()->role === 'owner';
+    }
+
     public function details(): array
     {
         $member = $this->membership();

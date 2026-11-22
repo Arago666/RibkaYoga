@@ -2,20 +2,21 @@
 
 namespace App\Modules\Catalog\PublicApi;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Catalog\Models\Asana;
 use Illuminate\Support\Facades\DB;
 
 class PoseFacts
 {
-    public function __construct(private WorkspaceContext $workspace) {}
+    public function __construct(private CatalogWorkspace $workspace) {}
 
     /** Facts apply to the current image or its verified variant, never an older source image. */
     public function forImages(array $pairs): array
     {
         return DB::transaction(function () use ($pairs) {
-            $cards = Asana::where('workspace_id', $this->workspace->id())->whereIn('id', array_column($pairs, 'asana_id'))->orderBy('id')->sharedLock()->with('categories')->get()->keyBy('id');
-            $variants = DB::table('catalog_illustration_variants')->where('workspace_id', $this->workspace->id())
+            $scopes = $this->workspace->ids();
+            $cards = Asana::whereIn('workspace_id', $scopes)->whereIn('id', array_column($pairs, 'asana_id'))->orderBy('id')->sharedLock()->with('categories')->get()->keyBy('id');
+            $variants = DB::table('catalog_illustration_variants')->whereIn('workspace_id', $scopes)
                 ->whereIn('asana_id', $cards->keys())->whereIn('image_asset_id', array_column($pairs, 'image_asset_id'))
                 ->get(['asana_id', 'source_asset_id', 'image_asset_id'])->groupBy('asana_id');
             $result = [];

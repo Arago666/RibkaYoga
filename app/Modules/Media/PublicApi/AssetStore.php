@@ -8,12 +8,16 @@ interface AssetStore
 {
     public function store(UploadedFile $file): array;
 
+    public function storeCatalogImage(UploadedFile $file, string $workspaceId): array;
+
     public function get(string $id): array;
 
     /** @return array<string, array> */
     public function getMany(array $ids): array;
 
-    /** Workspace-owned original, encoded for portable JSON jobs. */
+    public function workspaceId(string $id): string;
+
+    /** An authorized original, encoded for portable JSON jobs. */
     public function originalData(string $id): array;
 
     /** Authorizes a concrete practice and asset, including a granted viewer. */

@@ -50,7 +50,7 @@ class ImportDrawingPack extends Command
             $result = DB::transaction(function () use ($manifest, $items, $workspace, $assets, $collections, $limits, $dryRun, &$pending) {
                 if (! $dryRun) {
                     // Same lock order as normal card creation and image replacement.
-                    $collections->lockWorkspace();
+                    $collections->lockWorkspace($workspace->id());
                     $limits->lock($workspace->id());
                 }
                 $plan = $this->plan($manifest, $items, $workspace, $assets, ! $dryRun);
@@ -87,7 +87,7 @@ class ImportDrawingPack extends Command
                             ]);
                             $asana->aliases()->createMany(array_map(fn ($name) => ['name' => $name, 'normalized_name' => Names::normalize($name)], $aliases));
                             $asana->categories()->sync($item['category_ids']);
-                            $collections->addAsana($asana->id, [$manifest['collection_id']]);
+                            $collections->addAsana($asana->id, [$manifest['collection_id']], $workspace->id());
                         }
                     }
                     $saved[] = [

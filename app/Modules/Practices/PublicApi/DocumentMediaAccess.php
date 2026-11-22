@@ -2,13 +2,21 @@
 
 namespace App\Modules\Practices\PublicApi;
 
+use App\Modules\Access\PublicApi\WorkspaceContext;
 use App\Modules\Practices\Services\DocumentSharing;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class DocumentMediaAccess
 {
-    public function __construct(private DocumentSharing $sharing) {}
+    public function __construct(private DocumentSharing $sharing, private WorkspaceContext $workspace) {}
+
+    /** A local immutable snapshot continues to pin an image after the catalog has changed. */
+    public function pinnedImageIds(array $assetIds): array
+    {
+        return DB::table('practice_card_snapshots')->where('workspace_id', $this->workspace->id())
+            ->whereIn('image_asset_id', $assetIds)->distinct()->pluck('image_asset_id')->all();
+    }
 
     public function authorize(string $documentId, string $assetId): void
     {

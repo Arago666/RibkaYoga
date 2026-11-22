@@ -2,7 +2,7 @@
 
 namespace App\Modules\Catalog\Http;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Services\Facets;
 use Illuminate\Http\JsonResponse;
@@ -12,33 +12,47 @@ use Illuminate\Validation\ValidationException;
 
 class CategoryController
 {
-    public function __construct(private WorkspaceContext $workspace) {}
+    public function __construct(private CatalogWorkspace $workspace) {}
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        app(Facets::class)->ensure($this->workspace->id());
+        $ids = $this->workspace->ids($this->workspace->library());
+        $exact = $request->query('workspace_id');
+        if ($exact !== null) {
+            abort_unless(in_array($exact, $ids, true), 404);
+            $ids = [$exact];
+        }
+        foreach ($ids as $id) {
+            app(Facets::class)->ensure($id);
+        }
+        $facets = Category::whereIn('workspace_id', $ids)->whereNotNull('system_key')->orderBy('sort_order')->orderBy('id')->get()
+            ->unique('system_key')->groupBy('dimension')->map(fn ($values) => $values->values());
 
-        return response()->json(['facets' => Category::where('workspace_id', $this->workspace->id())->whereNotNull('dimension')->orderBy('sort_order')->get()->groupBy('dimension'), 'data' => Category::where('workspace_id', $this->workspace->id())
-            ->whereNull('dimension')->orderBy('name')->orderBy('id')->get()->map->only(['id', 'name', 'revision'])]);
+        return response()->json(['facets' => $facets, 'data' => Category::whereIn('workspace_id', $ids)
+            ->whereNull('dimension')->orderBy('name')->orderBy('id')->get()->map->only(['id', 'name', 'revision', 'workspace_id'])]);
     }
 
     public function store(Request $request): JsonResponse
     {
         $data = $this->validate($request, false);
-        $category = DB::transaction(function () use ($data) {
+        $id = $request->query('workspace_id') ?? $this->workspace->id($this->workspace->library() === 'common' ? 'common' : 'personal');
+        abort_unless(is_string($id) && in_array($id, $this->workspace->ids(), true), 404);
+        $this->workspace->assertWritable($id);
+        $category = DB::transaction(function () use ($data, $id) {
             unset($data['expected_revision']);
 
-            return Category::create([...$data, 'workspace_id' => $this->workspace->id(), 'parent_id' => null, 'revision' => 1]);
+            return Category::create([...$data, 'workspace_id' => $id, 'parent_id' => null, 'revision' => 1]);
         }, 3);
 
-        return response()->json(['data' => $category->only(['id', 'name', 'revision'])], 201);
+        return response()->json(['data' => $category->only(['id', 'name', 'revision', 'workspace_id'])], 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
     {
         $data = $this->validate($request, true);
         $category = DB::transaction(function () use ($data, $id) {
-            $category = Category::where('workspace_id', $this->workspace->id())->lockForUpdate()->findOrFail($id);
+            $category = Category::whereIn('workspace_id', $this->workspace->ids())->lockForUpdate()->findOrFail($id);
+            $this->workspace->assertWritable($category->workspace_id);
             abort_if($category->system_key !== null, 422, 'Системные признаки нельзя изменять или удалять как личную категорию.');
             $this->checkRevision($category, $data['expected_revision']);
             unset($data['expected_revision']);
@@ -47,14 +61,15 @@ class CategoryController
             return $category;
         }, 3);
 
-        return response()->json(['data' => $category->only(['id', 'name', 'revision'])]);
+        return response()->json(['data' => $category->only(['id', 'name', 'revision', 'workspace_id'])]);
     }
 
     public function destroy(Request $request, string $id): JsonResponse
     {
         $data = $request->validate(['expected_revision' => ['required', 'integer', 'min:1']]);
         DB::transaction(function () use ($id, $data) {
-            $category = Category::where('workspace_id', $this->workspace->id())->lockForUpdate()->findOrFail($id);
+            $category = Category::whereIn('workspace_id', $this->workspace->ids())->lockForUpdate()->findOrFail($id);
+            $this->workspace->assertWritable($category->workspace_id);
             abort_if($category->system_key !== null, 422, 'Системные признаки нельзя изменять или удалять как личную категорию.');
             $this->checkRevision($category, $data['expected_revision']);
             if (DB::table('catalog_asana_category')->where('category_id', $id)->exists()) {

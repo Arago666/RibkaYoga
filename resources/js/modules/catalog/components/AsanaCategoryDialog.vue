@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import type { Asana, Category } from '../types';
+import { libraryQuery, type Asana, type Category } from '../types';
 const props = defineProps<{ card: Asana | null; categories: Category[] }>();
 const emit = defineEmits<{ close: []; saved: [] }>();
 const ids = ref<string[]>([]),
@@ -10,6 +10,7 @@ const ids = ref<string[]>([]),
   busy = ref(false),
   loading = ref(false),
   error = ref('');
+const choices = ref<Category[]>([]);
 let serial = 0;
 watch(
   () => props.card,
@@ -18,6 +19,7 @@ watch(
     current.value = null;
     error.value = '';
     ids.value = [];
+    choices.value = props.categories;
     loading.value = !!card;
     if (!card) return;
     try {
@@ -25,6 +27,12 @@ watch(
       if (version === serial) {
         current.value = value;
         ids.value = value.categories?.map((c) => c.id) || [];
+      }
+      if (value.workspace_id) {
+        const { data } = await api<{ data: Category[] }>(
+          `/api/categories?${libraryQuery(value.library, value.workspace_id)}`,
+        );
+        if (version === serial) choices.value = data;
       }
     } catch (e) {
       if (version === serial) error.value = e instanceof Error ? e.message : 'Не удалось открыть категории.';
@@ -57,13 +65,13 @@ async function save() {
     <p v-if="error" class="error-banner" role="alert">{{ error }}</p>
     <p v-if="loading" role="status">Загружаем категории…</p>
     <div v-else class="category-options">
-      <label v-for="category in categories" :key="category.id"
+      <label v-for="category in choices" :key="category.id"
         ><input v-model="ids" type="checkbox" :value="category.id" :disabled="busy" />{{
           category.name
         }}</label
       >
-      <p v-if="!categories.length" class="muted">
-        Создайте личную категорию через меню библиотеки «Управление категориями».
+      <p v-if="!choices.length" class="muted">
+        Создайте категорию через меню библиотеки «Управление категориями».
       </p>
     </div>
     <template #footer

@@ -21,7 +21,8 @@ import CollectionFolderTree from './CollectionFolderTree.vue';
 import CollectionFolderEditor from './CollectionFolderEditor.vue';
 import CollectionFolderSelect from './CollectionFolderSelect.vue';
 import type { CollectionFolder } from '../types';
-import { errorText, type Collection, type Page } from '../../catalog/types';
+import { errorText, libraryQuery, type AsanaLibrary, type Collection, type Page } from '../../catalog/types';
+const props = defineProps<{ library?: AsanaLibrary }>();
 const initial = new URL(window.location.href);
 const query = ref(initial.searchParams.get('collection_q') || ''),
   archive = ref(initial.searchParams.get('collection_archive') || 'active');
@@ -77,6 +78,7 @@ async function load() {
   try {
     const response = await api<Page<Collection>>(
       `/api/collections?${new URLSearchParams({
+        library: props.library || 'personal',
         q: query.value,
         archive: archive.value,
         page: String(page.value),
@@ -115,7 +117,9 @@ async function loadFolders() {
   foldersLoading.value = true;
   folderError.value = '';
   try {
-    folders.value = (await api<{ data: CollectionFolder[] }>('/api/collection-folders')).data;
+    folders.value = (
+      await api<{ data: CollectionFolder[] }>(`/api/collection-folders?${libraryQuery(props.library)}`)
+    ).data;
     if (
       !['all', 'root'].includes(selectedFolder.value) &&
       !folders.value.some((folder) => folder.id === selectedFolder.value)

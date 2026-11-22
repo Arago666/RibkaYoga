@@ -2,12 +2,15 @@
 
 namespace App\Modules\Media\Services;
 
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Catalog\PublicApi\CatalogMedia;
 use App\Modules\Media\Models\Asset;
 use App\Modules\Media\PublicApi\AssetStore;
 use App\Modules\Practices\PublicApi\DocumentMediaAccess;
 use App\Modules\Practices\PublicApi\ReviewMediaAccess;
 use App\Modules\Sketchbook\PublicApi\SketchImages;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -19,9 +22,21 @@ class PrivateAssetStore implements AssetStore
     /** Only fresh assets made by this operation may be discarded. */
     private array $pending = [];
 
-    public function __construct(private WorkspaceContext $workspace) {}
+    public function __construct(private WorkspaceContext $workspace, private CatalogWorkspace $catalog) {}
 
     public function store(UploadedFile $file): array
+    {
+        return $this->storeIn($file, $this->workspace->id());
+    }
+
+    public function storeCatalogImage(UploadedFile $file, string $workspaceId): array
+    {
+        $this->catalog->assertWritable($workspaceId);
+
+        return $this->storeIn($file, $workspaceId);
+    }
+
+    private function storeIn(UploadedFile $file, string $workspaceId): array
     {
         $maxBytes = (int) config('ribka.upload_max_kb', 10240) * 1024;
         if (! $file->isValid() || $file->getSize() > $maxBytes) {
@@ -45,8 +60,8 @@ class PrivateAssetStore implements AssetStore
         }
         $id = (string) Str::uuid();
         $extension = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'][$mime];
-        $originalPath = 'media/'.$this->workspace->id().'/'.$id.'.'.$extension;
-        $thumbnailPath = $source ? 'media/'.$this->workspace->id().'/'.$id.'-thumb.webp' : $originalPath;
+        $originalPath = 'media/'.$workspaceId.'/'.$id.'.'.$extension;
+        $thumbnailPath = $source ? 'media/'.$workspaceId.'/'.$id.'-thumb.webp' : $originalPath;
         $thumbnail = $contents;
         if ($source) {
             $ratio = min(1, 360 / max($info[0], $info[1]));
@@ -70,12 +85,12 @@ class PrivateAssetStore implements AssetStore
                 throw new \RuntimeException('Не удалось сохранить изображение.');
             }
             $asset = Asset::create([
-                'id' => $id, 'workspace_id' => $this->workspace->id(), 'uploaded_by' => $this->workspace->userId(),
+                'id' => $id, 'workspace_id' => $workspaceId, 'uploaded_by' => $this->workspace->userId(),
                 'disk' => 'local', 'original_path' => $originalPath, 'thumbnail_path' => $thumbnailPath,
                 'mime' => $mime, 'bytes' => strlen($contents), 'width' => $info[0], 'height' => $info[1],
                 'original_filename' => mb_substr(basename($file->getClientOriginalName()), 0, 255),
             ]);
-            $this->pending[$id] = ['workspace_id' => $asset->workspace_id, 'disk' => $asset->disk, 'paths' => [$originalPath, $thumbnailPath]];
+            $this->pending[$id] = ['workspace_id' => $asset->workspace_id, 'user_id' => $this->workspace->userId(), 'disk' => $asset->disk, 'paths' => [$originalPath, $thumbnailPath]];
 
             return $this->data($asset);
         } catch (\Throwable $error) {
@@ -95,11 +110,14 @@ class PrivateAssetStore implements AssetStore
             abort_unless(is_string($id) && Str::isUuid($id), 404);
         }
         $ids = array_values(array_unique(array_map('strtolower', $ids)));
-        app(SketchImages::class)->authorize($ids);
-        $assets = Asset::where('workspace_id', $this->workspace->id())->whereIn('id', $ids)->get();
-        abort_unless($assets->count() === count($ids), 404);
+        $assets = $this->authorizedAssets($ids);
 
         return $assets->mapWithKeys(fn (Asset $asset) => [$asset->id => $this->data($asset)])->all();
+    }
+
+    public function workspaceId(string $id): string
+    {
+        return $this->find($id)->workspace_id;
     }
 
     public function discardUnattached(string $id): void
@@ -108,7 +126,7 @@ class PrivateAssetStore implements AssetStore
             return;
         }
         $pending = $this->pending[$id];
-        abort_unless($pending['workspace_id'] === $this->workspace->id(), 404);
+        abort_unless($pending['user_id'] === $this->workspace->userId(), 404);
         $asset = Asset::where('workspace_id', $pending['workspace_id'])->find($id);
         try {
             // Restrictive foreign keys protect attached catalog and practice images.
@@ -156,9 +174,31 @@ class PrivateAssetStore implements AssetStore
     public function find(string $id): Asset
     {
         abort_unless(Str::isUuid($id), 404);
-        app(SketchImages::class)->authorize([$id]);
 
-        return Asset::where('workspace_id', $this->workspace->id())->findOrFail($id);
+        return $this->authorizedAssets([strtolower($id)])->first();
+    }
+
+    private function authorizedAssets(array $ids): Collection
+    {
+        app(SketchImages::class)->authorize($ids);
+        $owned = Asset::where('workspace_id', $this->workspace->id())->whereIn('id', $ids);
+        if (! $this->workspace->isOwner()) {
+            $owned->where('uploaded_by', $this->workspace->userId());
+        }
+        $assets = $owned->get();
+        $missing = array_values(array_diff($ids, $assets->modelKeys()));
+        if ($missing) {
+            $catalogImages = app(CatalogMedia::class)->currentImageIds($missing);
+            $practiceImages = app(DocumentMediaAccess::class)->pinnedImageIds($missing);
+            $accessible = Asset::where(function ($query) use ($catalogImages, $practiceImages) {
+                $query->whereIn('id', $practiceImages)->orWhere(fn ($catalog) => $catalog
+                    ->whereIn('id', $catalogImages)->whereIn('workspace_id', $this->catalog->ids()));
+            })->get();
+            $assets = $assets->merge($accessible);
+        }
+        abort_unless($assets->count() === count($ids), 404);
+
+        return $assets;
     }
 
     private function data(Asset $asset): array

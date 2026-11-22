@@ -2,7 +2,7 @@
 
 namespace App\Modules\Catalog\Services;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Catalog\Models\Asana;
 use App\Modules\Catalog\Models\Category;
 use Illuminate\Support\Facades\DB;
@@ -12,12 +12,12 @@ use Illuminate\Validation\ValidationException;
 
 class Classification
 {
-    public function __construct(private WorkspaceContext $workspace, private Facets $facets) {}
+    public function __construct(private CatalogWorkspace $workspace, private Facets $facets) {}
 
     public function run(array $payload, bool $apply): array
     {
         $data = Validator::make($payload, [
-            'format' => ['required', 'in:ribka-classification-v1'], 'workspace_id' => ['required', 'in:'.$this->workspace->id()],
+            'format' => ['required', 'in:ribka-classification-v1'], 'workspace_id' => ['required', 'uuid', Rule::in($this->workspace->ids())],
             'mode' => ['sometimes', Rule::in(['replace', 'append'])],
             'items' => ['required', 'array', 'list', 'min:1', 'max:500'],
             'items.*' => ['array:asana_id,expected_revision,expected_image_asset_id,facet_assignments,manual_verified,classification_status,review_note'],
@@ -29,13 +29,17 @@ class Classification
             'items.*.classification_status' => ['sometimes', Rule::in(['partial', 'reviewed'])],
             'items.*.facet_assignments' => ['required', 'array'],
         ])->validate();
+        $workspaceId = $data['workspace_id'];
+        $this->workspace->assertWritable($workspaceId);
+        $hideSuperseded = $this->workspace->commonId() !== null;
         $items = $data['items'];
         usort($items, fn ($a, $b) => strcmp($a['asana_id'], $b['asana_id']));
 
-        return DB::transaction(function () use ($items, $data, $apply) {
+        return DB::transaction(function () use ($items, $data, $apply, $workspaceId, $hideSuperseded) {
             $results = [];
             foreach ($items as $item) {
-                $card = Asana::where('workspace_id', $this->workspace->id())->lockForUpdate()->findOrFail($item['asana_id']);
+                $card = Asana::where('workspace_id', $workspaceId)->lockForUpdate()->findOrFail($item['asana_id']);
+                abort_if($hideSuperseded && $card->superseded_starter, 409, 'Эта карточка заменена версией из общего каталога.');
                 abort_unless($card->revision === $item['expected_revision'], 409, 'Карточка изменилась после подготовки разметки: '.$card->name);
                 if (isset($item['expected_image_asset_id'])) {
                     abort_unless($card->current_image_asset_id === $item['expected_image_asset_id'], 409, 'Изображение изменилось после визуальной проверки: '.$card->name);
@@ -49,18 +53,18 @@ class Classification
                     if (! is_array($ids)) {
                         throw ValidationException::withMessages(['facet_assignments' => 'Ожидается список признаков.']);
                     }
-                    $ids = array_map(function ($value) {
+                    $ids = array_map(function ($value) use ($workspaceId) {
                         if (! is_string($value)) {
                             return $value;
                         }
 
                         return str_contains($value, '.')
-                            ? (Category::where('workspace_id', $this->workspace->id())->where('system_key', $value)->value('id') ?? $value)
+                            ? (Category::where('workspace_id', $workspaceId)->where('system_key', $value)->value('id') ?? $value)
                             : $value;
                     }, $ids);
                 }
                 unset($ids);
-                $assignments = $this->facets->validate($assignments, $this->workspace->id(), true);
+                $assignments = $this->facets->validate($assignments, $workspaceId, true);
                 $before = collect(Facets::DIMENSIONS)->mapWithKeys(fn ($dimension) => [$dimension => $card->categories->where('dimension', $dimension)->pluck('id')->values()->all()])->all();
                 $after = $before;
                 foreach ($assignments as $dimension => $ids) {

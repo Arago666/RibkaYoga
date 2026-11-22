@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import { api } from '@/shared/api';
-import { errorText, type Collection, type Page } from '../types';
-const props = defineProps<{ open?: boolean; disabled?: boolean }>();
+import { errorText, libraryQuery, type AsanaLibrary, type Collection, type Page } from '../types';
+const props = defineProps<{
+  open?: boolean;
+  disabled?: boolean;
+  library?: AsanaLibrary;
+  workspaceId?: string;
+}>();
 const ids = defineModel<string[]>({ required: true });
 const choices = ref<Collection[]>([]),
   loading = ref(false),
@@ -17,7 +22,9 @@ async function load() {
   try {
     const items: Collection[] = [];
     for (let page = 1; ; page++) {
-      const result = await api<Page<Collection>>(`/api/collections?archive=active&per_page=100&page=${page}`);
+      const result = await api<Page<Collection>>(
+        `/api/collections?archive=active&per_page=100&page=${page}&${libraryQuery(props.library, props.workspaceId)}`,
+      );
       if (token !== serial) return;
       items.push(...result.data);
       if (page >= result.last_page) break;
@@ -30,9 +37,9 @@ async function load() {
   }
 }
 watch(
-  () => props.open,
-  (value) => {
-    if (value !== false) void load();
+  () => [props.open, props.library, props.workspaceId] as const,
+  ([open]) => {
+    if (open !== false) void load();
   },
   { immediate: true },
 );
@@ -41,10 +48,13 @@ async function create() {
   creating.value = true;
   error.value = '';
   try {
-    const result = await api<{ data: Collection }>('/api/collections', {
-      method: 'POST',
-      body: JSON.stringify({ name: name.value.trim(), asana_ids: [] }),
-    });
+    const result = await api<{ data: Collection }>(
+      `/api/collections?${libraryQuery(props.library, props.workspaceId)}`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ name: name.value.trim(), asana_ids: [] }),
+      },
+    );
     choices.value.push(result.data);
     ids.value = [...ids.value, result.data.id];
     name.value = '';

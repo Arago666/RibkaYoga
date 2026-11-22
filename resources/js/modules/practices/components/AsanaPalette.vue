@@ -17,6 +17,7 @@ import { api } from '@/shared/api';
 import { asanaVariantLabel, type Asana, type Collection, type Page } from '@/modules/catalog/types';
 import FacetFilters from '@/modules/catalog/components/FacetFilters.vue';
 import { dimensions, emptyFilters, setFilterParams } from '@/modules/catalog/facets';
+import { useCatalogUpdates } from '@/modules/catalog/useCatalogUpdates';
 import { usePaletteDrag, type PaletteDragPoint } from '../composables/usePaletteDrag';
 const props = defineProps<{
   documentId: string;
@@ -75,10 +76,27 @@ const loading = ref(true),
 let timer: ReturnType<typeof setTimeout>,
   serial = 0;
 let alive = true;
+const context = useCatalogUpdates(
+  () => {
+    if (source.value === 'personal' && context.value?.personal_workspace_id == null) {
+      source.value = 'all';
+    }
+    void loadResults(true);
+  },
+  () => !props.disabled && !dragPreview.value,
+);
+const library = computed(() =>
+  source.value === 'common' || source.value === 'personal' ? source.value : 'all',
+);
+const collection = computed(() => (['all', 'common', 'personal'].includes(source.value) ? '' : source.value));
 const title = computed(() =>
   source.value === 'all'
     ? 'Все асаны'
-    : collections.value.find((item) => item.id === source.value)?.name || 'Подборка',
+    : source.value === 'common'
+      ? 'Общие асаны'
+      : source.value === 'personal'
+        ? 'Мои асаны'
+        : collections.value.find((item) => item.id === source.value)?.name || 'Подборка',
 );
 const activeFilterCount = computed(
   () =>
@@ -100,20 +118,24 @@ function remember() {
     /* Optional UI preference. */
   }
 }
-async function load() {
+function load() {
+  return loadResults(false);
+}
+async function loadResults(quiet: boolean) {
   if (!alive) return;
   const current = ++serial;
-  loading.value = true;
+  if (!quiet || !cards.value.length) loading.value = true;
   error.value = '';
   try {
     const search = new URLSearchParams({
+      library: library.value,
       q: query.value,
       sort: sort.value,
       page: String(page.value),
       per_page: '24',
       archive: 'active',
     });
-    if (source.value !== 'all') search.set('collection', source.value);
+    if (collection.value) search.set('collection', collection.value);
     const result = await api<Page<Asana>>(`/api/asanas?${setFilterParams(search, filters.value)}`);
     if (current !== serial) return;
     cards.value = result.data;
@@ -132,6 +154,9 @@ watch([query, source, sort], () => {
   remember();
   clearTimeout(timer);
   timer = setTimeout(load, 250);
+});
+watch(library, () => {
+  filters.value = emptyFilters();
 });
 watch(
   filters,
@@ -153,6 +178,10 @@ onMounted(async () => {
       } catch {
         /* Ignore invalid preference. */
       }
+    }
+    if (selected === 'common' || selected === 'personal') {
+      source.value = selected;
+      selected = null;
     }
     let last = 1;
     for (let n = 1; n <= last; n++) {
@@ -180,7 +209,7 @@ onBeforeUnmount(() => {
     <header v-if="!embedded" class="palette-heading">
       <div>
         <h2>Асаны</h2>
-        <p>Ваши карточки для практики</p>
+        <p>Асаны для вашей практики</p>
       </div>
       <button class="icon-btn close-palette" aria-label="Закрыть выбор асаны" @click="emit('close')">
         <X :size="20" />
@@ -190,6 +219,10 @@ onBeforeUnmount(() => {
       <label class="sr-only" :for="sourceInputId">Подборка асан</label
       ><AppSelect :id="sourceInputId" v-model="source" class="select" :disabled="disabled">
         <option value="all">Все асаны</option>
+        <option v-if="context?.common_enabled" value="common">Общие асаны</option>
+        <option v-if="context?.common_enabled && context.personal_workspace_id" value="personal">
+          Мои асаны
+        </option>
         <optgroup v-if="collections.length" label="Подборки">
           <option v-for="item in collections" :key="item.id" :value="item.id">{{ item.name }}</option>
         </optgroup>
@@ -212,7 +245,7 @@ onBeforeUnmount(() => {
         ref="facetControl"
         hide-trigger
         v-model="filters"
-        :context="{ q: query, collection: source === 'all' ? '' : source, sort, archive: 'active' }"
+        :context="{ q: query, collection, sort, archive: 'active', library }"
         compact
       />
     </div>

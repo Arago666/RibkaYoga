@@ -2,6 +2,7 @@
 
 namespace App\Modules\Access\Http;
 
+use App\Modules\Access\CatalogLinks;
 use App\Modules\Access\Models\TelegramIdentity;
 use App\Modules\Access\Models\Workspace;
 use App\Modules\Access\PublicApi\WorkspaceContext;
@@ -36,6 +37,7 @@ class AccountController
             'plans' => config('billing.plans'),
             'own_asanas' => app(CatalogUsage::class)->ownActiveCards(),
             'telegram_login' => ['connected' => TelegramIdentity::where('user_id', $user->id)->exists(), 'password_enabled' => (bool) $user->password_login_enabled],
+            'catalog_link' => app(CatalogLinks::class)->describe($user, (bool) $request->session()->get('mini_app')),
         ];
     }
 

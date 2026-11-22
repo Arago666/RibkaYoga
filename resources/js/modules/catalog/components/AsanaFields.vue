@@ -2,7 +2,7 @@
 import { computed, nextTick, ref } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import { Crop, Info, Pencil, Upload } from '@lucide/vue';
-import type { Category } from '../types';
+import type { Category, AsanaLibrary } from '../types';
 import type { DrawingDocument } from '../drawing';
 import {
   emptyAssignments,
@@ -14,6 +14,8 @@ import ReferenceFields from './ReferenceFields.vue';
 import ImageEditor from './ImageEditor.vue';
 import AsanaDrawing from './AsanaDrawing.vue';
 const props = defineProps<{
+  library?: AsanaLibrary;
+  workspaceId?: string;
   categories: Category[];
   prefix: string;
   disabled?: boolean;
@@ -241,6 +243,8 @@ function chooseImage(event: Event) {
           <p v-else class="muted">Категории можно создать в разделе «Категории».</p>
         </fieldset>
         <ReferenceFields
+          :library="library"
+          :workspace-id="workspaceId"
           v-model:reference="reference"
           v-model:assignments="facetAssignments"
           :disabled="disabled"

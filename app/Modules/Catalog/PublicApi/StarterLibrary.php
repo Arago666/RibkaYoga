@@ -2,6 +2,7 @@
 
 namespace App\Modules\Catalog\PublicApi;
 
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Access\PublicApi\WorkspaceContext;
 use App\Modules\Catalog\Models\Asana;
 use App\Modules\Catalog\Models\Category;
@@ -17,11 +18,27 @@ use Illuminate\Support\Facades\DB;
 
 class StarterLibrary
 {
-    public function __construct(private WorkspaceContext $workspace, private AssetStore $assets, private CollectionMembership $collections) {}
+    public function __construct(private WorkspaceContext $workspace, private CatalogWorkspace $catalog, private AssetStore $assets, private CollectionMembership $collections) {}
 
     public function copyToWorkspace(string $workspaceId): void
     {
+        abort_unless($this->workspace->id() === $workspaceId, 403);
+        if ($this->catalog->commonId() !== null) {
+            app(Facets::class)->ensure($workspaceId);
+            $this->collections->starterCollection($workspaceId);
+
+            return;
+        }
         $this->copy($workspaceId);
+    }
+
+    /** Seed the dedicated shared workspace through the same source package used by accounts. */
+    public function copyToCommonWorkspace(): int
+    {
+        $id = $this->catalog->commonId();
+        abort_unless($id !== null && $this->catalog->isAdmin(), 403);
+
+        return $this->copy($id, common: true);
     }
 
     /** Add an approved portion of the starter library to an existing workspace. */
@@ -33,9 +50,10 @@ class StarterLibrary
         return $importKeys ? $this->copy($workspaceId, array_values(array_unique($importKeys))) : 0;
     }
 
-    private function copy(string $workspaceId, ?array $importKeys = null): int
+    private function copy(string $workspaceId, ?array $importKeys = null, bool $common = false): int
     {
-        abort_unless($workspaceId === $this->workspace->id(), 403);
+        abort_unless($common ? $workspaceId === $this->catalog->commonId() : $workspaceId === $this->workspace->id(), 403);
+        $this->catalog->assertWritable($workspaceId);
         app(Facets::class)->ensure($workspaceId);
         if ($importKeys === null && Asana::where('workspace_id', $workspaceId)->exists()) {
             return 0;
@@ -56,7 +74,7 @@ class StarterLibrary
         $pending = [];
         try {
             return DB::transaction(function () use ($workspaceId, $root, $tables, $sources, $importKeys, &$pending) {
-                $this->collections->lockWorkspace();
+                $this->collections->lockWorkspace($workspaceId);
                 $workspaceCards = Asana::where('workspace_id', $workspaceId);
                 if ($importKeys === null && $workspaceCards->exists()) {
                     return 0;
@@ -69,7 +87,7 @@ class StarterLibrary
                         return 0;
                     }
                 }
-                $folder = $this->collections->starterCollection();
+                $folder = $this->collections->starterCollection($workspaceId);
                 $categories = [];
                 $system = Category::where('workspace_id', $workspaceId)->whereNotNull('system_key')->get()->keyBy('system_key');
                 foreach ($tables['catalog_categories'] as $source) {
@@ -102,7 +120,7 @@ class StarterLibrary
                         $source['classification_status'] = $classification['classification_status'];
                         $source['editorial'] = array_replace($source['editorial'] ?? [], ['review_note' => trim(($source['editorial']['review_note'] ?? '')."\n".($classification['review_note'] ?? ''))]);
                     }
-                    $asset = $this->assets->store(new UploadedFile($path, $image['original_filename'], null, null, true));
+                    $asset = $this->assets->storeCatalogImage(new UploadedFile($path, $image['original_filename'], null, null, true), $workspaceId);
                     $pending[] = $asset['id'];
                     $aliases = array_column(array_filter($tables['catalog_asana_aliases'], fn ($a) => $a['asana_id'] === $source['id']), 'name');
                     $asana = Asana::create([
@@ -146,7 +164,7 @@ class StarterLibrary
                         }
                         app(Facets::class)->sync($asana, $assignments);
                     }
-                    $this->collections->addAsana($asana->id, [$folder]);
+                    $this->collections->addAsana($asana->id, [$folder], $workspaceId);
                 }
                 // Resolve relationships only after every active source has a new workspace UUID.
                 foreach ($tables['catalog_asana_relations'] ?? [] as $relation) {
@@ -168,16 +186,21 @@ class StarterLibrary
     public function organizeExisting(): int
     {
         return DB::transaction(function () {
-            $this->collections->lockWorkspace();
-            $asanas = Asana::where('workspace_id', $this->workspace->id())->whereNull('archived_at')->orderBy('id')->get();
-            $ids = $this->collections->collectionIdsForAsanas($asanas->modelKeys());
+            $workspaceId = $this->workspace->id();
+            $this->collections->lockWorkspace($workspaceId);
+            $query = Asana::where('workspace_id', $workspaceId)->whereNull('archived_at');
+            if ($this->catalog->commonId() !== null) {
+                $query->where('superseded_starter', false);
+            }
+            $asanas = $query->orderBy('id')->get();
+            $ids = $this->collections->collectionIdsForAsanas($asanas->modelKeys(), $workspaceId);
             $missing = $asanas->filter(fn ($a) => empty($ids[$a->id]));
             if ($missing->isEmpty()) {
                 return 0;
             }
-            $collection = $this->collections->starterCollection();
+            $collection = $this->collections->starterCollection($workspaceId);
             foreach ($missing as $asana) {
-                $this->collections->addAsana($asana->id, [$collection]);
+                $this->collections->addAsana($asana->id, [$collection], $workspaceId);
             }
 
             return $missing->count();

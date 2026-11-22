@@ -2,23 +2,28 @@
 
 namespace App\Modules\Catalog\Services;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Catalog\Models\Asana;
 use App\Modules\Collections\PublicApi\CollectionMembership;
 use App\Modules\Media\PublicApi\AssetStore;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class CatalogExchange
 {
-    public function __construct(private WorkspaceContext $workspace, private CatalogReader $reader, private AssetStore $assets, private CollectionMembership $collections) {}
+    public function __construct(private CatalogWorkspace $workspace, private CatalogReader $reader, private AssetStore $assets, private CollectionMembership $collections) {}
 
     public function export(array $ids): array
     {
         Validator::make(['ids' => $ids], ['ids' => ['array', 'list', 'max:100'], 'ids.*' => ['uuid', 'distinct']])->validate();
-        $query = Asana::query()->select(CatalogReader::SUMMARY_COLUMNS)->where('workspace_id', $this->workspace->id());
+        $workspaceId = $this->workspace->id($this->workspace->library() === 'common' ? 'common' : 'personal');
+        $query = Asana::query()->select(CatalogReader::SUMMARY_COLUMNS)->where('workspace_id', $workspaceId);
+        if ($this->workspace->commonId() !== null) {
+            $query->where('superseded_starter', false);
+        }
         if ($ids) {
             $query->whereIn('id', $ids);
         } else {
@@ -46,10 +51,10 @@ class CatalogExchange
 
         return [
             'format' => 'ribka-codex-job-v1', 'exported_at' => now()->toISOString(),
-            'workspace_id' => $this->workspace->id(),
+            'workspace_id' => $workspaceId,
             'task' => 'Подготовьте аккуратные изображения асан на белом фоне, сохраняя положение тела и смысл исходника. При неоднозначном рисунке уточните у владельца. Не меняйте id и expected_revision. Подготовьте results.json формата ribka-codex-results-v1: items[{id, expected_revision, image_data: data:image/png;base64,...}] либо image_file с относительным путём для CLI-импорта. Изображения сначала показать владельцу.',
             'cards' => array_values($cards),
-            'result_example' => ['format' => 'ribka-codex-results-v1', 'workspace_id' => $this->workspace->id(), 'items' => []],
+            'result_example' => ['format' => 'ribka-codex-results-v1', 'workspace_id' => $workspaceId, 'items' => []],
         ];
     }
 
@@ -57,12 +62,14 @@ class CatalogExchange
     {
         Validator::make($payload, [
             'format' => ['required', 'in:ribka-codex-results-v1'],
-            'workspace_id' => ['required', 'in:'.$this->workspace->id()],
+            'workspace_id' => ['required', 'uuid', Rule::in($this->workspace->ids())],
             'items' => ['required', 'array', 'list', 'min:1', 'max:100'],
             'items.*.id' => ['required', 'uuid', 'distinct:ignore_case'],
             'items.*.expected_revision' => ['required', 'integer', 'min:1'],
             'items.*.image_data' => ['required', 'string', 'max:14000000'],
         ])->validate();
+        $workspaceId = $payload['workspace_id'];
+        $this->workspace->assertWritable($workspaceId);
         $pending = [];
         try {
             foreach ($payload['items'] as $item) {
@@ -73,7 +80,7 @@ class CatalogExchange
                 if ($contents === false || strlen($contents) > 10 * 1024 * 1024) {
                     throw ValidationException::withMessages(['items' => 'Некорректное изображение или превышен размер 10 МБ.']);
                 }
-                $this->find($item['id']);
+                $this->find($workspaceId, $item['id']);
                 $temp = tmpfile();
                 if (! $temp) {
                     throw new \RuntimeException('Не удалось создать временный файл.');
@@ -81,18 +88,18 @@ class CatalogExchange
                 try {
                     fwrite($temp, $contents);
                     $file = new UploadedFile(stream_get_meta_data($temp)['uri'], 'codex-'.$item['id'].'.'.$match[1], null, null, true);
-                    $pending[$item['id']] = $this->assets->store($file);
+                    $pending[$item['id']] = $this->assets->storeCatalogImage($file, $workspaceId);
                 } finally {
                     fclose($temp);
                 }
             }
-            $result = DB::transaction(function () use ($payload, $pending) {
-                $this->collections->lockWorkspace();
+            $result = DB::transaction(function () use ($payload, $pending, $workspaceId) {
+                $this->collections->lockWorkspace($workspaceId);
                 $items = $payload['items'];
                 usort($items, fn ($a, $b) => strcmp($a['id'], $b['id']));
                 $saved = [];
                 foreach ($items as $item) {
-                    $asana = $this->find($item['id'], true);
+                    $asana = $this->find($workspaceId, $item['id'], true);
                     abort_unless($asana->revision === (int) $item['expected_revision'], 409, 'Карточка изменена после экспорта. Экспортируйте новое задание.');
                     $asana->forceFill(['current_image_asset_id' => $pending[$item['id']]['id'], 'drawing_source' => null, 'revision' => $asana->revision + 1, 'updated_by' => $this->workspace->userId()])->save();
                     $saved[] = $asana->id;
@@ -110,9 +117,12 @@ class CatalogExchange
         }
     }
 
-    private function find(string $id, bool $lock = false): Asana
+    private function find(string $workspaceId, string $id, bool $lock = false): Asana
     {
-        $query = Asana::where('workspace_id', $this->workspace->id());
+        $query = Asana::where('workspace_id', $workspaceId);
+        if ($this->workspace->commonId() !== null) {
+            $query->where('superseded_starter', false);
+        }
 
         return ($lock ? $query->lockForUpdate() : $query)->findOrFail($id);
     }

@@ -4,7 +4,7 @@ import { computed, ref, watch } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import { errorText, type Asana } from '../types';
+import { errorText, libraryQuery, type Asana, type AsanaLibrary } from '../types';
 import {
   dimensions,
   dimensionLabels,
@@ -13,7 +13,7 @@ import {
   type FacetDictionary,
 } from '../facets';
 import FacetChoices from './FacetChoices.vue';
-const props = defineProps<{ open: boolean; cards: Asana[] }>();
+const props = defineProps<{ open: boolean; cards: Asana[]; library?: AsanaLibrary }>();
 const emit = defineEmits<{ close: []; saved: [] }>();
 const page = usePage();
 const values = ref<FacetAssignments>(emptyAssignments()),
@@ -30,6 +30,8 @@ interface Result {
 }
 const preview = ref<Result | null>(null);
 let manifest: unknown = null;
+const workspaceId = computed(() => props.cards[0]?.workspace_id);
+const targetQuery = computed(() => libraryQuery(props.library, workspaceId.value));
 const names = computed(() =>
   Object.fromEntries(dimensions.flatMap((d) => dictionary.value[d].map((v) => [v.id, v.name]))),
 );
@@ -43,7 +45,9 @@ watch(
     verified.value = false;
     error.value = '';
     try {
-      dictionary.value = (await api<{ facets: FacetDictionary }>('/api/categories')).facets;
+      dictionary.value = (
+        await api<{ facets: FacetDictionary }>(`/api/categories?${targetQuery.value}`)
+      ).facets;
     } catch (failure) {
       error.value = errorText(failure);
     }
@@ -58,12 +62,16 @@ watch(
   { deep: true },
 );
 async function review() {
+  if (props.cards.some((card) => card.workspace_id !== workspaceId.value)) {
+    error.value = 'Для общей разметки выберите карточки из одного каталога.';
+    return;
+  }
   busy.value = true;
   error.value = '';
   const auth = page.props.auth as { workspace?: { id: string } };
   manifest = {
     format: 'ribka-classification-v1',
-    workspace_id: auth.workspace?.id,
+    workspace_id: workspaceId.value || auth.workspace?.id,
     mode: mode.value,
     items: props.cards.map((card) => ({
       asana_id: card.id,
@@ -77,7 +85,7 @@ async function review() {
     })),
   };
   try {
-    preview.value = await api<Result>('/api/asanas/classify', {
+    preview.value = await api<Result>(`/api/asanas/classify?${targetQuery.value}`, {
       method: 'POST',
       body: JSON.stringify({ manifest, apply: false }),
     });
@@ -92,7 +100,10 @@ async function apply() {
   busy.value = true;
   error.value = '';
   try {
-    await api('/api/asanas/classify', { method: 'POST', body: JSON.stringify({ manifest, apply: true }) });
+    await api(`/api/asanas/classify?${targetQuery.value}`, {
+      method: 'POST',
+      body: JSON.stringify({ manifest, apply: true }),
+    });
     emit('saved');
     emit('close');
   } catch (failure) {

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Catalog\Http;
 
-use App\Modules\Access\PublicApi\WorkspaceContext;
+use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Billing\PublicApi\Entitlements;
 use App\Modules\Catalog\Models\Asana;
 use App\Modules\Catalog\Models\Category;
@@ -26,7 +26,29 @@ use Illuminate\Validation\ValidationException;
 
 class AsanaController
 {
-    public function __construct(private WorkspaceContext $workspace, private AssetStore $assets, private CatalogReader $reader, private CollectionMembership $collections) {}
+    public function __construct(private CatalogWorkspace $workspace, private AssetStore $assets, private CatalogReader $reader, private CollectionMembership $collections) {}
+
+    public function context(): JsonResponse
+    {
+        $commonId = $this->workspace->commonId();
+        $personalIds = $this->workspace->personalIds();
+        $visible = $commonId !== null ? [$commonId, ...$personalIds] : $personalIds;
+        $visibleCards = Asana::query()->whereIn('workspace_id', $visible);
+        if ($commonId !== null) {
+            $visibleCards->where('superseded_starter', false);
+        }
+        $revision = $visibleCards->selectRaw('count(*) as cards, coalesce(sum(revision), 0) as revisions, max(updated_at) as changed')
+            ->toBase()->first();
+
+        return response()->json([
+            'common_enabled' => $commonId !== null,
+            'can_edit_common' => $commonId !== null && $this->workspace->isAdmin(),
+            'common_workspace_id' => $commonId,
+            'personal_workspace_id' => $personalIds[0] ?? null,
+            'personal_workspace_ids' => $personalIds,
+            'version' => hash('sha256', json_encode([$visible, $revision], JSON_THROW_ON_ERROR)),
+        ])->header('Cache-Control', 'private, no-store');
+    }
 
     public function index(Request $request): JsonResponse
     {
@@ -52,20 +74,20 @@ class AsanaController
 
     public function store(Request $request): JsonResponse
     {
-        $data = $this->validate($request, false);
-        $asset = $this->assets->store($request->file('image'));
+        $workspaceId = $this->workspace->id($this->workspace->library() === 'common' ? 'common' : 'personal');
+        $this->workspace->assertWritable($workspaceId);
+        $data = $this->validate($request, false, $workspaceId);
+        $asset = $this->assets->storeCatalogImage($request->file('image'), $workspaceId);
         try {
-            $asana = DB::transaction(function () use ($data, $asset) {
-                $this->collections->lockWorkspace();
-                $limits = app(Entitlements::class);
-                $limits->lock($this->workspace->id());
-                $limits->assertCanCreate($this->workspace->id(), 'asanas', Asana::countedForQuota($this->workspace->id())->count());
+            $asana = DB::transaction(function () use ($data, $asset, $workspaceId) {
+                $this->collections->lockWorkspace($workspaceId);
+                $this->assertCanCreate($workspaceId);
                 $asana = new Asana([
-                    'workspace_id' => $this->workspace->id(), 'created_by' => $this->workspace->userId(),
+                    'workspace_id' => $workspaceId, 'created_by' => $this->workspace->userId(),
                     'updated_by' => $this->workspace->userId(), 'current_image_asset_id' => $asset['id'], 'revision' => 1,
                 ]);
                 $this->apply($asana, $data);
-                $this->collections->addAsana($asana->id, $data['collection_ids'] ?? []);
+                $this->collections->addAsana($asana->id, $data['collection_ids'] ?? [], $workspaceId);
 
                 return $asana;
             });
@@ -79,13 +101,13 @@ class AsanaController
 
     public function update(Request $request, string $id): JsonResponse
     {
-        $this->find($id);
-        $data = $this->validate($request, true);
-        $asset = $request->hasFile('image') ? $this->assets->store($request->file('image')) : null;
+        $workspaceId = $this->editableCard($id)->workspace_id;
+        $data = $this->validate($request, true, $workspaceId);
+        $asset = $request->hasFile('image') ? $this->assets->storeCatalogImage($request->file('image'), $workspaceId) : null;
         try {
-            $asana = DB::transaction(function () use ($id, $data, $asset) {
-                $this->collections->lockWorkspace();
-                $asana = $this->find($id, true);
+            $asana = DB::transaction(function () use ($id, $data, $asset, $workspaceId) {
+                $this->collections->lockWorkspace($workspaceId);
+                $asana = $this->editableCard($id, true);
                 $this->checkRevision($asana, $data['expected_revision']);
                 if ($asset) {
                     $asana->current_image_asset_id = $asset['id'];
@@ -96,8 +118,8 @@ class AsanaController
                 $asana->revision++;
                 $this->apply($asana, $data);
                 if (array_key_exists('collection_ids', $data)) {
-                    $this->collections->syncAsana($asana->id, $data['collection_ids']);
-                } elseif (! ($this->collections->collectionIdsForAsanas([$asana->id])[$asana->id] ?? [])) {
+                    $this->collections->syncAsana($asana->id, $data['collection_ids'], $workspaceId);
+                } elseif (! ($this->collections->collectionIdsForAsanas([$asana->id], $workspaceId)[$asana->id] ?? [])) {
                     throw ValidationException::withMessages(['collection_ids' => 'Выберите хотя бы одну действующую подборку.']);
                 }
 
@@ -126,7 +148,8 @@ class AsanaController
     public function duplicate(Request $request, string $id): JsonResponse
     {
         $input = $request->validate(['name' => ['required', 'string', 'max:160'], 'expected_revision' => ['required', 'integer', 'min:1']]);
-        $source = $this->find($id);
+        $source = $this->editableCard($id);
+        $workspaceId = $source->workspace_id;
         $original = $this->assets->originalData($source->current_image_asset_id);
         $bytes = base64_decode(substr($original['data_url'], strpos($original['data_url'], ',') + 1), true);
         if ($bytes === false) {
@@ -138,19 +161,17 @@ class AsanaController
         }
         try {
             fwrite($temp, $bytes);
-            $asset = $this->assets->store(new UploadedFile(stream_get_meta_data($temp)['uri'], 'variant.png', null, null, true));
+            $asset = $this->assets->storeCatalogImage(new UploadedFile(stream_get_meta_data($temp)['uri'], 'variant.png', null, null, true), $workspaceId);
         } finally {
             fclose($temp);
         }
         try {
-            $card = DB::transaction(function () use ($id, $input, $asset) {
-                $this->collections->lockWorkspace();
-                $limits = app(Entitlements::class);
-                $limits->lock($this->workspace->id());
-                $limits->assertCanCreate($this->workspace->id(), 'asanas', Asana::countedForQuota($this->workspace->id())->count());
-                $source = $this->find($id, true);
+            $card = DB::transaction(function () use ($id, $input, $asset, $workspaceId) {
+                $this->collections->lockWorkspace($workspaceId);
+                $this->assertCanCreate($workspaceId);
+                $source = $this->editableCard($id, true);
                 $this->checkRevision($source, $input['expected_revision']);
-                $card = $source->replicate(['id', 'import_key', 'import_source', 'starter_card', 'created_at', 'updated_at', 'archived_at']);
+                $card = $source->replicate(['id', 'import_key', 'import_source', 'starter_card', 'superseded_starter', 'created_at', 'updated_at', 'archived_at']);
                 $card->setRelations([]);
                 $card->forceFill(['name' => trim($input['name']), 'normalized_name' => Names::normalize($input['name']),
                     'normalized_search_text' => Names::normalize(implode(' ', [$input['name'], $source->alternate_name ?? '', $source->sanskrit_cyrillic ?? '', $source->sanskrit_latin ?? '', ...$source->aliases->pluck('name')->all()])),
@@ -161,8 +182,8 @@ class AsanaController
                 if ($card->drawing_source !== null) {
                     app(NativeImages::class)->remember($asset['id'], $card->drawing_source);
                 }
-                $memberships = $this->collections->collectionIdsForAsanas([$id])[$id] ?? [];
-                $this->collections->addAsana($card->id, $memberships ?: [$this->collections->starterCollection()]);
+                $memberships = $this->collections->collectionIdsForAsanas([$id], $workspaceId)[$id] ?? [];
+                $this->collections->addAsana($card->id, $memberships ?: [$this->collections->starterCollection($workspaceId)], $workspaceId);
 
                 return $card;
             });
@@ -186,7 +207,7 @@ class AsanaController
         $data = $request->validate(['favorite' => ['required', 'boolean']]);
         $this->find($id);
         DB::table('catalog_asana_preferences')->upsert([
-            ['workspace_id' => $this->workspace->id(), 'user_id' => $this->workspace->userId(), 'asana_id' => $id, 'favorite' => $data['favorite'], 'last_used_at' => null],
+            ['workspace_id' => $this->workspace->privateWorkspaceId(), 'user_id' => $this->workspace->userId(), 'asana_id' => $id, 'favorite' => $data['favorite'], 'last_used_at' => null],
         ], ['workspace_id', 'user_id', 'asana_id'], ['favorite']);
 
         return response()->json(['favorite' => (bool) $data['favorite']]);
@@ -195,19 +216,16 @@ class AsanaController
     private function setArchived(Request $request, string $id, bool $archived): JsonResponse
     {
         $data = $request->validate(['expected_revision' => ['required', 'integer', 'min:1']]);
-        $asana = DB::transaction(function () use ($id, $data, $archived) {
-            $this->collections->lockWorkspace();
-            $limits = app(Entitlements::class);
-            if (! $archived) {
-                $limits->lock($this->workspace->id());
-            }
-            $asana = $this->find($id, true);
+        $workspaceId = $this->editableCard($id)->workspace_id;
+        $asana = DB::transaction(function () use ($id, $data, $archived, $workspaceId) {
+            $this->collections->lockWorkspace($workspaceId);
+            $asana = $this->editableCard($id, true);
             $this->checkRevision($asana, $data['expected_revision']);
-            if (! $archived && (! ($this->collections->collectionIdsForAsanas([$asana->id])[$asana->id] ?? []))) {
+            if (! $archived && (! ($this->collections->collectionIdsForAsanas([$asana->id], $workspaceId)[$asana->id] ?? []))) {
                 throw ValidationException::withMessages(['asana' => 'Перед восстановлением укажите действующую подборку в карточке.']);
             }
             if (! $archived && $asana->archived_at && ! $asana->starter_card) {
-                $limits->assertCanCreate($this->workspace->id(), 'asanas', Asana::countedForQuota($this->workspace->id())->count());
+                $this->assertCanCreate($workspaceId);
             }
             $asana->forceFill(['archived_at' => $archived ? now() : null, 'revision' => $asana->revision + 1, 'updated_by' => $this->workspace->userId()])->save();
 
@@ -217,7 +235,16 @@ class AsanaController
         return $this->response($asana);
     }
 
-    private function validate(Request $request, bool $update): array
+    private function assertCanCreate(string $workspaceId): void
+    {
+        if ($workspaceId !== $this->workspace->commonId()) {
+            $limits = app(Entitlements::class);
+            $limits->lock($workspaceId);
+            $limits->assertCanCreate($workspaceId, 'asanas', Asana::countedForQuota($workspaceId)->count());
+        }
+    }
+
+    private function validate(Request $request, bool $update, string $workspaceId): array
     {
         if ($request->exists('pose_source')) {
             $pose = app(PoseSource::class)->validate($request->input('pose_source'));
@@ -296,11 +323,11 @@ class AsanaController
             'drawing_source' => ['sometimes', 'nullable', 'array'],
             'expected_revision' => [$update ? 'required' : 'sometimes', 'integer', 'min:1'],
         ]);
-        if (isset($data['category_ids']) && Category::where('workspace_id', $this->workspace->id())->whereNull('dimension')->whereIn('id', $data['category_ids'])->count() !== count($data['category_ids'])) {
+        if (isset($data['category_ids']) && Category::where('workspace_id', $workspaceId)->whereNull('dimension')->whereIn('id', $data['category_ids'])->count() !== count($data['category_ids'])) {
             throw ValidationException::withMessages(['category_ids' => 'Одна из выбранных категорий недоступна.']);
         }
         if (isset($data['facet_assignments'])) {
-            $data['facet_assignments'] = app(Facets::class)->validate($data['facet_assignments'], $this->workspace->id());
+            $data['facet_assignments'] = app(Facets::class)->validate($data['facet_assignments'], $workspaceId);
         }
         foreach ($data['relations'] ?? [] as $index => $relation) {
             $data['relations'][$index]['asana_id'] = strtolower($relation['asana_id']);
@@ -312,7 +339,7 @@ class AsanaController
     private function apply(Asana $asana, array $data): void
     {
         if (isset($data['facet_assignments'])) {
-            app(Facets::class)->validate($data['facet_assignments'], $this->workspace->id(), true);
+            app(Facets::class)->validate($data['facet_assignments'], $asana->workspace_id, true);
         }
         $asana->name = $data['name'] ?? $asana->name;
         if (array_key_exists('pose_source', $data)) {
@@ -357,7 +384,7 @@ class AsanaController
         }
         if (array_key_exists('relations', $data)) {
             $ids = array_values(array_unique(array_column($data['relations'], 'asana_id')));
-            $targets = Asana::query()->select(['id', 'archived_at'])->where('workspace_id', $this->workspace->id())->whereIn('id', $ids)->sharedLock()->get()->keyBy('id');
+            $targets = Asana::query()->select(['id', 'archived_at'])->where('workspace_id', $asana->workspace_id)->whereIn('id', $ids)->sharedLock()->get()->keyBy('id');
             $previous = DB::table('catalog_asana_relations')->where('asana_id', $asana->id)->get()->keyBy(fn ($relation) => $relation->related_asana_id.':'.$relation->kind);
             if (in_array($asana->id, $ids, true) || $targets->count() !== count($ids)) {
                 throw ValidationException::withMessages(['relations' => 'Связанный вариант недоступен или совпадает с этой асаной.']);
@@ -381,9 +408,18 @@ class AsanaController
 
     private function find(string $id, bool $lock = false): Asana
     {
-        $query = Asana::where('workspace_id', $this->workspace->id());
+        $query = Asana::whereIn('workspace_id', $this->workspace->ids());
 
         return ($lock ? $query->lockForUpdate() : $query)->findOrFail($id);
+    }
+
+    private function editableCard(string $id, bool $lock = false): Asana
+    {
+        $asana = $this->find($id, $lock);
+        $this->workspace->assertWritable($asana->workspace_id);
+        abort_if($asana->superseded_starter && $this->workspace->commonId() !== null, 409, 'Эта карточка заменена версией из общего каталога.');
+
+        return $asana;
     }
 
     private function checkRevision(Asana $asana, int $revision): void

@@ -14,6 +14,7 @@ Route::prefix('api')->group(function () {
     Route::get('figure-comparison/availability', [FigureComparisonController::class, 'available']);
     Route::post('catalog-json/export', [ExchangeController::class, 'export']);
     Route::post('catalog-json/import', [ExchangeController::class, 'import'])->middleware('throttle:uploads');
+    Route::get('asanas/catalog-context', [AsanaController::class, 'context']);
     Route::get('asanas/facets', [AsanaController::class, 'facetCounts']);
     Route::post('asanas/classify', [AsanaController::class, 'classify']);
     Route::get('asanas', [AsanaController::class, 'index']);

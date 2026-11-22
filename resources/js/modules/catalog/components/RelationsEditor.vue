@@ -2,8 +2,14 @@
 import AppSelect from '@/shared/AppSelect.vue';
 import { ref } from 'vue';
 import CatalogSelectDialog from './CatalogSelectDialog.vue';
-import { relationLabels, type RelationKind, type AsanaRelation, type Asana } from '../types';
-const props = defineProps<{ asanaId: string; disabled?: boolean }>();
+import {
+  relationLabels,
+  type RelationKind,
+  type AsanaRelation,
+  type Asana,
+  type AsanaLibrary,
+} from '../types';
+const props = defineProps<{ asanaId: string; disabled?: boolean; library?: AsanaLibrary }>();
 const values = defineModel<AsanaRelation[]>({ required: true });
 const kind = ref<RelationKind>('simpler'),
   open = ref(false);
@@ -39,6 +45,7 @@ function add(cards: Asana[]) {
       </button>
     </div>
     <CatalogSelectDialog
+      :library="library || 'personal'"
       :open="open"
       existing-label="Недоступна для выбора"
       :existing-ids="[asanaId, ...values.filter((v) => v.kind === kind).map((v) => v.asana_id)]"

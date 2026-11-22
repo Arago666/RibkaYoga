@@ -3,9 +3,9 @@ import { ref, watch } from 'vue';
 import { Plus, Pencil, Trash2, X, Check } from '@lucide/vue';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import { errorText, type Category } from '../types';
+import { errorText, libraryQuery, type AsanaLibrary, type Category } from '../types';
 
-const props = defineProps<{ open: boolean; categories: Category[] }>();
+const props = defineProps<{ open: boolean; categories: Category[]; library?: AsanaLibrary }>();
 const emit = defineEmits<{ close: []; changed: [] }>();
 const name = ref('');
 const error = ref('');
@@ -28,7 +28,10 @@ async function create() {
   busy.value = true;
   error.value = '';
   try {
-    await api('/api/categories', { method: 'POST', body: JSON.stringify({ name: name.value.trim() }) });
+    await api(`/api/categories?${libraryQuery(props.library)}`, {
+      method: 'POST',
+      body: JSON.stringify({ name: name.value.trim() }),
+    });
     name.value = '';
     emit('changed');
   } catch (failure) {

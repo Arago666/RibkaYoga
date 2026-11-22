@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
-import { Plus, Search, Images, Layers3, Check, X, ChevronLeft, ChevronRight } from '@lucide/vue';
+import { Plus, Search, Images, Layers3, Check, X, ChevronLeft, ChevronRight, UserRound } from '@lucide/vue';
 import ActionMenu from '@/shared/ActionMenu.vue';
 import AsanaCategoryDialog from '../components/AsanaCategoryDialog.vue';
 import AppShell from '@/shared/AppShell.vue';
@@ -14,7 +14,8 @@ import UploadDialog from '../components/UploadDialog.vue';
 import TaxonomyDialog from '../components/TaxonomyDialog.vue';
 import AddToCollectionDialog from '../../collections/components/AddToCollectionDialog.vue';
 import CollectionsPanel from '../../collections/components/CollectionsPanel.vue';
-import { cardCount, errorText, type Asana, type Category, type Page } from '../types';
+import { cardCount, errorText, type Asana, type AsanaLibrary, type Category, type Page } from '../types';
+import { useCatalogUpdates } from '../useCatalogUpdates';
 import { emptyFilters, filtersFromUrl, setFilterParams } from '../facets';
 import FacetFilters from '../components/FacetFilters.vue';
 import ClassificationDialog from '../components/ClassificationDialog.vue';
@@ -32,6 +33,7 @@ const filterOrdering = computed({
 const initial = new URL(window.location.href);
 filters.value = filtersFromUrl(initial.searchParams);
 const tab = ref(initial.searchParams.get('tab') === 'collections' ? 'collections' : 'asanas');
+const library = ref<AsanaLibrary>(initial.searchParams.get('library') === 'personal' ? 'personal' : 'common');
 const query = ref(initial.searchParams.get('q') || ''),
   category = ref(''),
   archive = ref(initial.searchParams.get('archive') || 'active'),
@@ -51,11 +53,56 @@ const uploadOpen = ref(false),
   preview = ref<Asana | null>(null),
   editing = ref<Asana | null>(null);
 const collectionsPanel = ref<InstanceType<typeof CollectionsPanel> | null>(null);
+const context = useCatalogUpdates(
+  () => {
+    if (!canUsePersonal.value && tab.value === 'collections') tab.value = 'asanas';
+    void load();
+    void loadMetadata();
+    void collectionsPanel.value?.refresh();
+  },
+  () =>
+    !(
+      busy.value ||
+      uploadOpen.value ||
+      editing.value ||
+      categoryCard.value ||
+      taxonomyOpen.value ||
+      classificationOpen.value ||
+      addToCollection.value
+    ),
+);
+const canUsePersonal = computed(() => context.value?.personal_workspace_id != null);
+const activeLibrary = computed<AsanaLibrary>(() => {
+  if (context.value && !canUsePersonal.value) return 'common';
+  return context.value?.common_enabled === false ? 'personal' : library.value;
+});
+const canManage = computed(() =>
+  activeLibrary.value === 'personal' ? canUsePersonal.value : !!context.value?.can_edit_common,
+);
+function switchLibrary(next: AsanaLibrary) {
+  tab.value = 'asanas';
+  if (library.value === next) return;
+  library.value = next;
+  result.value = null;
+  selection.value = new Map();
+  categories.value = [];
+  filters.value = emptyFilters();
+  category.value = '';
+  page.value = 1;
+  void load();
+  void loadMetadata();
+}
+function openUpload() {
+  if (!canUsePersonal.value && !canManage.value) return;
+  if (!canManage.value || tab.value === 'collections') switchLibrary('personal');
+  uploadOpen.value = true;
+}
 function uploaded() {
   void load();
   void collectionsPanel.value?.refresh();
 }
 let sequence = 0;
+let metadataSequence = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 const selectedIds = computed(() => [...selection.value.keys()]);
 const hasFilters = computed(() =>
@@ -70,7 +117,9 @@ const hasFilters = computed(() =>
 const visibleSelected = computed(
   () =>
     Boolean(result.value?.data.length) &&
-    result.value!.data.filter((card) => !card.archived_at).every((card) => selection.value.has(card.id)),
+    result
+      .value!.data.filter((card) => !card.archived_at && card.can_edit !== false)
+      .every((card) => selection.value.has(card.id)),
 );
 function updateUrl() {
   const url = new URL(window.location.href);
@@ -78,6 +127,7 @@ function updateUrl() {
   url.searchParams.delete('image_style');
   const values: Record<string, string> = {
     tab: tab.value === 'collections' ? 'collections' : '',
+    library: context.value?.common_enabled === false ? '' : activeLibrary.value,
     q: query.value,
     category: category.value,
     archive: archive.value === 'active' ? '' : archive.value,
@@ -96,7 +146,7 @@ async function load() {
   updateUrl();
   try {
     const response = await api<Page<Asana>>(
-      `/api/asanas?${setFilterParams(new URLSearchParams({ q: query.value, category: category.value, archive: archive.value, sort: sort.value, page: String(page.value) }), filters.value)}`,
+      `/api/asanas?${setFilterParams(new URLSearchParams({ library: activeLibrary.value, q: query.value, category: category.value, archive: archive.value, sort: sort.value, page: String(page.value) }), filters.value)}`,
     );
     if (request === sequence) {
       if (page.value > response.last_page) {
@@ -111,12 +161,15 @@ async function load() {
   }
 }
 async function loadMetadata() {
+  const request = ++metadataSequence;
   metadataError.value = '';
   try {
-    categories.value = (await api<{ data: Category[] }>('/api/categories')).data;
+    const response = await api<{ data: Category[] }>(`/api/categories?library=${activeLibrary.value}`);
+    if (request !== metadataSequence) return;
+    categories.value = response.data;
     if (category.value && !categories.value.some((item) => item.id === category.value)) category.value = '';
   } catch (failure) {
-    metadataError.value = errorText(failure);
+    if (request === metadataSequence) metadataError.value = errorText(failure);
   }
 }
 watch(query, () => {
@@ -149,8 +202,10 @@ onMounted(() => {
 onBeforeUnmount(() => {
   clearTimeout(timer);
   sequence++;
+  metadataSequence++;
 });
 function toggle(card: Asana) {
+  if (card.can_edit === false) return;
   const next = new Map(selection.value);
   next.has(card.id) ? next.delete(card.id) : next.set(card.id, card);
   selection.value = next;
@@ -160,7 +215,7 @@ function selectVisible() {
   const next = new Map(selection.value);
   const remove = visibleSelected.value;
   for (const card of result.value?.data || [])
-    if (!card.archived_at) remove ? next.delete(card.id) : next.set(card.id, card);
+    if (!card.archived_at && card.can_edit !== false) remove ? next.delete(card.id) : next.set(card.id, card);
   selection.value = next;
 }
 function clearFilters() {
@@ -234,24 +289,54 @@ async function taxonomyChanged() {
       description="Ваши асаны, рисунки и подборки — в одном месте."
     >
       <div class="library-actions">
-        <button class="btn btn-primary" @click="uploadOpen = true"><Plus :size="19" /> Добавить асаны</button>
+        <button v-if="canManage || canUsePersonal" class="btn btn-primary" @click="openUpload">
+          <Plus :size="19" /> {{ canManage ? 'Добавить асаны' : 'Добавить в мои' }}
+        </button>
       </div>
     </PageHeading>
     <div class="library-nav">
       <div class="tabs">
-        <button class="tab" :class="{ active: tab === 'asanas' }" @click="tab = 'asanas'">
-          <Images :size="17" /> Все асаны <span class="tab-count">{{ result?.total ?? '…' }}</span></button
-        ><button class="tab" :class="{ active: tab === 'collections' }" @click="tab = 'collections'">
+        <button
+          v-if="context?.common_enabled"
+          class="tab"
+          :class="{ active: tab === 'asanas' && activeLibrary === 'common' }"
+          @click="switchLibrary('common')"
+        >
+          <Images :size="17" /> Общие
+          <span v-if="tab === 'asanas' && activeLibrary === 'common' && result" class="tab-count">{{
+            result.total
+          }}</span>
+        </button>
+        <button
+          v-if="canUsePersonal"
+          class="tab"
+          :class="{ active: tab === 'asanas' && activeLibrary === 'personal' }"
+          @click="switchLibrary('personal')"
+        >
+          <UserRound v-if="context?.common_enabled" :size="17" /><Images v-else :size="17" />
+          {{ context?.common_enabled ? 'Мои' : 'Все асаны' }}
+          <span v-if="tab === 'asanas' && activeLibrary === 'personal' && result" class="tab-count">{{
+            result.total
+          }}</span>
+        </button>
+        <button
+          v-if="canUsePersonal"
+          class="tab"
+          :class="{ active: tab === 'collections' }"
+          @click="tab = 'collections'"
+        >
           <Layers3 :size="17" /> Подборки
         </button>
       </div>
       <ActionMenu label="Настройки библиотеки">
-        <a v-if="comparisonAvailable" href="/figure-comparison" target="_blank" rel="noopener"
+        <a v-if="comparisonAvailable && canManage" href="/figure-comparison" target="_blank" rel="noopener"
           >Сравнение рисунков</a
         >
         <a href="/settings">Настройки отображения</a>
-        <button @click="taxonomyOpen = true">Управление категориями</button>
-        <button @click="selectVisible">
+        <button v-if="canManage && tab === 'asanas'" @click="taxonomyOpen = true">
+          Управление категориями
+        </button>
+        <button v-if="canManage && tab === 'asanas'" @click="selectVisible">
           {{ visibleSelected ? 'Снять выбор с видимых' : 'Выбрать видимые' }}
         </button>
       </ActionMenu>
@@ -278,7 +363,7 @@ async function taxonomyChanged() {
         <FacetFilters
           v-model="filters"
           v-model:ordering="filterOrdering"
-          :context="{ q: query, category, archive, sort }"
+          :context="{ q: query, category, archive, sort, library: activeLibrary }"
           label="Фильтры"
           show-ordering
         />
@@ -298,7 +383,7 @@ async function taxonomyChanged() {
           ><button class="btn btn-ghost" @click="selection = new Map()">Сбросить</button>
         </div>
         <button class="btn btn-secondary" @click="classificationOpen = true">Разметить</button>
-        <button class="btn btn-primary" @click="addToCollection = true">
+        <button v-if="canUsePersonal || canManage" class="btn btn-primary" @click="addToCollection = true">
           <Layers3 :size="17" /> Добавить в подборку
         </button>
       </div>
@@ -315,7 +400,7 @@ async function taxonomyChanged() {
             :key="card.id"
             :card="card"
             :selected="selection.has(card.id)"
-            :selectable="!card.archived_at"
+            :selectable="!card.archived_at && card.can_edit !== false"
             @select="toggle"
             @preview="preview = $event"
             @edit="editing = $event"
@@ -340,7 +425,7 @@ async function taxonomyChanged() {
           }}
         </p>
         <button v-if="hasFilters" class="btn btn-secondary" @click="clearFilters">Сбросить фильтры</button
-        ><button v-else class="btn btn-primary" @click="uploadOpen = true">
+        ><button v-else-if="canManage" class="btn btn-primary" @click="openUpload">
           <Plus :size="18" /> Добавить первые асаны
         </button>
       </div>
@@ -357,7 +442,7 @@ async function taxonomyChanged() {
         </button>
       </div>
     </template>
-    <CollectionsPanel v-else ref="collectionsPanel" />
+    <CollectionsPanel v-else-if="canUsePersonal" ref="collectionsPanel" library="personal" />
     <AsanaCategoryDialog
       :card="categoryCard"
       :categories="categories"
@@ -367,6 +452,7 @@ async function taxonomyChanged() {
     <ClassificationDialog
       :open="classificationOpen"
       :cards="[...selection.values()]"
+      :library="activeLibrary"
       @close="classificationOpen = false"
       @saved="
         selection = new Map();
@@ -376,12 +462,14 @@ async function taxonomyChanged() {
     <UploadDialog
       :open="uploadOpen"
       :categories="categories"
+      :library="activeLibrary"
       @close="uploadOpen = false"
       @uploaded="uploaded"
     />
     <AsanaEditDialog :card="editing" :categories="categories" @close="editing = null" @saved="load" />
     <AsanaPreview
       :card="preview"
+      :can-add-to-collection="canUsePersonal"
       @close="preview = null"
       @related="preview = $event"
       @created="
@@ -393,12 +481,14 @@ async function taxonomyChanged() {
     <TaxonomyDialog
       :open="taxonomyOpen"
       :categories="categories"
+      :library="activeLibrary"
       @close="taxonomyOpen = false"
       @changed="taxonomyChanged"
     />
     <AddToCollectionDialog
       :open="addToCollection"
       :asana-ids="selectedIds"
+      :library="activeLibrary"
       @close="addToCollection = false"
       @saved="collectionSaved"
     />
