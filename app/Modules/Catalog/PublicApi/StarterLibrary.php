@@ -21,22 +21,53 @@ class StarterLibrary
 
     public function copyToWorkspace(string $workspaceId): void
     {
+        $this->copy($workspaceId);
+    }
+
+    /** Add an approved portion of the starter library to an existing workspace. */
+    public function addMissingToWorkspace(string $workspaceId, array $importKeys): int
+    {
+        $context = $this->workspace->details();
+        abort_unless($context['id'] === $workspaceId && $context['role'] === 'owner', 403);
+
+        return $importKeys ? $this->copy($workspaceId, array_values(array_unique($importKeys))) : 0;
+    }
+
+    private function copy(string $workspaceId, ?array $importKeys = null): int
+    {
         abort_unless($workspaceId === $this->workspace->id(), 403);
         app(Facets::class)->ensure($workspaceId);
-        if (Asana::where('workspace_id', $workspaceId)->exists()) {
-            return;
+        if ($importKeys === null && Asana::where('workspace_id', $workspaceId)->exists()) {
+            return 0;
         }
         $root = resource_path('imports/spinal-five-20261102/starter');
         if (! is_file($root.'/dataset.json.gz') || ! is_readable($root.'/dataset.json.gz')) {
             throw new \RuntimeException('Новая стартовая библиотека асан не подготовлена. Добавьте набор spinal-five-20261102 перед регистрацией пользователей.');
         }
         $tables = json_decode(gzdecode(file_get_contents($root.'/dataset.json.gz')), true, 512, JSON_THROW_ON_ERROR)['tables'];
+        $sources = array_filter($tables['catalog_asanas'], fn ($source) => ! $source['archived_at']);
+        if ($importKeys !== null) {
+            $requested = array_fill_keys($importKeys, true);
+            $sources = array_filter($sources, fn ($source) => isset($requested[$source['import_key'] ?? '']));
+            if (count($sources) !== count($requested)) {
+                throw new \InvalidArgumentException('Некоторые карточки отсутствуют в стартовой библиотеке.');
+            }
+        }
         $pending = [];
         try {
-            DB::transaction(function () use ($workspaceId, $root, $tables, &$pending) {
+            return DB::transaction(function () use ($workspaceId, $root, $tables, $sources, $importKeys, &$pending) {
                 $this->collections->lockWorkspace();
-                if (Asana::where('workspace_id', $workspaceId)->exists()) {
-                    return;
+                $workspaceCards = Asana::where('workspace_id', $workspaceId);
+                if ($importKeys === null && $workspaceCards->exists()) {
+                    return 0;
+                }
+                if ($importKeys !== null) {
+                    // An archived copy still owns its import key and must not be recreated.
+                    $existing = $workspaceCards->whereIn('import_key', $importKeys)->pluck('id', 'import_key')->all();
+                    $sources = array_filter($sources, fn ($source) => ! isset($existing[$source['import_key']]));
+                    if (! $sources) {
+                        return 0;
+                    }
                 }
                 $folder = $this->collections->starterCollection();
                 $categories = [];
@@ -53,10 +84,7 @@ class StarterLibrary
                 $images = array_column($tables['media_assets'], null, 'id');
                 $mapping = [];
                 $classifier = app(StarterClassification::class);
-                foreach ($tables['catalog_asanas'] as $source) {
-                    if ($source['archived_at']) {
-                        continue;
-                    }
+                foreach ($sources as $source) {
                     foreach (['drawing_source', 'steps', 'teacher_cues', 'benefits', 'equipment', 'precautions', 'adaptations', 'editorial'] as $field) {
                         if (is_string($source[$field] ?? null)) {
                             $source[$field] = json_decode($source[$field], true, 512, JSON_THROW_ON_ERROR);
@@ -77,7 +105,33 @@ class StarterLibrary
                     $asset = $this->assets->store(new UploadedFile($path, $image['original_filename'], null, null, true));
                     $pending[] = $asset['id'];
                     $aliases = array_column(array_filter($tables['catalog_asana_aliases'], fn ($a) => $a['asana_id'] === $source['id']), 'name');
-                    $asana = Asana::create(['workspace_id' => $workspaceId, 'starter_card' => true, 'name' => $source['name'], 'alternate_name' => $source['alternate_name'] ?? null, 'information_description' => $source['information_description'] ?? null, 'benefits' => $source['benefits'] ?? null, 'normalized_name' => Names::normalize($source['name']), 'normalized_search_text' => Names::normalize(implode(' ', [$source['name'], $source['alternate_name'] ?? '', $source['sanskrit_cyrillic'] ?? '', $source['sanskrit_latin'] ?? '', ...$aliases])), 'current_image_asset_id' => $asset['id'], 'created_by' => $this->workspace->userId(), 'updated_by' => $this->workspace->userId(), 'revision' => 1, 'drawing_source' => $drawing, 'sanskrit_cyrillic' => $source['sanskrit_cyrillic'] ?? null, 'sanskrit_latin' => $source['sanskrit_latin'] ?? null, 'steps' => $source['steps'] ?? null, 'teacher_cues' => $source['teacher_cues'] ?? null, 'equipment' => $source['equipment'] ?? null, 'precautions' => $source['precautions'] ?? null, 'adaptations' => $source['adaptations'] ?? null, 'editorial' => $source['editorial'] ?? null, 'has_bind' => $source['has_bind'] ?? null, 'classification_status' => $source['classification_status'] ?? 'unreviewed']);
+                    $asana = Asana::create([
+                        'workspace_id' => $workspaceId,
+                        'starter_card' => true,
+                        'import_key' => $source['import_key'] ?? null,
+                        'import_source' => $source['import_source'] ?? null,
+                        'name' => $source['name'],
+                        'alternate_name' => $source['alternate_name'] ?? null,
+                        'normalized_name' => Names::normalize($source['name']),
+                        'normalized_search_text' => Names::normalize(implode(' ', [$source['name'], $source['alternate_name'] ?? '', $source['sanskrit_cyrillic'] ?? '', $source['sanskrit_latin'] ?? '', ...$aliases])),
+                        'current_image_asset_id' => $asset['id'],
+                        'created_by' => $this->workspace->userId(),
+                        'updated_by' => $this->workspace->userId(),
+                        'revision' => 1,
+                        'drawing_source' => $drawing,
+                        'information_description' => $source['information_description'] ?? null,
+                        'sanskrit_cyrillic' => $source['sanskrit_cyrillic'] ?? null,
+                        'sanskrit_latin' => $source['sanskrit_latin'] ?? null,
+                        'steps' => $source['steps'] ?? null,
+                        'teacher_cues' => $source['teacher_cues'] ?? null,
+                        'benefits' => $source['benefits'] ?? null,
+                        'equipment' => $source['equipment'] ?? null,
+                        'precautions' => $source['precautions'] ?? null,
+                        'adaptations' => $source['adaptations'] ?? null,
+                        'editorial' => $source['editorial'] ?? null,
+                        'has_bind' => $source['has_bind'] ?? null,
+                        'classification_status' => $source['classification_status'] ?? 'unreviewed',
+                    ]);
                     $mapping[$source['id']] = $asana->id;
                     if ($asana->drawing_source !== null) {
                         app(NativeImages::class)->remember($asset['id'], $asana->drawing_source);
@@ -100,6 +154,8 @@ class StarterLibrary
                         DB::table('catalog_asana_relations')->insertOrIgnore(['asana_id' => $mapping[$relation['asana_id']], 'related_asana_id' => $mapping[$relation['related_asana_id']], 'kind' => $relation['kind']]);
                     }
                 }
+
+                return count($mapping);
             });
         } catch (\Throwable $error) {
             foreach ($pending as $id) {
