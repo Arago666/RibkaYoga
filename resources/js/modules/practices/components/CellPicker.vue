@@ -50,7 +50,7 @@ function saveName() {
 </script>
 
 <template>
-  <Modal :open="open" :title="hasCurrent ? 'Изменить асану' : 'Заполнить ячейку'" @close="emit('close')">
+  <Modal :open="open" :title="hasCurrent ? 'Изменить асану' : 'Заполнить ячейку'" wide @close="emit('close')">
     <section v-if="hasCurrent" class="current-asana" aria-label="Текущая асана в ячейке">
       <img v-if="cell?.card?.image_url" :src="cell.card.image_url" :alt="currentName" />
       <div v-else class="current-asana-text" aria-hidden="true"><Type :size="26" /></div>
@@ -78,13 +78,10 @@ function saveName() {
       >
         <Type :size="18" /> Своё название
       </button>
-      <button class="tab" :disabled="busy" @click="emit('fragment')">Вставить фрагмент / строку</button>
+      <button class="tab" :disabled="busy" @click="emit('fragment')">Фрагмент / строка</button>
     </div>
     <p v-if="error" class="error-banner" role="alert">{{ error }}</p>
     <template v-if="mode === 'library'">
-      <p class="picker-description">
-        Найдите асану по названию или откройте подборку. Нажмите на карточку, чтобы вставить её.
-      </p>
       <p v-if="busy" class="picker-progress" role="status"><LoaderCircle :size="16" /> Добавляем карточку…</p>
       <AsanaPalette
         v-if="open"
@@ -93,6 +90,7 @@ function saveName() {
         :mobile-open="false"
         :disabled="busy"
         embedded
+        continuous
         @select="chooseCard"
       />
     </template>
@@ -118,7 +116,7 @@ function saveName() {
         {{ customName.trim() }}
       </div>
     </form>
-    <template #footer>
+    <template v-if="busy || hasCurrent || mode === 'custom'" #footer>
       <button
         v-if="hasCurrent"
         class="btn btn-danger picker-remove"
@@ -128,9 +126,7 @@ function saveName() {
       >
         <Trash2 :size="17" /> Удалить
       </button>
-      <button class="btn btn-secondary" @click="emit('close')">
-        {{ busy ? 'Отменить вставку' : 'Закрыть' }}
-      </button>
+      <button v-if="busy" class="btn btn-secondary" @click="emit('close')">Отменить вставку</button>
       <button
         v-if="mode === 'custom'"
         class="btn btn-primary"
@@ -148,18 +144,18 @@ function saveName() {
 .current-asana {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 16px;
-  margin-bottom: var(--section-gap);
+  gap: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--surface-soft);
 }
 .current-asana > img,
 .current-asana-text {
-  width: 88px;
-  height: 88px;
-  flex: 0 0 88px;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
   border-radius: 12px;
   background: #fff;
 }
@@ -191,8 +187,12 @@ function saveName() {
   margin-right: auto;
 }
 .picker-modes {
-  gap: 16px;
-  margin-bottom: var(--section-gap);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.picker-modes .tab {
+  font-size: 13px;
+  padding-inline: 12px;
 }
 .picker-description {
   color: var(--muted);
@@ -240,12 +240,10 @@ function saveName() {
   overflow-wrap: anywhere;
   text-align: center;
 }
-@media (max-width: 500px) {
+@media (max-width: 560px) {
   .picker-modes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 12px;
-    overflow: visible;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .picker-modes .tab {
     min-height: var(--control-height);
@@ -253,11 +251,11 @@ function saveName() {
     text-align: center;
     white-space: normal;
     min-width: 0;
-    font-size: 13px;
-    gap: 6px;
+    font-size: 12px;
+    padding-inline: 4px;
   }
-  .picker-modes .tab:last-child {
-    grid-column: 1 / -1;
+  .picker-modes .tab > svg {
+    display: none;
   }
 }
 </style>

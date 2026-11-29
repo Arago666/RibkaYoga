@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppSelect from '@/shared/AppSelect.vue';
+import DrawingPhotoCrop from './DrawingPhotoCrop.vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRaw, watch } from 'vue';
 import { DialogRoot, DialogOverlay, DialogContent, DialogTitle } from 'reka-ui';
 import {
@@ -22,6 +23,9 @@ import {
   RotateCw,
   Maximize2,
   FlipHorizontal2,
+  FlipVertical2,
+  Highlighter,
+  Crop,
   ImagePlus,
   Layers,
   SlidersHorizontal,
@@ -38,7 +42,8 @@ import {
   normalizeSelection,
 } from '../drawingSelection';
 import { uid } from '@/shared/uuid';
-import { canvasFile, downloadJson, imageFileName, type ImageTaskContext } from '../imageTools';
+import { downloadJson, imageFileName, type ImageTaskContext } from '../imageTools';
+import { exportDrawingDocument, paintDrawingDocument } from '../drawingCanvas';
 import {
   cloneDrawing,
   drawingLimits,
@@ -55,6 +60,7 @@ import {
   curveMidpoint,
   confineElement,
   drawingHeadCenter,
+  drawingImagesReady,
   drawElement,
   prepareDrawingImages,
   editPoints,
@@ -92,7 +98,7 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-type Tool = Exclude<DrawingKind, 'image'> | 'asana' | 'select' | 'lasso' | 'rotate' | 'pan';
+type Tool = Exclude<DrawingKind, 'image'> | 'asana' | 'select' | 'lasso' | 'rotate' | 'pan' | 'marker';
 interface Snapshot {
   drawing: DrawingDocument;
   brushWidth: number;
@@ -148,6 +154,19 @@ const showSelection = computed(() => ['asana', 'select', 'lasso', 'rotate'].incl
 const brushWidth = ref(5),
   brushColor = ref('#111111'),
   brushOpacity = ref(1);
+const markerColors = [
+  { color: '#ffe35b', label: 'Жёлтый' },
+  { color: '#ff92b6', label: 'Розовый' },
+  { color: '#89d66b', label: 'Зелёный' },
+  { color: '#77c7fd', label: 'Голубой' },
+  { color: '#bd98ff', label: 'Сиреневый' },
+];
+const markerColor = ref(markerColors[0].color);
+const markerWidth = ref(48);
+const markerTransparency = ref(60);
+const croppingPhoto = ref<DrawingElement | null>(null);
+const cropButton = ref<HTMLButtonElement | null>(null);
+const cropError = ref('');
 const selectedIds = ref<string[]>([]),
   selectionPath = ref<Point[]>([]),
   additiveSelection = ref(false);
@@ -184,6 +203,7 @@ watch(selectedId, (id) => {
   else if (!id) selectedIds.value = [];
 });
 const selected = computed(() => (selectedElements.value.length === 1 ? selectedElements.value[0] : null));
+const selectedPhoto = computed(() => (selected.value?.kind === 'image' ? selected.value : null));
 const multiple = computed(() => selectedElements.value.length > 1);
 const groupBounds = computed(() => selectionBounds(selectedElements.value));
 const current = ref<DrawingElement | null>(null);
@@ -207,6 +227,7 @@ const tools = [
   { id: 'lasso', label: 'Лассо', hint: 'Обвести несколько элементов', icon: MousePointer2 },
   { id: 'rotate', label: 'Вращение', hint: 'Вращать выбранный элемент (R)', icon: RotateCw },
   { id: 'pen', label: 'Перо', hint: 'Рисовать от руки (P)', icon: Pencil },
+  { id: 'marker', label: 'Маркер', hint: 'Выделить полупрозрачным цветом', icon: Highlighter },
   { id: 'eraser', label: 'Ластик', hint: 'Стереть часть рисунка (E)', icon: Eraser },
   { id: 'line', label: 'Линия', hint: 'Провести прямую линию (L)', icon: Minus },
   { id: 'curve', label: 'Кривая', hint: 'Нарисовать изгиб и изменить его точки (C)', icon: Spline },
@@ -262,6 +283,9 @@ const pointNames = computed(() =>
 );
 let interaction: Interaction | null = null;
 let frame = 0;
+let strokeBackground: HTMLCanvasElement | undefined;
+let strokeBackgroundSource: DrawingDocument | undefined;
+let preparingPhotos: DrawingElement[] | undefined;
 let canvasObserver: ResizeObserver | null = null;
 let draftTimer: ReturnType<typeof setTimeout> | null = null;
 let currentDraftKey = '';
@@ -296,7 +320,8 @@ function trimHistory(stack: string[]) {
 }
 function changed() {
   restoreCandidate.value = null;
-  updateDirty();
+  strokeBackgroundSource = undefined;
+  if (!props.sketchbook) updateDirty();
   emit('change', cloneDrawing(drawing.value));
   saveDraftSoon();
   scheduleRender();
@@ -480,6 +505,7 @@ watch(
   () => props.active,
   (value) => {
     if (!value) {
+      croppingPhoto.value = null;
       spacePan.value = false;
       fullscreen.value = false;
       if (interaction) finish();
@@ -506,49 +532,44 @@ watch(
   { flush: 'post' },
 );
 
-function paintDocument(target: HTMLCanvasElement, source: DrawingDocument, showPaper = false) {
-  const ctx = target.getContext('2d');
-  if (!ctx) throw new Error('Браузер не поддерживает рисование.');
-  ctx.clearRect(0, 0, 1024, 1024);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, 1024, 1024);
-  if (source.paper && source.paper.style !== 'blank' && (showPaper || source.paper.print)) {
-    ctx.save();
-    ctx.globalAlpha = source.paper.opacity;
-    ctx.strokeStyle = '#789483';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let position = 32; position < 1024; position += 32) {
-      ctx.moveTo(0, position);
-      ctx.lineTo(1024, position);
-      if (source.paper.style === 'grid') {
-        ctx.moveTo(position, 0);
-        ctx.lineTo(position, 1024);
-      }
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
-  for (const element of source.elements) drawElement(ctx, element, source.smoothing);
-}
 function renderTo(target: HTMLCanvasElement) {
-  paintDocument(target, toRaw(drawing.value), target === canvas.value);
+  const source = toRaw(drawing.value);
   const ctx = target.getContext('2d')!;
-  if (current.value) drawElement(ctx, toRaw(current.value), drawing.value.smoothing);
+  if (interaction?.mode === 'draw') {
+    if (!strokeBackground) {
+      strokeBackground = document.createElement('canvas');
+      strokeBackground.width = source.width;
+      strokeBackground.height = source.height;
+    }
+    if (strokeBackgroundSource !== source) {
+      paintDrawingDocument(strokeBackground, source, true);
+      strokeBackgroundSource = source;
+    }
+    ctx.drawImage(strokeBackground, 0, 0);
+  } else {
+    strokeBackgroundSource = undefined;
+    paintDrawingDocument(target, source, true);
+  }
+  if (current.value) drawElement(ctx, toRaw(current.value), source.smoothing);
   const mirrored = mirroredCurrent();
-  if (mirrored) drawElement(ctx, mirrored, drawing.value.smoothing);
+  if (mirrored) drawElement(ctx, mirrored, source.smoothing);
 }
 function render() {
   if (canvas.value) renderTo(canvas.value);
-  if (drawing.value.elements.some((element) => element.kind === 'image')) {
-    void prepareDrawingImages(drawing.value.elements)
-      .then(() => {
-        if (canvas.value) renderTo(canvas.value);
-      })
-      .catch(() => {
+  const elements = toRaw(drawing.value.elements);
+  if (preparingPhotos === elements || drawingImagesReady(elements)) return;
+  preparingPhotos = elements;
+  void prepareDrawingImages(elements)
+    .then(() => {
+      if (preparingPhotos === elements) preparingPhotos = undefined;
+      if (elements !== toRaw(drawing.value.elements)) return;
+      strokeBackgroundSource = undefined;
+      if (canvas.value) scheduleRender();
+    })
+    .catch(() => {
+      if (elements === toRaw(drawing.value.elements))
         error.value = 'Не удалось прочитать фотографию в рисунке.';
-      });
-  }
+    });
 }
 function setOpacity(value: number) {
   brushOpacity.value = value / 100;
@@ -633,6 +654,52 @@ async function addPhoto(event: Event) {
     busy.value = false;
   }
 }
+function openPhotoCrop() {
+  if (locked.value || interacting.value || !selectedPhoto.value) return;
+  cropError.value = '';
+  croppingPhoto.value = selectedPhoto.value;
+}
+function closePhotoCrop() {
+  croppingPhoto.value = null;
+  void nextTick(() => cropButton.value?.focus({ preventScroll: true }));
+}
+async function cropSelectedPhoto(photo: DrawingElement) {
+  const original = croppingPhoto.value;
+  if (locked.value || !original || selectedPhoto.value !== original) return;
+  const version = initialVersion;
+  busy.value = true;
+  cropError.value = '';
+  try {
+    const next = parseDrawing({
+      ...drawing.value,
+      elements: drawing.value.elements.map((item) => (item.id === photo.id ? photo : item)),
+    });
+    await prepareDrawingImages(next.elements);
+    if (version !== initialVersion || selectedPhoto.value !== original || croppingPhoto.value !== original) {
+      closePhotoCrop();
+      return;
+    }
+    const before = snapshot();
+    drawing.value = next;
+    commit(before);
+    closePhotoCrop();
+  } catch (cause) {
+    cropError.value = cause instanceof Error ? cause.message : 'Не удалось кадрировать фото.';
+  } finally {
+    busy.value = false;
+  }
+}
+function flipSelectedPhoto(vertical = false) {
+  const photo = selectedPhoto.value;
+  if (locked.value || interacting.value || !photo) return;
+  const before = snapshot();
+  replaceSelected({
+    ...photo,
+    flip_x: !photo.flip_x,
+    rotation: vertical ? ((photo.rotation + 360) % 360) - 180 : photo.rotation,
+  });
+  commit(before);
+}
 function scheduleRender() {
   if (frame) return;
   frame = requestAnimationFrame(() => {
@@ -660,6 +727,7 @@ function near(a: Point, b: Point, radius = hitRadius()): boolean {
 function setTool(value: Tool) {
   if (locked.value || interacting.value || (fixedSheet.value && value === 'pan')) return;
   tool.value = value;
+  if (value === 'marker') setSelection([]);
   branch.value = null;
   guides.value = [];
   snapLabel.value = null;
@@ -763,13 +831,17 @@ function beginDrawing(
     error.value = 'Достигнут предел размера рисунка. Скачайте исходник или удалите лишние элементы.';
     return;
   }
+  const marker = tool.value === 'marker';
+  const color = marker ? markerColor.value : brushColor.value;
+  const opacity = marker ? (100 - markerTransparency.value) / 100 : brushOpacity.value;
+  const width = marker ? markerWidth.value : brushWidth.value;
   const element: DrawingElement = {
     id: uid(),
     kind,
-    width: kind === 'eraser' ? Math.min(100, brushWidth.value * 4) : brushWidth.value,
+    width: kind === 'eraser' ? Math.min(100, width * 4) : width,
     rotation: 0,
-    ...(brushColor.value !== '#111111' ? { color: brushColor.value } : {}),
-    ...(brushOpacity.value !== 1 ? { opacity: brushOpacity.value } : {}),
+    ...(color !== '#111111' ? { color } : {}),
+    ...(opacity !== 1 ? { opacity } : {}),
     points: Array.from({ length: requiredPoints }, () => ({ ...start })),
   };
   const state: Interaction = {
@@ -987,14 +1059,9 @@ function begin(event: PointerEvent) {
     setSelection([]);
   }
   const head = tool.value === 'asana' && !drawing.value.elements.length;
-  beginDrawing(
-    event,
-    base,
-    tool.value === 'asana' ? (head ? 'ellipse' : 'line') : (tool.value as DrawingKind),
-    clampPoint(point),
-    undefined,
-    head,
-  );
+  const kind =
+    tool.value === 'asana' ? (head ? 'ellipse' : 'line') : tool.value === 'marker' ? 'pen' : tool.value;
+  beginDrawing(event, base, kind as DrawingKind, clampPoint(point), undefined, head);
 }
 function replaceSelected(element: DrawingElement) {
   const index = drawing.value.elements.findIndex((item) => item.id === element.id);
@@ -1223,10 +1290,6 @@ function finish(event?: PointerEvent) {
         error.value =
           'Для зеркальной пары не хватает места в исходнике. Удалите лишние элементы или отключите симметрию.';
       } else {
-        if (brushOpacity.value !== 1) {
-          element.opacity = brushOpacity.value;
-          if (mirrored) mirrored.opacity = brushOpacity.value;
-        }
         if (element.color || element.opacity !== undefined) drawing.value.version = 2;
         drawing.value.elements.push(state.mirrorAxis === undefined ? confineElement(element) : element);
         if (mirrored) drawing.value.elements.push(mirrored);
@@ -1586,7 +1649,8 @@ function wheel(event: WheelEvent) {
   }
 }
 function keydown(event: KeyboardEvent) {
-  if (!props.active || locked.value || !root.value?.contains(document.activeElement)) return;
+  if (!props.active || locked.value || croppingPhoto.value || !root.value?.contains(document.activeElement))
+    return;
   const target = event.target as HTMLElement;
   if (target.closest('input,textarea,select,[contenteditable="true"]')) return;
   const key = event.key.toLowerCase(),
@@ -1678,22 +1742,15 @@ function blur() {
 }
 function flushDraft() {
   if (interaction) finish();
+  else if (props.sketchbook && initialized) commit();
   saveDraft();
 }
 async function exportDrawing(): Promise<{ file: File; drawing: DrawingDocument }> {
   if (locked.value) throw new Error('Редактор занят. Завершите текущее действие.');
   if (interaction) finish();
   commit();
-  const source = parseDrawing(drawing.value),
-    output = document.createElement('canvas');
-  output.width = output.height = 1024;
-  const ctx = output.getContext('2d');
-  if (!ctx) throw new Error('Браузер не поддерживает рисование.');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, 1024, 1024);
-  await prepareDrawingImages(source.elements);
-  paintDocument(output, source);
-  return { file: await canvasFile(output, props.context.name), drawing: source };
+  const source = parseDrawing(drawing.value);
+  return { file: await exportDrawingDocument(source, props.context.name), drawing: source };
 }
 async function exportSelection(): Promise<{ file: File; drawing: DrawingDocument }> {
   if (locked.value || interacting.value || !selectedElements.value.length)
@@ -1706,15 +1763,7 @@ async function exportSelection(): Promise<{ file: File; drawing: DrawingDocument
   );
   const source = parseDrawing({ ...cloneDrawing(drawing.value), elements });
   delete source.paper;
-  const output = document.createElement('canvas');
-  output.width = output.height = 1024;
-  const ctx = output.getContext('2d');
-  if (!ctx) throw new Error('Браузер не поддерживает рисование.');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, 1024, 1024);
-  await prepareDrawingImages(source.elements);
-  paintDocument(output, source);
-  return { file: await canvasFile(output, props.context.name), drawing: source };
+  return { file: await exportDrawingDocument(source, props.context.name), drawing: source };
 }
 async function apply(): Promise<boolean> {
   if (locked.value || interacting.value || !canvas.value) return false;
@@ -1727,11 +1776,7 @@ async function apply(): Promise<boolean> {
   error.value = '';
   try {
     const source = parseDrawing(drawing.value);
-    const output = document.createElement('canvas');
-    output.width = output.height = 1024;
-    await prepareDrawingImages(source.elements);
-    paintDocument(output, source);
-    const file = await canvasFile(output, props.context.name);
+    const file = await exportDrawingDocument(source, props.context.name);
     appliedFingerprint = JSON.stringify(source);
     pendingCardSave = true;
     saveDraft();
@@ -1753,12 +1798,8 @@ async function exportPng() {
   if (locked.value || interacting.value || !drawing.value.elements.length) return;
   busy.value = true;
   try {
-    const output = document.createElement('canvas');
-    output.width = output.height = 1024;
     const source = parseDrawing(drawing.value);
-    await prepareDrawingImages(source.elements);
-    paintDocument(output, source);
-    const file = await canvasFile(output, props.context.name),
+    const file = await exportDrawingDocument(source, props.context.name),
       url = URL.createObjectURL(file);
     const anchor = document.createElement('a');
     anchor.href = url;
@@ -1909,7 +1950,9 @@ onBeforeUnmount(() => {
             <fieldset class="drawing-controls drawing-primary-controls" :disabled="locked || interacting">
               <div class="toolbar tools" aria-label="Инструменты рисунка">
                 <button
-                  v-for="item in tools.filter((item) => !fixedSheet || item.id !== 'pan')"
+                  v-for="item in tools.filter(
+                    (item) => (!fixedSheet || item.id !== 'pan') && (sketchbook || item.id !== 'marker'),
+                  )"
                   :key="item.id"
                   type="button"
                   class="tool-button"
@@ -1951,7 +1994,76 @@ onBeforeUnmount(() => {
                   @change="addPhoto"
                 />
               </div>
+              <div v-if="tool === 'marker'" class="toolbar marker-options">
+                <div class="marker-colors" role="group" aria-label="Цвет маркера">
+                  <button
+                    v-for="item in markerColors"
+                    :key="item.color"
+                    type="button"
+                    class="marker-swatch"
+                    :style="{ '--swatch-color': item.color }"
+                    :aria-label="item.label"
+                    :aria-pressed="markerColor === item.color"
+                    :title="item.label"
+                    @click="markerColor = item.color"
+                  >
+                    <Check v-if="markerColor === item.color" :size="16" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="marker-ranges">
+                  <label>
+                    <span
+                      >Прозрачность <output>{{ markerTransparency }}%</output></span
+                    >
+                    <input
+                      v-model.number="markerTransparency"
+                      type="range"
+                      min="10"
+                      max="90"
+                      step="5"
+                      aria-label="Прозрачность маркера"
+                    />
+                  </label>
+                  <label>
+                    <span
+                      >Толщина <output>{{ markerWidth }}</output></span
+                    >
+                    <input
+                      v-model.number="markerWidth"
+                      type="range"
+                      min="16"
+                      max="100"
+                      step="2"
+                      aria-label="Толщина маркера"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div
+                v-if="sketchbook && selectedPhoto && showSelection"
+                class="toolbar photo-actions"
+                role="group"
+                aria-label="Выбранное фото"
+              >
+                <button ref="cropButton" type="button" class="btn btn-secondary" @click="openPhotoCrop">
+                  <Crop :size="16" /> Кадрировать
+                </button>
+                <button type="button" class="btn btn-secondary" @click="flipSelectedPhoto()">
+                  <FlipHorizontal2 :size="16" /> Отразить горизонтально
+                </button>
+                <button type="button" class="btn btn-secondary" @click="flipSelectedPhoto(true)">
+                  <FlipVertical2 :size="16" /> Отразить вертикально
+                </button>
+              </div>
             </fieldset>
+            <DrawingPhotoCrop
+              v-if="croppingPhoto"
+              :photo="croppingPhoto"
+              :busy="busy"
+              :save-error="cropError"
+              @apply="cropSelectedPhoto"
+              @close="closePhotoCrop"
+            />
             <details
               class="disclosure drawing-properties"
               :open="propertiesOpen"
@@ -1964,14 +2076,14 @@ onBeforeUnmount(() => {
               <div class="disclosure-body drawing-properties-body">
                 <fieldset class="drawing-controls" :disabled="locked || interacting">
                   <div class="settings-row">
-                    <label
+                    <label v-if="tool !== 'marker'"
                       >Цвет<input
                         type="color"
                         :value="brushColor"
                         aria-label="Цвет штриха и выделенных элементов"
                         @change="setColor"
                     /></label>
-                    <label
+                    <label v-if="tool !== 'marker'"
                       >Толщина <output>{{ brushWidth }}</output
                       ><input v-model.number="brushWidth" type="range" min="1" max="25" @change="commit()"
                     /></label>
@@ -1979,13 +2091,14 @@ onBeforeUnmount(() => {
                       >Сглаживание <output>{{ drawing.smoothing }}%</output
                       ><input
                         v-model.number="drawing.smoothing"
+                        aria-label="Сглаживание штриха"
                         type="range"
                         min="0"
                         max="100"
                         @input="scheduleRender"
                         @change="commit()"
                     /></label>
-                    <label
+                    <label v-if="tool !== 'marker'"
                       >Прозрачность <output>{{ 100 - opacityValue }}%</output
                       ><input
                         type="range"
@@ -2734,6 +2847,61 @@ onBeforeUnmount(() => {
   display: grid;
   gap: 12px;
   min-width: 0;
+}
+.marker-options {
+  padding: 6px 0;
+  column-gap: 18px;
+}
+.marker-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.marker-swatch {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+.marker-swatch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  background: var(--swatch-color);
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 50%;
+}
+.marker-swatch[aria-pressed='true']::before {
+  border-color: var(--accent-dark);
+}
+.marker-swatch svg {
+  position: relative;
+}
+.marker-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.marker-ranges label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.marker-ranges input {
+  width: 135px;
+  min-height: 28px;
+  margin: 0;
+  accent-color: var(--accent-dark);
+}
+.photo-actions .btn {
+  min-height: 44px;
 }
 .tool-button {
   display: inline-flex;

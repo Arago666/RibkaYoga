@@ -256,6 +256,53 @@ function simplify(points: Point[], tolerance: number): Point[] {
   }
   return [...keep].sort((a, b) => a - b).map((index) => points[index]);
 }
+function smoothStroke(points: Point[], strength: number): Point[] {
+  if (points.length < 3 || !strength) return points;
+
+  // Average along the stroke's length so slow pointer movement does not outweigh fast movement.
+  const distances = new Float64Array(points.length);
+  const integralX = new Float64Array(points.length);
+  const integralY = new Float64Array(points.length);
+  for (let index = 1; index < points.length; index++) {
+    const previous = points[index - 1],
+      current = points[index];
+    const length = Math.hypot(current.x - previous.x, current.y - previous.y);
+    distances[index] = distances[index - 1] + length;
+    integralX[index] = integralX[index - 1] + (length * (previous.x + current.x)) / 2;
+    integralY[index] = integralY[index - 1] + (length * (previous.y + current.y)) / 2;
+  }
+  const total = distances[points.length - 1];
+  const radius = Math.min(24 * strength * strength, total / 5);
+  if (!radius) return points;
+
+  function integralAt(index: number, distance: number): Point {
+    const start = points[index],
+      end = points[index + 1];
+    const offset = distance - distances[index];
+    const span = distances[index + 1] - distances[index];
+    const halfFraction = span ? offset / (2 * span) : 0;
+    return {
+      x: integralX[index] + offset * (start.x + (end.x - start.x) * halfFraction),
+      y: integralY[index] + offset * (start.y + (end.y - start.y) * halfFraction),
+    };
+  }
+
+  let left = 0,
+    right = 0;
+  const averaged = points.map((point, index) => {
+    const distance = distances[index];
+    const span = Math.min(radius, distance, total - distance);
+    if (!span) return point;
+    const from = Math.max(0, distance - span),
+      to = Math.min(total, distance + span);
+    while (left < points.length - 2 && distances[left + 1] < from) left++;
+    while (right < points.length - 2 && distances[right + 1] < to) right++;
+    const start = integralAt(left, from),
+      end = integralAt(right, to);
+    return { x: (end.x - start.x) / (2 * span), y: (end.y - start.y) / (2 * span) };
+  });
+  return simplify(averaged, Math.min(9 * strength * strength, total / 40));
+}
 export function elementPath(element: DrawingElement, smoothing: number): Path2D {
   const path = new Path2D(),
     points = element.points;
@@ -289,7 +336,7 @@ export function elementPath(element: DrawingElement, smoothing: number): Path2D 
       path.lineTo(points[b].x, points[b].y);
     }
   } else {
-    const line = element.kind === 'line' ? points : simplify(points, smoothing / 25);
+    const line = element.kind === 'line' ? points : smoothStroke(points, smoothing / 100);
     if (line.length === 1) path.arc(line[0].x, line[0].y, element.width / 2, 0, Math.PI * 2);
     else {
       path.moveTo(line[0].x, line[0].y);
@@ -308,6 +355,13 @@ export function elementPath(element: DrawingElement, smoothing: number): Path2D 
   return path;
 }
 const rasterImages = new Map<string, { image: HTMLImageElement; ready: Promise<void> }>();
+export function drawingImagesReady(elements: DrawingElement[]) {
+  return elements.every((element) => {
+    if (element.kind !== 'image') return true;
+    const cached = rasterImages.get(element.image_data!);
+    return cached?.image.complete && cached.image.naturalWidth > 0;
+  });
+}
 export async function prepareDrawingImages(elements: DrawingElement[]): Promise<void> {
   const photos = elements.filter((element) => element.kind === 'image');
   await Promise.all(

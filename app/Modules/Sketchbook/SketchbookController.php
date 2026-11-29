@@ -107,7 +107,7 @@ class SketchbookController
                 }
                 $this->owned()->where('id', $id)->update($values);
 
-                return $this->data($this->owned()->where('id', $id)->first(), true);
+                return $this->data($this->owned()->where('id', $id)->first(), $request->boolean('include_drawing', true));
             });
         } catch (\Throwable $failure) {
             if ($asset) {

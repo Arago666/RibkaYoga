@@ -12,7 +12,10 @@ import PracticeShareDialog from '../components/PracticeShareDialog.vue';
 import PracticeLaunchDialog from '../components/PracticeLaunchDialog.vue';
 import PracticeSequenceList from '../components/PracticeSequenceList.vue';
 import { cellFilled, type Practice } from '../types';
-const props = withDefaults(defineProps<{ documentId: string; printMode?: boolean }>(), { printMode: false });
+const props = withDefaults(
+  defineProps<{ documentId: string; printMode?: boolean; sheetSettings?: boolean }>(),
+  { printMode: false, sheetSettings: false },
+);
 const practice = ref<Practice | null>(null),
   loading = ref(true),
   error = ref(''),
@@ -32,7 +35,12 @@ const practice = ref<Practice | null>(null),
   frameHeight = ref(650);
 const phoneMedia = window.matchMedia('(max-width: 760px)');
 const phone = ref(phoneMedia.matches);
-const phoneSheet = ref(false);
+const phoneSheet = ref(props.sheetSettings);
+const initiallyOpenSheetSettings = ref(props.sheetSettings);
+const settingsPanel = ref<HTMLElement | null>(null);
+watch(settingsPanel, (panel) => {
+  if (props.sheetSettings && !phone.value) panel?.focus();
+});
 const showSheet = computed(() => props.printMode || !phone.value || phoneSheet.value);
 const canLaunch = computed(
   () =>
@@ -42,6 +50,10 @@ const canLaunch = computed(
 );
 function syncPhone() {
   phone.value = phoneMedia.matches;
+}
+function showSequence() {
+  phoneSheet.value = false;
+  initiallyOpenSheetSettings.value = false;
 }
 const options = computed(
   () =>
@@ -240,7 +252,7 @@ onBeforeUnmount(() => phoneMedia.removeEventListener('change', syncPhone));
     </p>
     <p v-if="loading" class="muted" role="status">Открываем лист…</p>
     <div v-if="practice && phone && !printMode" class="output-modes" role="group" aria-label="Вид практики">
-      <button class="btn btn-ghost" type="button" :aria-pressed="!phoneSheet" @click="phoneSheet = false">
+      <button class="btn btn-ghost" type="button" :aria-pressed="!phoneSheet" @click="showSequence">
         Последовательность
       </button>
       <button class="btn btn-ghost" type="button" :aria-pressed="phoneSheet" @click="phoneSheet = true">
@@ -248,8 +260,18 @@ onBeforeUnmount(() => phoneMedia.removeEventListener('change', syncPhone));
       </button>
     </div>
     <div v-if="practice && showSheet" class="output-settings-toggle">
-      <ResponsivePanel title="Вид готового листа" label="Настройки листа">
-        <div v-if="practice" class="card output-settings">
+      <ResponsivePanel
+        title="Вид готового листа"
+        label="Настройки листа"
+        :initially-open="initiallyOpenSheetSettings"
+      >
+        <div
+          ref="settingsPanel"
+          class="card output-settings"
+          role="group"
+          aria-label="Вид готового листа"
+          tabindex="-1"
+        >
           <label class="field"
             ><span class="label">Преднастройка</span
             ><AppSelect v-model="preset" class="select" @change="choosePreset">

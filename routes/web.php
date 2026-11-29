@@ -38,6 +38,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/practice-folders', fn () => Inertia::render('practices/Folders'))->name('practice-folders');
     Route::get('/practices/{id}/edit', fn (string $id) => Inertia::render('practices/Editor', ['documentId' => $id]));
     Route::get('/row-templates/{id}/edit', fn (string $id) => Inertia::render('practices/Editor', ['documentId' => $id, 'rowMode' => true]));
-    Route::get('/practices/{id}/preview', fn (string $id) => Inertia::render('practices/Preview', ['documentId' => $id]));
+    Route::get('/practices/{id}/preview', fn (Request $request, string $id) => Inertia::render('practices/Preview', [
+        'documentId' => $id,
+        'sheetSettings' => $request->boolean('sheet_settings'),
+    ]));
     Route::get('/practices/{id}/print', fn (string $id) => Inertia::render('practices/Preview', ['documentId' => $id, 'printMode' => true]));
 });

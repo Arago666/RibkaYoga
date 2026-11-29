@@ -44,7 +44,14 @@ export function emptyDrawing(): DrawingDocument {
 }
 
 export function cloneDrawing(document: DrawingDocument): DrawingDocument {
-  return JSON.parse(JSON.stringify(document)) as DrawingDocument;
+  return {
+    ...document,
+    ...(document.paper ? { paper: { ...document.paper } } : {}),
+    elements: document.elements.map((element) => ({
+      ...element,
+      points: element.points.map((point) => ({ ...point })),
+    })),
+  };
 }
 
 export function drawingPointCount(document: DrawingDocument): number {

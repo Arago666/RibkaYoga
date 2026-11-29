@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppSelect from '@/shared/AppSelect.vue';
-import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, toRaw } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { Copy, Printer, Save, SlidersHorizontal } from '@lucide/vue';
 import ActionMenu from '@/shared/ActionMenu.vue';
@@ -9,7 +9,8 @@ import Modal from '@/shared/Modal.vue';
 import { api, ApiError } from '@/shared/api';
 import { uid } from '@/shared/uuid';
 import AsanaDrawing from '@/modules/catalog/components/AsanaDrawing.vue';
-import { cloneDrawing, emptyDrawing, parseDrawing, type DrawingDocument } from '@/modules/catalog/drawing';
+import { emptyDrawing, parseDrawing, type DrawingDocument } from '@/modules/catalog/drawing';
+import { exportDrawingDocument } from '@/modules/catalog/drawingCanvas';
 import NativeAsanaDialog from '../NativeAsanaDialog.vue';
 import {
   clearSketchDraft,
@@ -36,12 +37,10 @@ interface Exported {
 interface Handle {
   exportDrawing(): Promise<Exported>;
   exportSelection(): Promise<Exported>;
-  hasUnappliedChanges(): boolean;
-  discardDraft(): void;
   flushDraft(): void;
   collapse(): void;
 }
-const row = ref<Sketch | null>(null),
+const row = shallowRef<Sketch | null>(null),
   initial = shallowRef<DrawingDocument | null>(null),
   drawing = shallowRef<DrawingDocument | null>(null),
   editor = ref<Handle | null>(null),
@@ -74,6 +73,7 @@ let baseRevision = 0;
 let writeNumber = 0;
 let disposed = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
+let draftTimer: ReturnType<typeof setTimeout> | undefined;
 let generation = 0;
 
 function queuedDrawings(): QueuedDrawing[] {
@@ -81,7 +81,7 @@ function queuedDrawings(): QueuedDrawing[] {
     id,
     name,
     file,
-    drawing: cloneDrawing(drawing),
+    drawing: toRaw(drawing),
   }));
 }
 function draftValue(): SketchDraft {
@@ -92,12 +92,14 @@ function draftValue(): SketchDraft {
     revision: baseRevision,
     title: title.value,
     format: format.value,
-    drawing: drawing.value ? cloneDrawing(drawing.value) : null,
+    drawing: drawing.value,
     queue: queuedDrawings(),
     target: target.value,
   };
 }
 async function flushDraft(): Promise<boolean> {
+  if (draftTimer) clearTimeout(draftTimer);
+  draftTimer = undefined;
   if (!row.value || row.value.archived_at || !draftReady.value || recovery.value || disposed) return false;
   const request = ++writeNumber;
   const hasDraft = changed.value || queue.value.length > 0;
@@ -116,6 +118,11 @@ async function flushDraft(): Promise<boolean> {
     }
     return false;
   }
+}
+function queueDraftWrite() {
+  writeNumber++;
+  draftStored.value = false;
+  if (!draftTimer) draftTimer = setTimeout(() => void flushDraft(), 350);
 }
 function matchesServer(draft: SketchDraft, server: Sketch) {
   return (
@@ -173,12 +180,20 @@ async function discardRecovery() {
 async function restoreRecovery() {
   const draft = recovery.value;
   if (!draft || !row.value || working.value) return;
+  let restored: DrawingDocument | null;
+  try {
+    restored = draft.drawing ? parseDrawing(draft.drawing) : null;
+  } catch (failure) {
+    draftWarning.value =
+      failure instanceof Error ? failure.message : 'Не удалось открыть локальный черновик.';
+    return;
+  }
   changed.value = !matchesServer(draft, row.value);
   conflict.value = changed.value && draft.revision !== row.value.revision;
   baseRevision = changed.value ? draft.revision : row.value.revision;
   title.value = draft.title;
   format.value = draft.format;
-  drawing.value = initial.value = draft.drawing;
+  drawing.value = initial.value = restored;
   queue.value = draft.queue.map((item) => ({ ...item, url: URL.createObjectURL(item.file) }));
   if (!documents.value.length || documents.value.some((item) => item.id === draft.target))
     target.value = draft.target;
@@ -198,34 +213,54 @@ function cancelScheduledSave() {
   if (timer) clearTimeout(timer);
   timer = undefined;
 }
-async function save(exported?: Exported, exportedGeneration = generation) {
-  if (!row.value || saving.value || conflict.value || recovery.value) return false;
-  const current = exportedGeneration;
+function scheduleSave() {
+  cancelScheduledSave();
+  if (changed.value && !saving.value && !working.value && !conflict.value && !disposed) {
+    timer = setTimeout(() => {
+      timer = undefined;
+      void save();
+    }, 2200);
+  }
+}
+async function save(force = false) {
+  if (!row.value || row.value.archived_at || saving.value || conflict.value || recovery.value || disposed)
+    return false;
+  if (!changed.value && !force) return true;
+  const snapshot = {
+    generation,
+    revision: baseRevision,
+    title: title.value,
+    format: format.value,
+    drawing: drawing.value,
+  };
+  cancelScheduledSave();
   saving.value = true;
   status.value = 'Сохраняется…';
   error.value = '';
   try {
     const form = new FormData();
     form.set('_method', 'PUT');
-    form.set('expected_revision', String(row.value.revision));
-    form.set('title', title.value);
-    form.set('page_format', format.value);
-    if (exported) {
-      form.set('image', exported.file);
-      form.set('drawing_source', JSON.stringify(exported.drawing));
+    form.set('expected_revision', String(snapshot.revision));
+    form.set('title', snapshot.title);
+    form.set('page_format', snapshot.format);
+    if (force || snapshot.drawing !== row.value.drawing_source) {
+      const source = snapshot.drawing ?? emptyDrawing();
+      form.set('image', await exportDrawingDocument(source, snapshot.title));
+      form.set('drawing_source', JSON.stringify(source));
     }
-    row.value = (
-      await api<{ data: Sketch }>(`/api/sketchbook/${props.pageId}`, { method: 'POST', body: form })
-    ).data;
-    baseRevision = row.value.revision;
-    if (current === generation && (exported || !changed.value)) {
-      changed.value = false;
-      status.value = 'Сохранено на сервере';
-      if (exported) editor.value?.discardDraft();
-    } else schedule();
+    const { data: saved } = await api<{ data: Omit<Sketch, 'drawing_source'> }>(
+      `/api/sketchbook/${props.pageId}?include_drawing=0`,
+      { method: 'POST', body: form },
+    );
+    if (disposed) return false;
+    row.value = { ...saved, drawing_source: snapshot.drawing };
+    baseRevision = saved.revision;
+    changed.value = snapshot.generation !== generation;
+    status.value = changed.value ? 'Есть изменения' : 'Сохранено на сервере';
     void flushDraft();
     return !changed.value;
   } catch (f) {
+    if (disposed) return false;
     conflict.value = f instanceof ApiError && f.status === 409;
     status.value = 'Не сохранено на сервере';
     void flushDraft();
@@ -233,6 +268,7 @@ async function save(exported?: Exported, exportedGeneration = generation) {
     return false;
   } finally {
     saving.value = false;
+    if (snapshot.generation !== generation) scheduleSave();
   }
 }
 async function saveAll() {
@@ -246,40 +282,26 @@ async function saveAll() {
     recovery.value
   )
     return false;
-  try {
-    // Export checks the editor lock synchronously and captures the source before PNG encoding.
-    const pending = editor.value.exportDrawing();
-    const current = generation;
-    working.value = true;
-    cancelScheduledSave();
-    return await save(await pending, current);
-  } catch (f) {
-    error.value = f instanceof Error ? f.message : 'Не удалось подготовить изображение.';
-    return false;
-  } finally {
-    working.value = false;
-  }
+  editor.value.flushDraft();
+  return save(!row.value.image_url);
 }
 function schedule() {
   if (!row.value || row.value.archived_at || recovery.value) return;
   changed.value = true;
-  draftStored.value = false;
-  status.value = 'Есть изменения';
+  if (!saving.value && !conflict.value) status.value = 'Есть изменения';
   generation++;
-  cancelScheduledSave();
-  void flushDraft();
-  if (!conflict.value) timer = setTimeout(() => void saveAll(), 2200);
+  queueDraftWrite();
+  scheduleSave();
 }
 function drawingChanged(source: DrawingDocument) {
   drawing.value = source;
   schedule();
 }
 function queueChanged() {
-  draftStored.value = false;
-  void flushDraft();
+  queueDraftWrite();
 }
 async function selected() {
-  if (!editor.value || working.value || saving.value) return;
+  if (!editor.value || working.value) return;
   error.value = '';
   try {
     candidate.value = await editor.value.exportSelection();
@@ -321,11 +343,10 @@ async function insert() {
     return;
   error.value = '';
   try {
-    const pending = editor.value.exportDrawing();
-    const current = generation;
+    editor.value.flushDraft();
     working.value = true;
     cancelScheduledSave();
-    const saved = await save(await pending, current);
+    const saved = await save();
     if (!saved || changed.value || saving.value)
       throw new Error(
         `${error.value || 'Сначала сохраните лист.'} Очередь фигур остаётся в этом окне; вставку можно повторить.`,
@@ -398,6 +419,7 @@ async function copy() {
     error.value = f instanceof Error ? f.message : 'Не удалось сделать копию';
   } finally {
     working.value = false;
+    scheduleSave();
   }
 }
 async function print() {
@@ -407,7 +429,7 @@ async function print() {
   image.src = row.value.image_url;
   try {
     await image.decode();
-    window.print();
+    if (!changed.value) window.print();
   } catch {
     error.value = 'Не удалось подготовить рисунок к печати.';
   }
@@ -461,7 +483,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   flushPendingDrawing();
   disposed = true;
-  if (timer) clearTimeout(timer);
+  cancelScheduledSave();
   queue.value.forEach((x) => URL.revokeObjectURL(x.url));
   window.removeEventListener('beforeunload', beforeUnload);
   window.removeEventListener('pagehide', flushPendingDrawing);
@@ -542,13 +564,12 @@ onBeforeUnmount(() => {
           :initial-drawing="initial"
           :disabled="!!row.archived_at || working || !draftReady || !!recovery"
           @change="drawingChanged"
-          @image="(file, drawing) => save({ file, drawing })"
         >
           <template #selection-action>
             <button
               type="button"
               class="btn btn-secondary"
-              :disabled="!!row.archived_at || !!recovery || saving || working"
+              :disabled="!!row.archived_at || !!recovery || working"
               @click="selected"
             >
               Выделенное → асана или ячейка

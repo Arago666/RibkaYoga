@@ -3,8 +3,14 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { SlidersHorizontal } from '@lucide/vue';
 import Modal from './Modal.vue';
 
-withDefaults(
-  defineProps<{ title?: string; label?: string; active?: boolean; doneLabel?: string | false }>(),
+const props = withDefaults(
+  defineProps<{
+    title?: string;
+    label?: string;
+    active?: boolean;
+    doneLabel?: string | false;
+    initiallyOpen?: boolean;
+  }>(),
   {
     title: 'Фильтры и вид',
     label: 'Фильтры',
@@ -22,6 +28,7 @@ function resize() {
 onMounted(() => {
   media = window.matchMedia('(max-width: 760px)');
   resize();
+  open.value = mobile.value && Boolean(props.initiallyOpen);
   media.addEventListener('change', resize);
 });
 onBeforeUnmount(() => media?.removeEventListener('change', resize));

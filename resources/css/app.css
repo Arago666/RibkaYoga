@@ -740,6 +740,16 @@ input[type='file']::file-selector-button:hover {
   flex-direction: column;
   overflow: hidden;
 }
+.modal-content-wide {
+  max-width: 1000px;
+}
+.modal-content-wide .modal-header,
+.modal-content-wide .modal-footer {
+  padding-block: 10px;
+}
+.modal-content-wide .modal-body {
+  padding-block: 12px;
+}
 .modal-header {
   padding: 20px var(--panel-padding);
   display: flex;

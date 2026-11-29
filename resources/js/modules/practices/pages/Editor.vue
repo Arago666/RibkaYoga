@@ -1779,8 +1779,23 @@ onBeforeUnmount(() => {
         </div>
         <div class="editor-actions">
           <ResponsivePanel title="Действия с практикой" label="Действия">
-            <ActionMenu v-if="!embedded" label="Настройки практики">
-              <a href="/settings">Настройки отображения</a>
+            <button
+              v-if="phoneViews"
+              class="btn btn-secondary"
+              type="button"
+              :disabled="pending > 0 || navigating"
+              @click="go(`/practices/${doc.id}/preview?sheet_settings=1`)"
+            >
+              Настройки отображения
+            </button>
+            <ActionMenu v-else-if="!rowMode && !embedded" label="Настройки практики">
+              <button
+                type="button"
+                :disabled="pending > 0 || navigating"
+                @click="go(`/practices/${doc.id}/preview?sheet_settings=1`)"
+              >
+                Настройки отображения
+              </button>
             </ActionMenu>
             <button
               v-if="!rowMode && !embedded && doc.kind !== 'fragment'"
@@ -1789,14 +1804,6 @@ onBeforeUnmount(() => {
               @click="go(`/practices/${doc.id}/run?mode=teach&from=owned`)"
             >
               Вести занятие
-            </button>
-            <button
-              v-if="!rowMode && !embedded && doc.kind !== 'fragment'"
-              class="btn btn-secondary"
-              :disabled="pending > 0 || navigating"
-              @click="go(`/practices/${doc.id}/run?mode=practice&from=owned`)"
-            >
-              Практиковать
             </button>
             <button
               v-if="!rowMode"

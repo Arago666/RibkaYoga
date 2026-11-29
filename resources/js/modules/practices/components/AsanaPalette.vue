@@ -25,6 +25,7 @@ const props = defineProps<{
   mobileOpen: boolean;
   disabled?: boolean;
   embedded?: boolean;
+  continuous?: boolean;
 }>();
 const emit = defineEmits<{
   select: [card: Asana];
@@ -70,18 +71,19 @@ const query = ref(''),
 const cards = ref<Asana[]>([]),
   collections = ref<Collection[]>([]);
 const loading = ref(true),
+  loadingMore = ref(false),
   error = ref(''),
   total = ref(0),
   lastPage = ref(1);
-let timer: ReturnType<typeof setTimeout>,
-  serial = 0;
+let timer: ReturnType<typeof setTimeout> | undefined;
+let request: AbortController | undefined;
 let alive = true;
 const context = useCatalogUpdates(
   () => {
     if (source.value === 'personal' && context.value?.personal_workspace_id == null) {
       source.value = 'all';
     }
-    void loadResults(true);
+    if (timer === undefined) void loadResults(true);
   },
   () => !props.disabled && !dragPreview.value,
 );
@@ -123,52 +125,75 @@ function load() {
 }
 async function loadResults(quiet: boolean) {
   if (!alive) return;
-  const current = ++serial;
-  if (!quiet || !cards.value.length) loading.value = true;
+  clearTimeout(timer);
+  timer = undefined;
+  request?.abort();
+  const current = new AbortController();
+  request = current;
+  const keepResults = quiet && cards.value.length > 0;
+  loading.value = !keepResults;
+  loadingMore.value = false;
   error.value = '';
+  const search = new URLSearchParams({
+    library: library.value,
+    q: query.value,
+    sort: sort.value,
+    per_page: props.continuous ? '96' : '24',
+    archive: 'active',
+  });
+  if (collection.value) search.set('collection', collection.value);
+  setFilterParams(search, filters.value);
   try {
-    const search = new URLSearchParams({
-      library: library.value,
-      q: query.value,
-      sort: sort.value,
-      page: String(page.value),
-      per_page: '24',
-      archive: 'active',
-    });
-    if (collection.value) search.set('collection', collection.value);
-    const result = await api<Page<Asana>>(`/api/asanas?${setFilterParams(search, filters.value)}`);
-    if (current !== serial) return;
-    cards.value = result.data;
-    total.value = result.total;
-    lastPage.value = result.last_page;
+    const found = new Map<string, Asana>();
+    let nextPage = props.continuous ? 1 : page.value;
+    do {
+      search.set('page', String(nextPage));
+      const result = await api<Page<Asana>>(`/api/asanas?${search}`, { signal: current.signal });
+      if (current.signal.aborted) return;
+      for (const card of result.data) found.set(card.id, card);
+      total.value = result.total;
+      lastPage.value = result.last_page;
+      nextPage++;
+      loadingMore.value = !!props.continuous && nextPage <= result.last_page;
+      if (!keepResults || !loadingMore.value) cards.value = [...found.values()];
+      loading.value = false;
+    } while (loadingMore.value);
   } catch (e) {
-    if (current === serial) error.value = e instanceof Error ? e.message : 'Не удалось загрузить асаны.';
+    if (!current.signal.aborted) {
+      if (loading.value) cards.value = [];
+      error.value = e instanceof Error ? e.message : 'Не удалось загрузить асаны.';
+    }
   } finally {
-    if (current === serial) loading.value = false;
+    if (request === current) {
+      request = undefined;
+      loading.value = false;
+      loadingMore.value = false;
+    }
   }
 }
-watch([query, source, sort], () => {
-  serial++;
+function queueSearch() {
+  request?.abort();
+  request = undefined;
   loading.value = true;
   page.value = 1;
-  remember();
   clearTimeout(timer);
   timer = setTimeout(load, 250);
+}
+watch([query, source, sort], () => {
+  remember();
+  queueSearch();
 });
 watch(library, () => {
   filters.value = emptyFilters();
 });
-watch(
-  filters,
-  () => {
-    page.value = 1;
-    void load();
-  },
-  { deep: true },
-);
-watch(page, load);
+watch(filters, queueSearch, { deep: true });
+watch(page, () => {
+  if (timer === undefined) void load();
+});
 onMounted(async () => {
-  if (props.embedded) void nextTick(() => searchInput.value?.focus());
+  if (props.embedded && window.matchMedia('(pointer: fine)').matches) {
+    void nextTick(() => searchInput.value?.focus());
+  }
   void load();
   try {
     let selected = new URLSearchParams(location.search).get('collection');
@@ -201,11 +226,15 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   alive = false;
   clearTimeout(timer);
-  serial++;
+  request?.abort();
 });
 </script>
 <template>
-  <aside :class="['asana-palette', { 'mobile-open': mobileOpen, embedded }]" aria-label="Выбор асаны">
+  <aside
+    :class="['asana-palette', { 'mobile-open': mobileOpen, embedded, continuous }]"
+    :aria-busy="loading || loadingMore"
+    aria-label="Выбор асаны"
+  >
     <header v-if="!embedded" class="palette-heading">
       <div>
         <h2>Асаны</h2>
@@ -235,7 +264,12 @@ onBeforeUnmount(() => {
           placeholder="Найти асану"
           aria-label="Найти асану в панели"
           :disabled="disabled"
-        /><button class="icon-btn" aria-label="Категории асан" @click="facetControl?.begin()">
+        /><button
+          class="icon-btn"
+          aria-label="Категории асан"
+          :disabled="disabled"
+          @click="facetControl?.begin()"
+        >
           <SlidersHorizontal :size="17" /><span v-if="activeFilterCount" class="filter-count">{{
             activeFilterCount
           }}</span>
@@ -255,10 +289,10 @@ onBeforeUnmount(() => {
     <div v-if="error" class="palette-message error-banner">
       {{ error }}<button class="btn btn-ghost" @click="load"><RefreshCw :size="16" />Повторить</button>
     </div>
-    <div v-else-if="loading" class="palette-grid">
+    <div v-if="loading" class="palette-grid">
       <div v-for="n in 6" :key="n" class="skeleton" style="height: 130px" />
     </div>
-    <div v-else-if="!cards.length" class="palette-empty">
+    <div v-else-if="!cards.length && !error" class="palette-empty">
       <Library :size="30" />
       <h3>{{ hasSearchFilter ? 'Асаны не найдены' : 'Здесь появятся ваши асаны' }}</h3>
       <p>
@@ -270,7 +304,7 @@ onBeforeUnmount(() => {
       </p>
       <Link href="/library" class="btn btn-secondary">В библиотеку</Link>
     </div>
-    <div v-else class="palette-grid">
+    <div v-else-if="cards.length" class="palette-grid">
       <button
         v-for="card in cards"
         :key="card.id"
@@ -302,8 +336,8 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <footer class="palette-footer">
-      <span>{{ title }} · {{ total }}</span>
-      <div v-if="lastPage > 1">
+      <span role="status">{{ title }} · {{ total }}{{ loadingMore ? ' · Загружаем остальные' : '' }}</span>
+      <div v-if="!continuous && lastPage > 1">
         <button
           class="icon-btn"
           :disabled="page <= 1 || loading"
@@ -594,6 +628,34 @@ onBeforeUnmount(() => {
 .embedded .palette-message {
   margin: 16px 0 0;
 }
+.asana-palette.continuous {
+  overflow: visible;
+}
+.continuous .palette-filters {
+  display: grid;
+  grid-template-columns: minmax(105px, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 8px;
+}
+.continuous .palette-search {
+  min-width: 0;
+  margin-top: 0;
+}
+.continuous .palette-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(128px, 100%), 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+}
+.continuous .palette-card {
+  padding: 8px 6px;
+}
+.continuous .palette-footer {
+  margin-top: 8px;
+  padding-top: 8px;
+}
 @media (max-width: 1000px) {
   .asana-palette {
     display: none;
@@ -643,7 +705,7 @@ onBeforeUnmount(() => {
   }
 }
 @media (max-width: 500px) {
-  .embedded .palette-grid {
+  .embedded:not(.continuous) .palette-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
