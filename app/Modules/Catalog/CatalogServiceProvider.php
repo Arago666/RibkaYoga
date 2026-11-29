@@ -8,6 +8,7 @@ use App\Modules\Catalog\Console\EnrichReferences;
 use App\Modules\Catalog\Console\ImportAsanas;
 use App\Modules\Catalog\Console\ImportDrawingPack;
 use App\Modules\Catalog\Console\PinNativeSources;
+use App\Modules\Catalog\Console\PublishCommonCatalog;
 use App\Modules\Catalog\Console\SeedTaxonomy;
 use App\Modules\Catalog\PublicApi\AsanaReader;
 use App\Modules\Catalog\Services\CatalogReader;
@@ -27,7 +28,7 @@ class CatalogServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
-            $this->commands([EnrichReferences::class, PinNativeSources::class, SeedTaxonomy::class, ClassifyAsanas::class, ImportAsanas::class, CatalogJson::class, ImportDrawingPack::class]);
+            $this->commands([EnrichReferences::class, PinNativeSources::class, SeedTaxonomy::class, ClassifyAsanas::class, ImportAsanas::class, CatalogJson::class, ImportDrawingPack::class, PublishCommonCatalog::class]);
         }
         RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
         Route::middleware(['web', 'auth'])->group(__DIR__.'/routes.php');

@@ -1,0 +1,4286 @@
+{
+  "format": "ribka-common-artwork-v1",
+  "items": [
+    {
+      "file": "0001",
+      "import_key": "ribka-icons-200-20261110:01-sukhasana",
+      "old_name": "Сукхасана",
+      "old_revision": 1,
+      "old_sha256": "7057383afbd56cd54d40e407f8b1354c3d6568f35a01fa7e35f003f338dd8fdc",
+      "png_sha256": "8de6f9211e38747151fdd6cb6ccba594b03565945fd95407158eee2d09e2b619",
+      "source_sha256": "464c419324e2168563aeec114bfa82823ef255861c36be1a157e411b83bed29a",
+      "fields": {
+        "name": "Сукхасана"
+      }
+    },
+    {
+      "file": "0002",
+      "import_key": "ribka-icons-200-20261110:02-tadasana",
+      "old_name": "Тадасана",
+      "old_revision": 1,
+      "old_sha256": "710ec8db93a3658dde4a577fac918e853c295ca823a75f39e55007be310a3f30",
+      "png_sha256": "54f1d9b70855466c97c0b752bc566ab4c0fd635258fa99a77c9e622285730dbc",
+      "source_sha256": "b830f7fc08d013631affc793d29b2f730c90a52db57c4590946f502993ec7999",
+      "fields": {
+        "name": "Тадасана"
+      }
+    },
+    {
+      "file": "0003",
+      "import_key": "ribka-icons-200-20261110:03-vrikshasana",
+      "old_name": "Врикшасана",
+      "old_revision": 1,
+      "old_sha256": "18a1c86a8ec563af10dac41721a93bbee3e6a0c61dfeb2ca3bd97e7e53597039",
+      "png_sha256": "b805199d69464c48ec670203ded460d20dff00ba08f453c2b64f7c29c5e38b27",
+      "source_sha256": "f76470d57e2e2f73a61ade158ce620844bbbbf9450fc32c842cec7854bad15a0",
+      "fields": {
+        "name": "Врикшасана"
+      }
+    },
+    {
+      "file": "0004",
+      "import_key": "ribka-icons-200-20261110:04-utkatasana",
+      "old_name": "Уткатасана",
+      "old_revision": 1,
+      "old_sha256": "0071295602c8c56618877e40ab9f71a7b3aa429e3b32c92f9404a8d67be9547d",
+      "png_sha256": "36aef1726d8713cadc5df40e1493162b5cd27f6f296bc62aeefb1d5fed7e7248",
+      "source_sha256": "d18132815f69d1d4498a4129b37bfa378cdf1bf8a7bcd359bb74785147450926",
+      "fields": {
+        "name": "Уткатасана"
+      }
+    },
+    {
+      "file": "0005",
+      "import_key": "ribka-icons-200-20261110:05-warrior-i",
+      "old_name": "Вирабхадрасана I",
+      "old_revision": 1,
+      "old_sha256": "d31b53ff1148e6950435df2658d58a5c0d5524d56ebc9a5dce6d40f0376c970a",
+      "png_sha256": "d85abcf36edcf2d5466133cbba917744adfaea4bba0e8d0955637c51611ba419",
+      "source_sha256": "bbd6d7396cfda1104e887c7bae073734ba49b34051af9ce149015a6522eb11eb",
+      "fields": {
+        "name": "Вирабхадрасана I"
+      }
+    },
+    {
+      "file": "0006",
+      "import_key": "ribka-icons-200-20261110:06-warrior-ii",
+      "old_name": "Вирабхадрасана II",
+      "old_revision": 1,
+      "old_sha256": "64a30f6c6cb30f20f114db39e7f4db74c579914e22cf1f83e5b37de40f1b4f5f",
+      "png_sha256": "b0b248e75562371a6f41f5891613a6295f62971945fc203ecb6beeb7c20c84f6",
+      "source_sha256": "c257f6b09b8773778221ed988e295be8acbd33b0a351ed1899b1de61c8996467",
+      "fields": {
+        "name": "Вирабхадрасана II"
+      }
+    },
+    {
+      "file": "0007",
+      "import_key": "ribka-icons-200-20261110:07-warrior-iii",
+      "old_name": "Вирабхадрасана III",
+      "old_revision": 1,
+      "old_sha256": "f00cb013c8f2407431b9b5a657d73887a06f3d38b9c441a86eab52eb75a2642a",
+      "png_sha256": "926bdd2af723bc6f325e9c7e466e8e26835859f1a547a551f307e4cc5cd269f7",
+      "source_sha256": "a21f1f314b3ffa854aca60ce9131d92b90e0619b658033c54f882f92b5b8ac2f",
+      "fields": {
+        "name": "Вирабхадрасана III"
+      }
+    },
+    {
+      "file": "0008",
+      "import_key": "ribka-icons-200-20261110:08-trikonasana",
+      "old_name": "Триконасана",
+      "old_revision": 1,
+      "old_sha256": "98922266de5d8fa5b5e85723d3d34e1b2262fa99d60927b1eb8871bd2117a68e",
+      "png_sha256": "036be6dcd510e998d3291efcf0bd4ff8b491d2a1fec1e7a995f7a75c1c4796a5",
+      "source_sha256": "4f2cd00114328358f41477b765505d1787c07a75ced09f0a3e2a52dab22ff317",
+      "fields": {
+        "name": "Триконасана"
+      }
+    },
+    {
+      "file": "0009",
+      "import_key": "ribka-icons-200-20261110:09-side-angle",
+      "old_name": "Уттхита Паршваконасана",
+      "old_revision": 1,
+      "old_sha256": "1cdd6323311ba38c8af91610b5254e438963959bfdd7b010cd82cb2e32a02a03",
+      "png_sha256": "8daa2e189e50226e1f367d2ef4b6177743c7e7572972b95258d6d3652e3c0670",
+      "source_sha256": "fa088136e2d48cd930ac5d7244a05c94ce22f9a2ba68951efeb79fd16b7c1e81",
+      "fields": {
+        "name": "Уттхита Паршваконасана"
+      }
+    },
+    {
+      "file": "0010",
+      "import_key": "ribka-icons-200-20261110:10-uttanasana",
+      "old_name": "Уттанасана",
+      "old_revision": 1,
+      "old_sha256": "788ff5ac8582ea0c5a7dc2c4b88353dc6166d2bf2310c1dd7e3aef1339eb3ec7",
+      "png_sha256": "9dfc3996c6d4ac344faa14efce23a424df02da7d3669d010f2de4510b21619b9",
+      "source_sha256": "cbb5e23c89e579ee2b74524d378ef69b6a096f65e7c937d97e0ede57ec7b0814",
+      "fields": {
+        "name": "Уттанасана"
+      }
+    },
+    {
+      "file": "0011",
+      "import_key": "ribka-icons-200-20261110:100-peacock",
+      "old_name": "Маюрасана",
+      "old_revision": 1,
+      "old_sha256": "d3a11893c04bb8e579e6ec94f981b074c03ab96519f87235ac81538e3d20485d",
+      "png_sha256": "2d9158e63a08ee2fadbef5ce2c928d0a506129fbcb987872933e2d0a2c31141e",
+      "source_sha256": "e52bf7da0204c614ff933633198e95479582c722f8bc43bdc17417cf99721949",
+      "fields": {
+        "name": "Маюрасана"
+      }
+    },
+    {
+      "file": "0012",
+      "import_key": "ribka-icons-200-20261110:101-elephant",
+      "old_name": "Эка Хаста Бхуджасана",
+      "old_revision": 1,
+      "old_sha256": "a6a4d3205ea221385a68c8ee65ea28456f9cdf3b82ed50f3fd7e951ffbd7a917",
+      "png_sha256": "3f688a9da09f020d24d5db56670e9bff4a9189ca5e74d2e366a3e834a47a7439",
+      "source_sha256": "9ee5f0b099782a82f6600689faf15f8a808e0a385eca1bf05442ced5eee014d2",
+      "fields": {
+        "name": "Эка Хаста Бхуджасана"
+      }
+    },
+    {
+      "file": "0013",
+      "import_key": "ribka-icons-200-20261110:102-eight-angle",
+      "old_name": "Аштавакрасана",
+      "old_revision": 1,
+      "old_sha256": "11ebb66ec1e628fe6fca0251ca1c0dd309c05dfec644ad83d6fb1e2a317cc4f4",
+      "png_sha256": "72dfb65ca72d707d78608046d7f397c6274fb672257d1de4410a3333aace3b38",
+      "source_sha256": "9cfc302d98b2b62d53330cb951e764a42584ed1d67762878c7934e24092ce2cc",
+      "fields": {
+        "name": "Аштавакрасана"
+      }
+    },
+    {
+      "file": "0014",
+      "import_key": "ribka-icons-200-20261110:103-koundinya-i",
+      "old_name": "Эка Пада Каундиниасана I",
+      "old_revision": 1,
+      "old_sha256": "5982f0fcdc45a844fc20e8d9c743d16130aa823ade05c35394c19162264b6bdb",
+      "png_sha256": "16e2203b51d619769802538f760b958d15ce6fa7088f62687a4a727f5c40c645",
+      "source_sha256": "f24b4321b32b13aaf787196239df1c6d6b3e49476f4df716c3e9074345e95824",
+      "fields": {
+        "name": "Эка Пада Каундиниасана I"
+      }
+    },
+    {
+      "file": "0015",
+      "import_key": "ribka-icons-200-20261110:104-bird-paradise",
+      "old_name": "Сварга Двиджасана",
+      "old_revision": 1,
+      "old_sha256": "a77b13786584b157cd564379e39014a2a8116b0d1d976ee05e61a0277147d3dc",
+      "png_sha256": "20d209f7fe553919d68fc86f143d76024a85f372f543947e5388c967ce417efe",
+      "source_sha256": "5878c28c0f03daca0e2f5afa186d672cf6429e4fe9edc5b9c29294e26d984e47",
+      "fields": {
+        "name": "Сварга Двиджасана"
+      }
+    },
+    {
+      "file": "0016",
+      "import_key": "ribka-icons-200-20261110:105-standing-hand-to-toe",
+      "old_name": "Уттхита Хаста Падангуштхасана I",
+      "old_revision": 1,
+      "old_sha256": "17357b25c6f40c01cd7847b00203634cb7e561f91d9afa6d81047bce39e1e035",
+      "png_sha256": "b8d942e7a75fce91b26f3b22f3715235dd6461d47baf2d3aa3ffdb612ccb4cc5",
+      "source_sha256": "82935542e082c625e06c4081319acd3408e88582558db7b0cff560881f4c2536",
+      "fields": {
+        "name": "Уттхита Хаста Падангуштхасана I"
+      }
+    },
+    {
+      "file": "0017",
+      "import_key": "ribka-icons-200-20261110:106-standing-hand-to-toe-side",
+      "old_name": "Уттхита Хаста Падангуштхасана II",
+      "old_revision": 1,
+      "old_sha256": "b68abf1e4b0ec71ec58f31a97cc34eb2304d5173d5602d22e48f6d502a6670d3",
+      "png_sha256": "4ed18ce839e1cd2a70392d2215c0d27045b179c64c357d70345a43e0e11ace1d",
+      "source_sha256": "fedbd1851882b257db7353d2998f3cff28fd2ceecd683d90a5328a7c626e07d6",
+      "fields": {
+        "name": "Уттхита Хаста Падангуштхасана II"
+      }
+    },
+    {
+      "file": "0018",
+      "import_key": "ribka-icons-200-20261110:107-standing-knee-hug",
+      "old_name": "Подтягивание колена стоя",
+      "old_revision": 1,
+      "old_sha256": "b2f3e33023e5620c9acfa1f1d38600da5ca3268ac6a337753ef0571bc9af5a02",
+      "png_sha256": "2627d3b514d7df4f12b7e4b173d12981a95476cde380c87c95ca4c1cb262ad7a",
+      "source_sha256": "3442fe2af8fac5933925d2ad54f94b4592b63c6c025544f2eb237e3ebca4e96d",
+      "fields": {
+        "name": "Подтягивание колена стоя"
+      }
+    },
+    {
+      "file": "0019",
+      "import_key": "ribka-icons-200-20261110:108-standing-split",
+      "old_name": "Урдхва Прасарита Эка Падасана",
+      "old_revision": 1,
+      "old_sha256": "dc76dd6ebb4f6fbd5f97fd5e31f83c5e8578cbe3c3f6bf45597c6a4f68ec1e3c",
+      "png_sha256": "e9fa48c1050a2fa1347b6c03c0697df537259241580f780c5a2dc4f218f92e23",
+      "source_sha256": "be0fe89ac4244c4f3f77d8c430ac2ea16d941fe252628ee635bed4500525f3e6",
+      "fields": {
+        "name": "Урдхва Прасарита Эка Падасана"
+      }
+    },
+    {
+      "file": "0020",
+      "import_key": "ribka-icons-200-20261110:109-revolved-half-moon",
+      "old_name": "Паривритта Ардха Чандрасана",
+      "old_revision": 1,
+      "old_sha256": "28d8ad35bf4b77a7f3ba63e3744cc1b7ee09c0218d14c2a3b808e24c20c35f17",
+      "png_sha256": "5d0e2af01dd4a438965226e7c651959193db59baf6e177fe38aee61e60033831",
+      "source_sha256": "d7ef8a64bf26fbeed52eef7cea0935105bc85d53b8489a66b6930b7fca3242cb",
+      "fields": {
+        "name": "Паривритта Ардха Чандрасана"
+      }
+    },
+    {
+      "file": "0021",
+      "import_key": "ribka-icons-200-20261110:11-downward-dog",
+      "old_name": "Адхо Мукха Шванасана",
+      "old_revision": 1,
+      "old_sha256": "3115aeae4435ecaf2ade20b6135ed323dbe449ddb799e4ae5e104199afc30492",
+      "png_sha256": "b8bad268a0093c85cd2781239d69746ef453272c01f129904fcb17d05df095be",
+      "source_sha256": "518e3b6c7dee232d763cbdef86bfd1a2c6d0f6535392f3eec3e2b3d0894f6f65",
+      "fields": {
+        "name": "Адхо Мукха Шванасана"
+      }
+    },
+    {
+      "file": "0022",
+      "import_key": "ribka-icons-200-20261110:110-bound-triangle",
+      "old_name": "Баддха Триконасана",
+      "old_revision": 1,
+      "old_sha256": "5147c87ab048a98c25b66ea4cc40fc4829b6e12890f9c81caf1c66e0c0d31a13",
+      "png_sha256": "74e034f981aa93ef0088797f508f0a7b4c7c19510d6ecc8e6de8664bae70037d",
+      "source_sha256": "740e73c9d5f84de06fe718a3d5448d3e23eebd75d9fe99f377d410070da0c9aa",
+      "fields": {
+        "name": "Баддха Триконасана"
+      }
+    },
+    {
+      "file": "0023",
+      "import_key": "ribka-icons-200-20261110:111-bound-side-angle",
+      "old_name": "Баддха Паршваконасана",
+      "old_revision": 1,
+      "old_sha256": "05d1dd37890f25586a5821bf15f1635832ba05f816fafdc1c5475370983da7a8",
+      "png_sha256": "16bfdcc6df5fcaf6829d011b4d8d9e9cefe80bd7bb1e4e7f1e1bf6e85fac9cf4",
+      "source_sha256": "24cccb5920d06f0054b8c3bcecc615eb0c9b0fbc49eb245349ad0d8f0385d113",
+      "fields": {
+        "name": "Баддха Паршваконасана"
+      }
+    },
+    {
+      "file": "0024",
+      "import_key": "ribka-icons-200-20261110:112-garland",
+      "old_name": "Маласана",
+      "old_revision": 1,
+      "old_sha256": "c916be22d4db59be5e8275f30c5194687f9283605233a1d038c14158ae5b99a5",
+      "png_sha256": "369c8219cd2df4242b2509a9e4452ee84e99de474c5a6d0a8f95d83aa3a5ef54",
+      "source_sha256": "b8db2784df69690f1762424fe4737f853d3025e37eb3a352fce76ea9198bf641",
+      "fields": {
+        "name": "Маласана"
+      }
+    },
+    {
+      "file": "0025",
+      "import_key": "ribka-icons-200-20261110:113-bharadvaja",
+      "old_name": "Бхарадваджасана",
+      "old_revision": 1,
+      "old_sha256": "8d0266b917af5ba027ab1a9037c045bc395112ccd912827446fb74ab87b9241b",
+      "png_sha256": "e13695e53d1e1f88ca3fa7ec774a56060bc30468c04fab2d37d827bf86e29992",
+      "source_sha256": "c746bfdc3edc9a4c233ea148e9594834edd9048770e1cd5bf5d2613d94c7e42f",
+      "fields": {
+        "name": "Бхарадваджасана"
+      }
+    },
+    {
+      "file": "0026",
+      "import_key": "ribka-icons-200-20261110:114-archer",
+      "old_name": "Акарна Дханурасана",
+      "old_revision": 1,
+      "old_sha256": "c9afc56f0143da470cbd59fcff17e20194851e2ddde179c0edb5b74bca90d811",
+      "png_sha256": "444ce5d1ec99579986437a4b6a1cfa71a9709650536052df454c25ee8e6b851d",
+      "source_sha256": "a7e79566491a76843550500b8e26c6312f031167e0ca395f8ef35e60f29335f3",
+      "fields": {
+        "name": "Акарна Дханурасана"
+      }
+    },
+    {
+      "file": "0027",
+      "import_key": "ribka-icons-200-20261110:115-tortoise",
+      "old_name": "Курмасана",
+      "old_revision": 1,
+      "old_sha256": "c2221cea15bb51bc9b243e6892e40217e0a19adaa7a3c7a4f0025ff6b9b78375",
+      "png_sha256": "6e238ea6ac8d4bd21c33f8540b606fc27ab5d7a4069ba9d4eca04e05ed1b4fa9",
+      "source_sha256": "78ad224962cf6f089844dba74d8f7308870d10e97137c85c7c776cc54d46e517",
+      "fields": {
+        "name": "Курмасана"
+      }
+    },
+    {
+      "file": "0028",
+      "import_key": "ribka-icons-200-20261110:116-koundinya-ii",
+      "old_name": "Эка Пада Каундиниасана II",
+      "old_revision": 1,
+      "old_sha256": "98a15f757fd40588b650a32eff790e1850fbdbf01a5010ca2063fdce2a59a3b4",
+      "png_sha256": "efdc9bfa1dd42893a16c6eec834c83be7072d4b583d6a00781b1b5cc497dc22f",
+      "source_sha256": "e7b7d10f138787b270696101b1ba3a71b63e72ed9b39ec6c0ffa27dce79dd536",
+      "fields": {
+        "name": "Эка Пада Каундиниасана II"
+      }
+    },
+    {
+      "file": "0029",
+      "import_key": "ribka-icons-200-20261110:117-headstand",
+      "old_name": "Саламба Ширшасана",
+      "old_revision": 1,
+      "old_sha256": "5152a8132563da7013f0edc108625c5083cc0111d27e7e2b486222e3437ecf71",
+      "png_sha256": "a5959bd90150ba03912bc0a7a37bc5d9a5e7903b5d99cae8c24e298c8e66f73a",
+      "source_sha256": "c0631d5cd85f74b015006bc8e5eaaff16f23d3d3cf329a12c653145da20fbad8",
+      "fields": {
+        "name": "Саламба Ширшасана"
+      }
+    },
+    {
+      "file": "0030",
+      "import_key": "ribka-icons-200-20261110:118-tripod-headstand",
+      "old_name": "Ширшасана II",
+      "old_revision": 1,
+      "old_sha256": "6f88400f5f1492b47752be643a4e22a4ca7a99bafae9dd2a18902d25541434b8",
+      "png_sha256": "2b94588faf81de5012a5161177988ec9a904e74d8b4df712a213f6b0b938e8f3",
+      "source_sha256": "2587538a1f3714dd530108de00a1ce261d420d714a1673f54f0b81ce00b452f6",
+      "fields": {
+        "name": "Ширшасана II"
+      }
+    },
+    {
+      "file": "0031",
+      "import_key": "ribka-icons-200-20261110:119-forearm-stand",
+      "old_name": "Пинча Маюрасана",
+      "old_revision": 1,
+      "old_sha256": "f570ae87e388a19986c8152e122e0cdd32fbed1be4585a7c4ba0cb0a0c1ba384",
+      "png_sha256": "f3a6f75d2a91975143fb1ec2a09692ab8cfcf73e09f1fe08437e972b9a73536a",
+      "source_sha256": "63b28353492db3c186a6905fe4ec327670a4d34e31681a92a892826e7f3ff68f",
+      "fields": {
+        "name": "Пинча Маюрасана"
+      }
+    },
+    {
+      "file": "0032",
+      "import_key": "ribka-icons-200-20261110:12-vajrasana",
+      "old_name": "Ваджрасана",
+      "old_revision": 1,
+      "old_sha256": "e9ad85529e832cfc37a41f6145c899a8ddf7c19fabf1be845e3a3155cc47b6c2",
+      "png_sha256": "a74333825bd49babcbdc31bc1c836366bff0e9488b8597697eff6d9b96f624ab",
+      "source_sha256": "06ad532961f27fc7af462dc4c20117cb61daf34523d6cdf414baaa684367264c",
+      "fields": {
+        "name": "Ваджрасана"
+      }
+    },
+    {
+      "file": "0033",
+      "import_key": "ribka-icons-200-20261110:120-handstand",
+      "old_name": "Адхо Мукха Врикшасана",
+      "old_revision": 1,
+      "old_sha256": "ee00600b66429a1a693381616738e688602ae065097f48445ad01fe8e71ce05c",
+      "png_sha256": "0d0999dc5982a171a8bb460b0a3f8f3d48900f0c1b1a9f20bd772fa878de4a27",
+      "source_sha256": "9aa7704b89fceef23563a3540dbd2805adc754927596824c765cc6c39482a3ed",
+      "fields": {
+        "name": "Адхо Мукха Врикшасана"
+      }
+    },
+    {
+      "file": "0034",
+      "import_key": "ribka-icons-200-20261110:121-shoulderstand",
+      "old_name": "Саламба Сарвангасана",
+      "old_revision": 1,
+      "old_sha256": "19a088d243428cb37fd4c8df6756bac749543a09fefd573acecf8e266ce35049",
+      "png_sha256": "13dba6918b8220c604a4f8422c57a310d11a175341e934c2f11ab693eae1eb4b",
+      "source_sha256": "c7a9a9ec504a52f1cfd7e98e1c6921a059cf71053db257878963152ea647f9cc",
+      "fields": {
+        "name": "Саламба Сарвангасана"
+      }
+    },
+    {
+      "file": "0035",
+      "import_key": "ribka-icons-200-20261110:122-plow",
+      "old_name": "Халасана",
+      "old_revision": 1,
+      "old_sha256": "0b05bf94142a36a138955c2d044ea44082cd70bc55dc160eb374fe5d56beab2d",
+      "png_sha256": "e76b43fca3609434539e54dc3bc2b86b0cbfcc4f6774b1e4e9f44342560594de",
+      "source_sha256": "15ee2d4cd7a8f1a5b060d10e9216c9a3348300b3f1d049bc79c7162ce632991d",
+      "fields": {
+        "name": "Халасана"
+      }
+    },
+    {
+      "file": "0036",
+      "import_key": "ribka-icons-200-20261110:123-ear-pressure",
+      "old_name": "Карнапидасана",
+      "old_revision": 1,
+      "old_sha256": "b43c53c3c4b93325c13e91d7ddf7156d0080f80545051bc3bf8b72a4197df23d",
+      "png_sha256": "194eb1e76377384e6fe7eb78ca08c3b73a24fbef630f099a68e43a6be2c1a1cc",
+      "source_sha256": "c4b9bd7713282303125b0a001af429b24e901c6870fae5783367f91dba69d996",
+      "fields": {
+        "name": "Карнапидасана"
+      }
+    },
+    {
+      "file": "0037",
+      "import_key": "ribka-icons-200-20261110:124-scorpion",
+      "old_name": "Вришчикасана",
+      "old_revision": 1,
+      "old_sha256": "47b960da73c3fdc794b9f8a13e61de7f17f8cddbf7656686c49032b7ffd3c432",
+      "png_sha256": "7f7a3ad4cb8267e3b29f85c31a24cf14164edd84764bdd0216df42d5c09f8b89",
+      "source_sha256": "e3648372ce24058e1c07b5cb0194ed8ccb968fa28a96a3e3ae303e1aa68c01ce",
+      "fields": {
+        "name": "Вришчикасана"
+      }
+    },
+    {
+      "file": "0038",
+      "import_key": "ribka-icons-200-20261110:125-fish-lotus",
+      "old_name": "Матсиасана с ногами в лотосе",
+      "old_revision": 1,
+      "old_sha256": "3feb5d19e2896d489f42d916e6ddfcfd87e96b3d25f07833ed87d0956cff36ee",
+      "png_sha256": "1374a9cd727609862aa285b4f5e5d5d841edceb2e10adaa240f8795c9950b673",
+      "source_sha256": "7ec3e3b81adf55d4d3702b685eff4d8f34d21a48b33dfe9862719279cc35c3c1",
+      "fields": {
+        "name": "Матсиасана с ногами в лотосе"
+      }
+    },
+    {
+      "file": "0039",
+      "import_key": "ribka-icons-200-20261110:126-half-boat",
+      "old_name": "Ардха Навасана",
+      "old_revision": 1,
+      "old_sha256": "2b78d5836e83a1c1cb3fcb3d706a480c8ba74e2ea902a7316597c31b84949dc1",
+      "png_sha256": "624ad787d105f4596a46cdc90e9130bdf71421fde37ec2a77a1358ec65fa0df9",
+      "source_sha256": "5c36ba8303e0a5f326666a47c3b4bf4463e2cd6e47c10aa56aa9232133758cf2",
+      "fields": {
+        "name": "Ардха Навасана"
+      }
+    },
+    {
+      "file": "0040",
+      "import_key": "ribka-icons-200-20261110:127-boat-bent-knees",
+      "old_name": "Навасана с согнутыми коленями",
+      "old_revision": 1,
+      "old_sha256": "f963e0e12a98c026de2aec9f846d6c72423ee277dd371be4be491552d6259d0f",
+      "png_sha256": "0b5b46e0565c25c07641b5181aec390af14834e8d30aeeb1cc151c558951cdda",
+      "source_sha256": "823ad2027e6e6d9094eaf454d70bd8fbc25a5a0964abb3cac5807a9124f9230f",
+      "fields": {
+        "name": "Навасана с согнутыми коленями"
+      }
+    },
+    {
+      "file": "0041",
+      "import_key": "ribka-icons-200-20261110:128-boat-arms-up",
+      "old_name": "Навасана с руками вверх",
+      "old_revision": 1,
+      "old_sha256": "d505a47111dcdef1908196bd5480c8cfde767af39e717102139e4b1e980a9d7e",
+      "png_sha256": "19d0a6a0d2982c9bf3e5499a46abe01d44d05e5ca2358343d8777718c2927c92",
+      "source_sha256": "5589845d892ebd51bdfc0105304054a0731065542dcaf517562c01c8e3b26f0a",
+      "fields": {
+        "name": "Навасана с руками вверх"
+      }
+    },
+    {
+      "file": "0042",
+      "import_key": "ribka-icons-200-20261110:129-wild-thing",
+      "old_name": "Чаматкарасана",
+      "old_revision": 1,
+      "old_sha256": "7d2e499dbbcad71c497104947ae5847e92539b905b398ec416386a2ca92b797d",
+      "png_sha256": "ea44196ade2a2721e5e041fedd4279a8ecab30f8fcfd6a5d28b13b72a7aeb29e",
+      "source_sha256": "1438fd2ecded7f670aeb45552659833423097cc9c13e08eb40ba71cb60f62d7f",
+      "fields": {
+        "name": "Чаматкарасана"
+      }
+    },
+    {
+      "file": "0043",
+      "import_key": "ribka-icons-200-20261110:13-bhujangasana",
+      "old_name": "Бхуджангасана",
+      "old_revision": 1,
+      "old_sha256": "e6cc4cb54b63ea9bc48a02229a5e62682c742fd392c745ad59a2ba5ba31d1e35",
+      "png_sha256": "9db40656cd4b59710eb6f27eb59d7e6c6e3d0440c26678d81e4a78c1a00c07dc",
+      "source_sha256": "45855049e52dec7a979fe349f40e0ab8283de4498b81801fbe4b23c2c1242b36",
+      "fields": {
+        "name": "Бхуджангасана"
+      }
+    },
+    {
+      "file": "0044",
+      "import_key": "ribka-icons-200-20261110:130-noose",
+      "old_name": "Пашасана",
+      "old_revision": 1,
+      "old_sha256": "aa29dc7869560f57d2f9eef2d1b037e752daf3d97658f9f0eae6ca145eeda743",
+      "png_sha256": "a303e2d09ed7e8cbd9542caf00b5a34f8bfa6b480bc7eaae4979f4ba891e904f",
+      "source_sha256": "a2810f6a8490f79b6b0e575741f4b8c770c127c1ebc3559f9128b7ea02f43f61",
+      "fields": {
+        "name": "Пашасана"
+      }
+    },
+    {
+      "file": "0045",
+      "import_key": "ribka-icons-200-20261110:131-wide-boat",
+      "old_name": "Лодка с разведёнными ногами",
+      "old_revision": 1,
+      "old_sha256": "8c67a6dafd1cdb2517dcb72b225c23a44fb75d9a2b651c12cefb926832ff8bbb",
+      "png_sha256": "09a8673c78ea4132293657db8063dd8528262dfe4701fa0357482f917bba247b",
+      "source_sha256": "fadb7ae8a4cf9e3344c3b13d4673fdbfae3ab176870a8cd8de4d78be18b533ba",
+      "fields": {
+        "name": "Лодка с разведёнными ногами"
+      }
+    },
+    {
+      "file": "0046",
+      "import_key": "ribka-icons-200-20261110:132-one-leg-bridge",
+      "old_name": "Мост с одной поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "eeded02efc8ae4ba1bb14c8e75085ad357044b035761754d2c71bd4c2f7ad599",
+      "png_sha256": "543db76984127ec120ffaefcf0e01061a009eadb605a838313d85cb1821f4b5c",
+      "source_sha256": "858fc6ab28fd3615ab37b45b0f2f41b4a86256a5a6f19eae1e7a42b5e90107a4",
+      "fields": {
+        "name": "Мост с одной поднятой ногой"
+      }
+    },
+    {
+      "file": "0047",
+      "import_key": "ribka-icons-200-20261110:133-supported-bridge",
+      "old_name": "Мост с блоком под тазом",
+      "old_revision": 1,
+      "old_sha256": "45decc9edf07c14171f543e9699892d3d0a27a89138c9750b0877ab9a3ad337c",
+      "png_sha256": "fa2bcd5a2171f9ca2f0647ad4407a692cf4cd51859d7ed202fea654a8d794fbe",
+      "source_sha256": "afe3002b1231622c579a23cca30ccb25532c1e0280feaac672362d6149040ccc",
+      "fields": {
+        "name": "Мост с блоком под тазом"
+      }
+    },
+    {
+      "file": "0048",
+      "import_key": "ribka-icons-200-20261110:134-bridge-arms-overhead",
+      "old_name": "Мост с руками за головой",
+      "old_revision": 1,
+      "old_sha256": "0de67ea6926ebdd8aad49bf1cd69866beda4dcf385cb17491b0a81ff8787b748",
+      "png_sha256": "aa8e15d0a3ffd22783382bca0943498cadbcc8522673d57161b05e211ef0de8f",
+      "source_sha256": "b3666430fde53bbff48c2b6d3fa616e0abde5e66424b91d21bc63d48714ddabb",
+      "fields": {
+        "name": "Мост с руками за головой"
+      }
+    },
+    {
+      "file": "0049",
+      "import_key": "ribka-icons-200-20261110:135-three-legged-dog",
+      "old_name": "Собака мордой вниз с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "f6461e5c2c93ef31a6655f1f6d1681f8cd4d50d8ecf8595f22f7b8b0b314347e",
+      "png_sha256": "b7486a4d8acfd0fa90400a7cb10d4b53314a7bfcb44b82cd54dab911fc5872ea",
+      "source_sha256": "ed986b9a6513a7a8a3f7824a1db98c019dcfc06d9ef5bc044507e7f8810f6264",
+      "fields": {
+        "name": "Собака мордой вниз с поднятой ногой"
+      }
+    },
+    {
+      "file": "0050",
+      "import_key": "ribka-icons-200-20261110:136-dog-open-hip",
+      "old_name": "Собака с раскрытым тазом и согнутой ногой",
+      "old_revision": 1,
+      "old_sha256": "de9936a5b6c67681f19cdf37cd060c00382b52a687777bc69123894352de3f49",
+      "png_sha256": "66fb784ae94f6101328a7b059f19222d82ee16855deecb4bf565948cad203fcb",
+      "source_sha256": "adcfc4bf5493a723ff87e957848d15499ba085357b27e95c369c87750e082e80",
+      "fields": {
+        "name": "Собака с раскрытым тазом и согнутой ногой"
+      }
+    },
+    {
+      "file": "0051",
+      "import_key": "ribka-icons-200-20261110:137-revolved-dog",
+      "old_name": "Скручивание в собаке мордой вниз",
+      "old_revision": 1,
+      "old_sha256": "a2b82712677a4c8c6e600eca9a5bdff7f00c810f977c074b36550caff50352c2",
+      "png_sha256": "012baf98d73f1d219cd69e7045be84a03cd4679ec7941c3b40203d98ff186272",
+      "source_sha256": "ba320be577fa8fdc33d511eccfdc213544bb96382b23a51f43c1495be7142861",
+      "fields": {
+        "name": "Скручивание в собаке мордой вниз"
+      }
+    },
+    {
+      "file": "0052",
+      "import_key": "ribka-icons-200-20261110:138-dog-bent-knees",
+      "old_name": "Собака мордой вниз с согнутыми коленями",
+      "old_revision": 1,
+      "old_sha256": "7edb0a6a6b9be567e94f1b6dbd6287c34f4f390b79122fdd1a006ab57c456d51",
+      "png_sha256": "157eb93d089340d784bbcb42c6e233e74e2a5f6582680de4800e12d49788ea98",
+      "source_sha256": "05490e53fd3c1104f9abcb521d6d83cd2396ebb80056e21262bc21ea987da649",
+      "fields": {
+        "name": "Собака мордой вниз с согнутыми коленями"
+      }
+    },
+    {
+      "file": "0053",
+      "import_key": "ribka-icons-200-20261110:139-dog-chair",
+      "old_name": "Собака с опорой ладонями на стул",
+      "old_revision": 1,
+      "old_sha256": "eae20b61d99e05af86ad4af8b8de5a26730d32c6686bee13fc0104e641ac7855",
+      "png_sha256": "5885d9d35b0b4b38b8fbb5d78d99eb0220a12d5095bf6de8b50b707041788a3a",
+      "source_sha256": "d27d44d1d82ec2ac71c6a448288c308bfd01b95d382f24773af873822ba06ba8",
+      "fields": {
+        "name": "Собака с опорой ладонями на стул"
+      }
+    },
+    {
+      "file": "0054",
+      "import_key": "ribka-icons-200-20261110:14-balasana",
+      "old_name": "Баласана",
+      "old_revision": 1,
+      "old_sha256": "878cbd3d1d5304874c80a2880ab97d65c881ead8f88594fe8bb31326066d2efd",
+      "png_sha256": "df91f1e340b03047bd86bf7a1d6750a43e24a8c0b9ce66ca3486c61a71ec4a45",
+      "source_sha256": "372d9b0e324f07c0f83885bb881c1988866e5c654bf13f685e6c9b2c5878576b",
+      "fields": {
+        "name": "Баласана"
+      }
+    },
+    {
+      "file": "0055",
+      "import_key": "ribka-icons-200-20261110:140-one-leg-dolphin",
+      "old_name": "Дельфин с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "c2b73402fc21c479d8acd2f6ad5f32fbcc3112c3679f20981dc530f018da865e",
+      "png_sha256": "cab8acc592ffcdfae8ca34b2be1310da79a0b82c733aeff9de2c61a5d329b6ab",
+      "source_sha256": "99d213af4fcd40f0e8d81aeca707187609b6b9f2a5a424a25ae1c1add016301e",
+      "fields": {
+        "name": "Дельфин с поднятой ногой"
+      }
+    },
+    {
+      "file": "0056",
+      "import_key": "ribka-icons-200-20261110:141-plank-leg-up",
+      "old_name": "Планка с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "cc0587605cd11c7982089dea3a1a55e5f7e9e263572b0fd1ab2f09c1e5b7b7bd",
+      "png_sha256": "da576754c6ce20aeead5f0a3b5addcbf6d606dcb36e4e7dac130c278241af279",
+      "source_sha256": "76dd8f53a86da28eaf10040f822d01efcffadff9b88ec048a8f3250a20f1cc92",
+      "fields": {
+        "name": "Планка с поднятой ногой"
+      }
+    },
+    {
+      "file": "0057",
+      "import_key": "ribka-icons-200-20261110:142-kneeling-plank",
+      "old_name": "Планка с коленями на полу",
+      "old_revision": 1,
+      "old_sha256": "2b18ffb9d84f402dc0bb5b92dd2d628da8967ca3d48bec798c1221dcbc4d16ee",
+      "png_sha256": "637f7d2a3d8e680457d0ad3e71038e5f4f2ffc5bcbe33eec1fd9989dfe255ce5",
+      "source_sha256": "6bbf0df83fab2001a7a88923e701b23cf460fb385dc1aa5ffd46024b2bf6170a",
+      "fields": {
+        "name": "Планка с коленями на полу"
+      }
+    },
+    {
+      "file": "0058",
+      "import_key": "ribka-icons-200-20261110:143-fallen-triangle",
+      "old_name": "Патита Триконасана",
+      "old_revision": 1,
+      "old_sha256": "0f7d3c1a91ba662ae3b503bd176a74c27eafe6d1aa24d3f05a18d2f6e38c9795",
+      "png_sha256": "46e7ef1b26712d4c5d3cf1ca1c64ee3e07efd0366f0242f53673efe7293b7aeb",
+      "source_sha256": "2489fc9fb45bd4299a9bce7638d9389536361679bd7465ba1852fd80fd4a5aa0",
+      "fields": {
+        "name": "Патита Триконасана"
+      }
+    },
+    {
+      "file": "0059",
+      "import_key": "ribka-icons-200-20261110:144-plank-opposite-limbs",
+      "old_name": "Планка с противоположными рукой и ногой",
+      "old_revision": 1,
+      "old_sha256": "e01d6907b867e8f6c0765e82f121827f884ad4b0cc9c2fd264485de385239082",
+      "png_sha256": "c0f1df9e945d8a01e910807b12f8f821b821ccb3ff3c5bddeb4eef43647498a7",
+      "source_sha256": "8363bfee255d5163e4fe9a24bf925933b7e2e39b674b267944f269484d1b160a",
+      "fields": {
+        "name": "Планка с противоположными рукой и ногой"
+      }
+    },
+    {
+      "file": "0060",
+      "import_key": "ribka-icons-200-20261110:145-forearm-plank-leg-up",
+      "old_name": "Планка на предплечьях с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "e5e6f82c847333e73a4a1a15a9a411916fb83414954a028e4a0ebc4c86b086b9",
+      "png_sha256": "eb720a68772b0fb4d5c1ea5e95e5f2ac4754fc95c40d994676937fe4979728f3",
+      "source_sha256": "cb2b3d6767c10c45d1ef69a4be85a9407fd4160b7c7793f78ce0eda0b3736b3b",
+      "fields": {
+        "name": "Планка на предплечьях с поднятой ногой"
+      }
+    },
+    {
+      "file": "0061",
+      "import_key": "ribka-icons-200-20261110:146-side-plank-knee-down",
+      "old_name": "Боковая планка с коленом на полу",
+      "old_revision": 1,
+      "old_sha256": "94798491da2c40ab2191c78e2108f8bc7be42d8f1cd8a75b751b1d7758053863",
+      "png_sha256": "54a6ba28fea067c063b913ddcd563fe0a2a3d2a25c91ca646dbc585479a289fd",
+      "source_sha256": "77e7082dd12e86d025fe75ea6d00ae7c80011a765c37ea25af7fef8d4a05837c",
+      "fields": {
+        "name": "Боковая планка с коленом на полу"
+      }
+    },
+    {
+      "file": "0062",
+      "import_key": "ribka-icons-200-20261110:147-side-plank-leg-lift",
+      "old_name": "Боковая планка с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "133fd446cfcfb73fff58c509001d8e3a04cb0f8f2579f8b99ee8d14185715bb5",
+      "png_sha256": "2c68d7f1b47677658355961ee6069676eff50a2dca79788821b3f8c75fc147ff",
+      "source_sha256": "7e7db34720fec22f627a6e8915654b3db380842a62fd410c2d502b4d17f98fc4",
+      "fields": {
+        "name": "Боковая планка с поднятой ногой"
+      }
+    },
+    {
+      "file": "0063",
+      "import_key": "ribka-icons-200-20261110:148-side-plank-tree",
+      "old_name": "Боковая планка с ногой в дереве",
+      "old_revision": 1,
+      "old_sha256": "e4e2e644b402a9827a7ab1e09024a98a854be8a17e955e17be70ff76a25553f6",
+      "png_sha256": "5ab85911fda78446046d8ff667a173e48d1999106148d17c979f15070e966cd3",
+      "source_sha256": "d7318e874f74ab6244cb539c8e0601cd0e3b4c2bd93dc7a51f073a1d505ba373",
+      "fields": {
+        "name": "Боковая планка с ногой в дереве"
+      }
+    },
+    {
+      "file": "0064",
+      "import_key": "ribka-icons-200-20261110:149-side-plank-arm-overhead",
+      "old_name": "Боковая планка с рукой за головой",
+      "old_revision": 1,
+      "old_sha256": "c5375a6e7f7182bee793660993e3c67698cf423a1db5b7eb5df7de16856731ed",
+      "png_sha256": "86b73e9ee188d54c0d6463bf511561eb2906585cefa11e511849de6cf989d80d",
+      "source_sha256": "a7118221f044e946c96695622626310a46519f19f5b5cb35204d2b0a7b1193d4",
+      "fields": {
+        "name": "Боковая планка с рукой за головой"
+      }
+    },
+    {
+      "file": "0065",
+      "import_key": "ribka-icons-200-20261110:15-marjaryasana",
+      "old_name": "Марджариасана",
+      "old_revision": 1,
+      "old_sha256": "a675eb7d3124c1dffb63f7d45dd952f9feccbe3bf40a7407e3642a909b262e12",
+      "png_sha256": "73761a694c5da7762482347417f3144ea2858aeb15b889a7d8c1a2b60c77aed0",
+      "source_sha256": "6dc36e92035f152638282cd51f5b98da8f3d7631942c10843f4ecd014875136c",
+      "fields": {
+        "name": "Марджариасана"
+      }
+    },
+    {
+      "file": "0066",
+      "import_key": "ribka-icons-200-20261110:150-forearm-side-plank",
+      "old_name": "Боковая планка на предплечье",
+      "old_revision": 1,
+      "old_sha256": "bdb2d94d91e8252998052a55a52a7b08395a6a8b9f1f67b9ecb60dd65758c7bd",
+      "png_sha256": "a9f72b9f1a5b0e3cf1f5687d2d82d800668eaf24a677d41307b1e8f4a9787046",
+      "source_sha256": "6216e2c660ce2ec4d20bab27d00087b6d6b9bd023643cfd8facd944772d1236e",
+      "fields": {
+        "name": "Боковая планка на предплечье"
+      }
+    },
+    {
+      "file": "0067",
+      "import_key": "ribka-icons-200-20261110:151-reverse-plank-leg-up",
+      "old_name": "Обратная планка с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "2b5b45eb3aac448754924fb80b42cdc7c2d1a223410350303f8ca99324bc190e",
+      "png_sha256": "d6a412106b5264a3d0b9aba946f91e765fc583ee1030a2e4ea12ea74ce3a9a2b",
+      "source_sha256": "df01035f53e2a9b5fc2beeb24ef73d1f3135349c675e600c917d0b7e90684e0b",
+      "fields": {
+        "name": "Обратная планка с поднятой ногой"
+      }
+    },
+    {
+      "file": "0068",
+      "import_key": "ribka-icons-200-20261110:152-reverse-table-leg-up",
+      "old_name": "Обратный стол с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "acf615cef093994777caea66770984f2d9e9f7fbbbe286520c86a88c0f3dadcd",
+      "png_sha256": "3ed5d90d76f3cd921db8353680a8ef5e19f96e233222ed03b2d7fb91cbf74901",
+      "source_sha256": "dd505d5d1ffafe5a6d4015cd3234ecbe37f23ed98221ab87d66408ff853a0e27",
+      "fields": {
+        "name": "Обратный стол с поднятой ногой"
+      }
+    },
+    {
+      "file": "0069",
+      "import_key": "ribka-icons-200-20261110:153-locust-arms-forward",
+      "old_name": "Шалабхасана с руками вперёд",
+      "old_revision": 1,
+      "old_sha256": "6e0b6aa4e098cb8f6c3e3246ddead0139ec47d49ba1a0600d56854aebd3735d4",
+      "png_sha256": "c45a5775799f51fa017b4c7628988ac1101354ed9c143548fe78d9d544a236d7",
+      "source_sha256": "b3a4f4411f6bb1cefba8fa75ec6e15b9d475c8f53d157c1df4a1846da1d22746",
+      "fields": {
+        "name": "Шалабхасана с руками вперёд"
+      }
+    },
+    {
+      "file": "0070",
+      "import_key": "ribka-icons-200-20261110:154-locust-hands-bound",
+      "old_name": "Шалабхасана с замком за спиной",
+      "old_revision": 1,
+      "old_sha256": "ed1d2f1d79cb352d9453f5b9f6527dc846aee5c531af3eaa4b036aa3a1776f33",
+      "png_sha256": "95871a34029d4d565f9cdc60d55d62c63bbf85704c4e4c457892a7f9f4954ecb",
+      "source_sha256": "4748ae122a4fd94e7fb8a251e34f55101be748c5a52c8e9983e714479e5251fe",
+      "fields": {
+        "name": "Шалабхасана с замком за спиной"
+      }
+    },
+    {
+      "file": "0071",
+      "import_key": "ribka-icons-200-20261110:155-half-locust",
+      "old_name": "Ардха Шалабхасана",
+      "old_revision": 1,
+      "old_sha256": "014e28576dbc9700ddd9b7c74b71d162f0e782c2f93298ed69df9ba3c98a083a",
+      "png_sha256": "663b24de8950016ddbe9d1c6d0092ba0e315016678bf62578c6428eeaa62aec1",
+      "source_sha256": "42db646ca8347a649778f4939fe4dfdfa6e7f8c4c231fa315a53b4e573968b3b",
+      "fields": {
+        "name": "Ардха Шалабхасана"
+      }
+    },
+    {
+      "file": "0072",
+      "import_key": "ribka-icons-200-20261110:156-half-frog",
+      "old_name": "Ардха Бхекасана",
+      "old_revision": 1,
+      "old_sha256": "1e3b6f6931bacd29960a7b42c06e042d07567284052e2ca41cd277c41e5e8d24",
+      "png_sha256": "b59e9b4db19f52d4c87fc2cad55bdaea79e6cfc7f1e14e9ebf4da0f5a714ad6d",
+      "source_sha256": "bf497f92adafcb488eea3cf38e95c6069557a29b307a9dc2244d351192049659",
+      "fields": {
+        "name": "Ардха Бхекасана"
+      }
+    },
+    {
+      "file": "0073",
+      "import_key": "ribka-icons-200-20261110:157-cobra-hands-hover",
+      "old_name": "Кобра с приподнятыми ладонями",
+      "old_revision": 1,
+      "old_sha256": "c50d98f4e55bdf96686cfa921a8b52a49ca50132d50abe8a630ee4f75cc1aab0",
+      "png_sha256": "66db9269f395a0bab8185cc2a1800aa8452f7287f90c94f3d96b1079966fec9a",
+      "source_sha256": "d126fb7f6d58c59dda80a0e94c1c84373daa47183f3f9442fa0e6c8f8d99cc52",
+      "fields": {
+        "name": "Кобра с приподнятыми ладонями"
+      }
+    },
+    {
+      "file": "0074",
+      "import_key": "ribka-icons-200-20261110:158-frog-backbend",
+      "old_name": "Бхекасана",
+      "old_revision": 1,
+      "old_sha256": "6fad199942a9ad3920d7483d5938ddb7dfb6ba9b5a30fa168c15dae937ba2a44",
+      "png_sha256": "d0dfdcd5a57fdb80f40d80be77266a474ddd881ba5f2014cb7c09b1bbd3d2be7",
+      "source_sha256": "0fdf53a92ddc488ecbd3beb1a49c6ee4f8ba7b4e806c85f08e48c72598c5643d",
+      "fields": {
+        "name": "Бхекасана"
+      }
+    },
+    {
+      "file": "0075",
+      "import_key": "ribka-icons-200-20261110:159-half-bow",
+      "old_name": "Ардха Дханурасана",
+      "old_revision": 1,
+      "old_sha256": "fe433138af251f82b95a594725028623367c94332ec4870873040d3991058057",
+      "png_sha256": "a4d0022dd42c199850123d32aac261e851b13a706ed4d2b0421f5ebd23890470",
+      "source_sha256": "b9e84379aac60195b6cf39c82ec0a212bbeae444ca3cae59d515eb92dfa00a1f",
+      "fields": {
+        "name": "Ардха Дханурасана"
+      }
+    },
+    {
+      "file": "0076",
+      "import_key": "ribka-icons-200-20261110:16-bitilasana",
+      "old_name": "Битиласана",
+      "old_revision": 1,
+      "old_sha256": "2454d40cc20faea7e73f93e0146fa6956c23edb5ad4fe21c2420d278674673d7",
+      "png_sha256": "0c8edf4d85ca0a6d551ccc9f84516693723ca5acfba74b76187a40081ed1f391",
+      "source_sha256": "77605f23b93f1ded9a4c1f3620856cbb7098ec421fca64a034606f4d770fc279",
+      "fields": {
+        "name": "Битиласана"
+      }
+    },
+    {
+      "file": "0077",
+      "import_key": "ribka-icons-200-20261110:160-pigeon-foot-catch",
+      "old_name": "Голубь с захватом задней стопы",
+      "old_revision": 1,
+      "old_sha256": "cf2cc59f95f73034bddfbd79247e0ab6839760acdb1d931327335ba2b48efc85",
+      "png_sha256": "78ad57d5d6d317ac09a93add36b07be5879d6bd0b15cf09b7237a654d715352f",
+      "source_sha256": "623cb4fe62f886a4c7ab93aab88f2e9d6674e3ec21edc88008fe3aad20a4f372",
+      "fields": {
+        "name": "Голубь с захватом задней стопы"
+      }
+    },
+    {
+      "file": "0078",
+      "import_key": "ribka-icons-200-20261110:161-camel-hands-hips",
+      "old_name": "Уштрасана с ладонями на тазу",
+      "old_revision": 1,
+      "old_sha256": "e0fe27c210e33090eaa60915e94173506724008a63ac60bda83133c20243214b",
+      "png_sha256": "3286621fb2177db61a0209640d17526e82bcac9f79893a2888d1f9943546f94b",
+      "source_sha256": "af327808b5a90e18e008cde698160f2889a31742391d40f5a0822ea44b4e95bd",
+      "fields": {
+        "name": "Уштрасана с ладонями на тазу"
+      }
+    },
+    {
+      "file": "0079",
+      "import_key": "ribka-icons-200-20261110:162-siddhasana",
+      "old_name": "Сиддхасана",
+      "old_revision": 1,
+      "old_sha256": "f1d8dd213f5adb4cfa48244f43502e29a86df1440f77181a8c4630bbde80dc86",
+      "png_sha256": "b5ff14611018007aaeadc273ed3edbc83778c752e5e17787c83acd5e8d8ba747",
+      "source_sha256": "c6be75ccabf4944249e5000dff6cc6f0fa38a42d635d99542d3e7a6cfaf29725",
+      "fields": {
+        "name": "Сиддхасана"
+      }
+    },
+    {
+      "file": "0080",
+      "import_key": "ribka-icons-200-20261110:163-seated-fold-strap",
+      "old_name": "Наклон сидя с ремнём",
+      "old_revision": 1,
+      "old_sha256": "02ae86bf7af1d838340b3559a88b20b5397e83e623cb7013984b805dcc1d3e36",
+      "png_sha256": "f9c3d9bd263ad443979c2cdcdd98366794889ca5187ce889f977851f4b1b37af",
+      "source_sha256": "ac91e5c96d94fdc7bc409d86d9ca53e7f236763844d53e33ca4e922ba9a926bb",
+      "fields": {
+        "name": "Наклон сидя с ремнём"
+      }
+    },
+    {
+      "file": "0081",
+      "import_key": "ribka-icons-200-20261110:164-wide-seated-fold",
+      "old_name": "Наклон вперёд с широко разведёнными ногами",
+      "old_revision": 1,
+      "old_sha256": "dfcb382116a52b4dae7c26e4d4a7e9c07bc25955e9c1a6def32c09c786f130ac",
+      "png_sha256": "7e08977585eccf442f812608d13dc00d592acf6b195d2b6edfe02609b82d6cdd",
+      "source_sha256": "194a22a83ad48366717b48bbcf476377bc2409e96175c92970a469be8c1f51e9",
+      "fields": {
+        "name": "Наклон вперёд с широко разведёнными ногами"
+      }
+    },
+    {
+      "file": "0082",
+      "import_key": "ribka-icons-200-20261110:165-revolved-janu",
+      "old_name": "Паривритта Джану Ширшасана",
+      "old_revision": 1,
+      "old_sha256": "67b7268ecb02596192c3a3fa099865278f1a2cfe0299628b2289e823443016ea",
+      "png_sha256": "a6c502154552d70cf614cd0236e6780fb1a76ae8e987a001f3d20bbf075864af",
+      "source_sha256": "b27fb8195afd0033244c438493906cc3281c75e33305980bde9b98370c5247bb",
+      "fields": {
+        "name": "Паривритта Джану Ширшасана"
+      }
+    },
+    {
+      "file": "0083",
+      "import_key": "ribka-icons-200-20261110:166-wide-seat-side-bend",
+      "old_name": "Боковой наклон сидя с разведёнными ногами",
+      "old_revision": 1,
+      "old_sha256": "ab0afbe01b4babf45f50b458061b3a9cf747b5362e26d45456a1fd3ac41c952f",
+      "png_sha256": "aafecb35b022f9e28b69b6b893adbe67158c4d4aac74a4cdda8ab0faa3bd2cc7",
+      "source_sha256": "a1d3220ce8d6d7d6db84264c42d66bd98464150a866d242fa980c503ebb7d536",
+      "fields": {
+        "name": "Боковой наклон сидя с разведёнными ногами"
+      }
+    },
+    {
+      "file": "0084",
+      "import_key": "ribka-icons-200-20261110:167-easy-seat-twist",
+      "old_name": "Скручивание сидя со скрещёнными ногами",
+      "old_revision": 1,
+      "old_sha256": "2f04755f717a27ce5a0f9a20693cf428bee3e3ce560951ed2cd97191d17aa568",
+      "png_sha256": "78b71413fe5fd4c2c6f76ed75c34653b0f0f531b255505bacfedc7fd72e15652",
+      "source_sha256": "5e71b8c8bae9c367e813e207248c1a278f2f242b0d95d03497920446e98638c9",
+      "fields": {
+        "name": "Скручивание сидя со скрещёнными ногами"
+      }
+    },
+    {
+      "file": "0085",
+      "import_key": "ribka-icons-200-20261110:168-easy-seat-fold",
+      "old_name": "Наклон из простого сидения",
+      "old_revision": 1,
+      "old_sha256": "4ee69cb762ffd026b659d57ec78d0d576cb90e98d83827d86cf237e4fc5d4525",
+      "png_sha256": "dae27563a7a74e6f126191ff1eda29b171daf56c3584062a589093861531462b",
+      "source_sha256": "e842e795ebf3c917cf5aa306662647179a00b810bce918fa3f74d0fa40e4ea6e",
+      "fields": {
+        "name": "Наклон из простого сидения"
+      }
+    },
+    {
+      "file": "0086",
+      "import_key": "ribka-icons-200-20261110:169-easy-seat-arms-up",
+      "old_name": "Простое сидение с руками вверх",
+      "old_revision": 1,
+      "old_sha256": "fa4c22575bc2284882b49a668738fbc0d9612214ade6a96cf65bb6e1619ec6f2",
+      "png_sha256": "8608e24b6172bf229a41f8a6119052f5f8dffd47db753e5306a663a8da0d76cd",
+      "source_sha256": "c145b2ae683743a5a17a268c4721d1be9d8a0f9217e31fec6b867e7925dca353",
+      "fields": {
+        "name": "Простое сидение с руками вверх"
+      }
+    },
+    {
+      "file": "0087",
+      "import_key": "ribka-icons-200-20261110:17-dandasana",
+      "old_name": "Дандасана",
+      "old_revision": 1,
+      "old_sha256": "827952ee12eb5eac2d57618336c618463ecd574fc1f7ea263a2b8e270ff57dcd",
+      "png_sha256": "b8fa86e0c1fb9b7e2e8127fd88983c5ccb3839796618b0458ebacc2124a15005",
+      "source_sha256": "48ccb7b93776ef32b0b97e364fd50fbce835f4d975e1418e3b7f2d91c501880d",
+      "fields": {
+        "name": "Дандасана"
+      }
+    },
+    {
+      "file": "0088",
+      "import_key": "ribka-icons-200-20261110:170-easy-seat-side-bend",
+      "old_name": "Боковой наклон в простом сидении",
+      "old_revision": 1,
+      "old_sha256": "2853078c8af092b9b3691ab515cef722c5e71cdd0f35fefc9c15cc8fe3aca2a7",
+      "png_sha256": "450777ef8f36466f5a9815aca478d23ef8aa70b6194e266bca2749aa8e6bbd41",
+      "source_sha256": "985b5fa7f0791f5a36c158146e456d5e0f3d6c8d0832f1f76040d9344c087032",
+      "fields": {
+        "name": "Боковой наклон в простом сидении"
+      }
+    },
+    {
+      "file": "0089",
+      "import_key": "ribka-icons-200-20261110:171-lotus-forward-fold",
+      "old_name": "Йога Мудра в лотосе",
+      "old_revision": 1,
+      "old_sha256": "d52bb7bfcf48d6c96be57d5b277a23c082d40cd4557d5d3ad368e70763b82cd9",
+      "png_sha256": "7dafa6a4cfca40540d2a63efcdd1a8dbffa6a11f34d35c77d778bf7f654304a3",
+      "source_sha256": "3c37e4fbae9e0109622382e2bed3a53b94ec8ad3a4039e79add04c69ebef599f",
+      "fields": {
+        "name": "Йога Мудра в лотосе"
+      }
+    },
+    {
+      "file": "0090",
+      "import_key": "ribka-icons-200-20261110:172-bound-lotus",
+      "old_name": "Баддха Падмасана",
+      "old_revision": 1,
+      "old_sha256": "e79d18dd97c0197fb636af845e83d139734dda4e8d372f211351276092940897",
+      "png_sha256": "f63e0b3def982b9ac583ae5673d981213d80c7b48c69880ec1d0b454f86aa09a",
+      "source_sha256": "a9ee50c0c52ad7eb02fd1b18e940fe9bac5e692673a76610170735d8cc73f71a",
+      "fields": {
+        "name": "Баддха Падмасана"
+      }
+    },
+    {
+      "file": "0091",
+      "import_key": "ribka-icons-200-20261110:173-prayer-standing",
+      "old_name": "Пранамасана",
+      "old_revision": 1,
+      "old_sha256": "a4ec083af0a350e4282485bf7b33336dd07c2b9636c9f8187b1b3058e739c905",
+      "png_sha256": "09c6d4b797fcb604597d1f36d093e90f29baa2f92f717088f2215a82b98a3d69",
+      "source_sha256": "6d49067215c579ca652ce371224ea1fc41ca83b852abdd0bf357932b4030ad55",
+      "fields": {
+        "name": "Пранамасана"
+      }
+    },
+    {
+      "file": "0092",
+      "import_key": "ribka-icons-200-20261110:174-hero-cow-face-arms",
+      "old_name": "Вирасана с руками гомукхасаны",
+      "old_revision": 1,
+      "old_sha256": "06b7e8b51754f1ef5746cefb92a76cfa467baaf2651ca324886455244b417ed5",
+      "png_sha256": "06a1bda2f8651fa6dbc3ed0a29981a2679ae64b028c4183421b0b99a924e1941",
+      "source_sha256": "b6a44c402f0b50b74120b9bf7b7aff34a164bddd5aee9d2001fd3bf4e8b45778",
+      "fields": {
+        "name": "Вирасана с руками гомукхасаны"
+      }
+    },
+    {
+      "file": "0093",
+      "import_key": "ribka-icons-200-20261110:175-child-arms-back",
+      "old_name": "Баласана с руками вдоль тела",
+      "old_revision": 1,
+      "old_sha256": "f4326e0fbc3eda7e7d18b9c90ea74fd97ab686e0ca59e9703b9e0b71eb06658d",
+      "png_sha256": "d7d1416c9d8698460210a17816571974eee37d6769567c4ad9d79759b18cfcfd",
+      "source_sha256": "af4e4d71ead3208ead5e6d114d26e14a2b0128388720535056ad064ddf1d7b35",
+      "fields": {
+        "name": "Баласана с руками вдоль тела"
+      }
+    },
+    {
+      "file": "0094",
+      "import_key": "ribka-icons-200-20261110:176-wide-child",
+      "old_name": "Баласана с широко разведёнными коленями",
+      "old_revision": 1,
+      "old_sha256": "5435769198aab94a21dbbf2dc65a3c6fa79a46a5cfe0cd033619ffde46ffb853",
+      "png_sha256": "d253d23db777214324c8d96f14940d2d61f1bf64ea290512ce11c4d41e2d5ebd",
+      "source_sha256": "3fa98ef33b174ccaeb89857f78e60f9b5cade6120dffd40e7a6a58ad541a8168",
+      "fields": {
+        "name": "Баласана с широко разведёнными коленями"
+      }
+    },
+    {
+      "file": "0095",
+      "import_key": "ribka-icons-200-20261110:177-child-side-stretch",
+      "old_name": "Баласана с боковым вытяжением",
+      "old_revision": 1,
+      "old_sha256": "085f1b054f737cf3668fc8d5c1c2d86c51c79282031d1503ce6d7914b9d2e243",
+      "png_sha256": "8622f320e45570f98ab934053605de81432bb880e4dd6898e6fcb7b39a7c504f",
+      "source_sha256": "b93dae1fd765331fbd83f383819563b8cc731eea152cd4479ec19a6839c8171f",
+      "fields": {
+        "name": "Баласана с боковым вытяжением"
+      }
+    },
+    {
+      "file": "0096",
+      "import_key": "ribka-icons-200-20261110:178-puppy-forearms",
+      "old_name": "Щенок с опорой на предплечья",
+      "old_revision": 1,
+      "old_sha256": "79ccbe3d8a717eef902d12c29768a4481b4295f5ae233b56c2969e71c282f9d1",
+      "png_sha256": "375f136dde11af653650895ec868176cf5a99c6feccf848c3e3a3164f91e7910",
+      "source_sha256": "7b00fb8ac2fa967c47fceab580d41f4361befae917669c0abb2b30b291bb08ed",
+      "fields": {
+        "name": "Щенок с опорой на предплечья"
+      }
+    },
+    {
+      "file": "0097",
+      "import_key": "ribka-icons-200-20261110:179-puppy-chair",
+      "old_name": "Щенок с опорой на стул",
+      "old_revision": 1,
+      "old_sha256": "cb8e900b2b35d5a9b417f6a7dc3e6b9a7eb14dfd060c8867f88339c9d389cd0e",
+      "png_sha256": "6d5abe1b70df62dd5a5de6c9102fba584d4609579b14b7988b30dfb134a004c8",
+      "source_sha256": "7d8b6dc9e26d1e31f234793f268ea18e44c370eb22e4da55f7c559aaded326b0",
+      "fields": {
+        "name": "Щенок с опорой на стул"
+      }
+    },
+    {
+      "file": "0098",
+      "import_key": "ribka-icons-200-20261110:18-paschimottanasana",
+      "old_name": "Пашчимоттанасана",
+      "old_revision": 1,
+      "old_sha256": "f64cbbcf84f4af9f8b9a5cb95e312b00def33ca5729929d2a5fcf0f6fce62df5",
+      "png_sha256": "460d3793959f81a30b97fbb52282d24f06e85ce18619ee7d4f0070451006da3b",
+      "source_sha256": "9edeec3c16ad1b3dd919fd06a3ea5a719c7f7032df75a61f96e0330ce4e6501a",
+      "fields": {
+        "name": "Пашчимоттанасана"
+      }
+    },
+    {
+      "file": "0099",
+      "import_key": "ribka-icons-200-20261110:180-low-lunge-twist",
+      "old_name": "Скручивание в низком выпаде",
+      "old_revision": 1,
+      "old_sha256": "eb60fc6887355c1900ebc104fdfa67a05381ba9be1214f533958b344b246fefe",
+      "png_sha256": "fc4676de2239c5265d1b3988cf585f6aabcb2106e33c9b96da5c2fa38feac7ff",
+      "source_sha256": "f7216999c61a3b216de793abf78b04c9b6aeb5a3ade88e65c77789aae4aa8fac",
+      "fields": {
+        "name": "Скручивание в низком выпаде"
+      }
+    },
+    {
+      "file": "0100",
+      "import_key": "ribka-icons-200-20261110:181-low-lunge-foot-catch",
+      "old_name": "Низкий выпад с захватом задней стопы",
+      "old_revision": 1,
+      "old_sha256": "9dbb224ebe764afeeb2e3d21f1ca0f70b8bd4c6e3993234fc933c72b73908c16",
+      "png_sha256": "409802914a63879c63f7dca5c88653c4422ff33ff235e6aa6c24077802810518",
+      "source_sha256": "803d3d1902bdf9277dd59ac157dc77c2ae13efd9d5bf3e61160eb47f57d4b9bf",
+      "fields": {
+        "name": "Низкий выпад с захватом задней стопы"
+      }
+    },
+    {
+      "file": "0101",
+      "import_key": "ribka-icons-200-20261110:182-low-lunge-side-bend",
+      "old_name": "Низкий выпад с боковым наклоном",
+      "old_revision": 1,
+      "old_sha256": "f30b24caafdeb46edb7bf1cfd4ee312487e55e776c8365d912cc3830af4e2807",
+      "png_sha256": "fb5fbd055f17f7a0973278fac0c7353d280dfcc95619fa5be676dd72bfd765b8",
+      "source_sha256": "8d20394f2983167e9a52f9b84309d30bf087c4cbed2f885e00d472ed971c0267",
+      "fields": {
+        "name": "Низкий выпад с боковым наклоном"
+      }
+    },
+    {
+      "file": "0102",
+      "import_key": "ribka-icons-200-20261110:183-low-lunge-prayer",
+      "old_name": "Низкий выпад с ладонями у груди",
+      "old_revision": 1,
+      "old_sha256": "05832bb8dea0c3d2c59c62085417280910e93eee331b058a74515bdfff78ae95",
+      "png_sha256": "a8b9a0ff5d0840b089c55fb4589d3d6e30a1ef826f8c53705f483a950d202637",
+      "source_sha256": "f3ad30356aa67544605db16fc57f4eb2ee6dff24b24e09d7ab8c627326a17701",
+      "fields": {
+        "name": "Низкий выпад с ладонями у груди"
+      }
+    },
+    {
+      "file": "0103",
+      "import_key": "ribka-icons-200-20261110:184-high-lunge-twist",
+      "old_name": "Скручивание в высоком выпаде",
+      "old_revision": 1,
+      "old_sha256": "1020c5dd2f677b4f6f59a6d6559c59a7d70b127f4fd7f761f2fdb2130032561f",
+      "png_sha256": "e74e5da3bf4a9ea7b19e809d2e5ba87c38140c6c3dd4e0a18412a9fe46635248",
+      "source_sha256": "720f48e2bd8be90fb45a91e7705b727789d53ecb5d3d952dc65727098895f359",
+      "fields": {
+        "name": "Скручивание в высоком выпаде"
+      }
+    },
+    {
+      "file": "0104",
+      "import_key": "ribka-icons-200-20261110:185-high-lunge-fold",
+      "old_name": "Высокий выпад с наклоном вперёд",
+      "old_revision": 1,
+      "old_sha256": "aef09b3edf100e0ecfcb0f97a3b3a0dfd5718471ec1bde0270554b59e9d01d84",
+      "png_sha256": "f9347188be8683980b7fabf9d10b90c84c76f9bca32e029ac3e128bd5a57126f",
+      "source_sha256": "0f1068d60c82c1442dba35d9363a7a41ac21973412441417436a8c4427083195",
+      "fields": {
+        "name": "Высокий выпад с наклоном вперёд"
+      }
+    },
+    {
+      "file": "0105",
+      "import_key": "ribka-icons-200-20261110:186-warrior-iii-airplane",
+      "old_name": "Воин III с руками назад",
+      "old_revision": 1,
+      "old_sha256": "497eeb1879ea6032a9bf2028e1278c2e15a0682603ed8cc64a9b19b0314f389d",
+      "png_sha256": "fb28e85a169896d777aae70b9ea22df2541e14885f5192627feaf59464e16f1a",
+      "source_sha256": "9e9fec7429392266a98de86ba176e4c112267bed5fd7d7335a5b1eb898b7f472",
+      "fields": {
+        "name": "Воин III с руками назад"
+      }
+    },
+    {
+      "file": "0106",
+      "import_key": "ribka-icons-200-20261110:187-warrior-ii-eagle-arms",
+      "old_name": "Воин II с руками орла",
+      "old_revision": 1,
+      "old_sha256": "e71d4c2afe9fbe9b490dbfbecc8a36fe8d9437f51aaf81c149bc30ba9ef9a0e3",
+      "png_sha256": "fee964a3ffe4eb7cd95cf5f2bee37ff4260fa84c3daf08149215c2a551350290",
+      "source_sha256": "6376d08da42867396e3815683103f15a7cc08efe66a111de46e85f5a8d41d81c",
+      "fields": {
+        "name": "Воин II с руками орла"
+      }
+    },
+    {
+      "file": "0107",
+      "import_key": "ribka-icons-200-20261110:188-chair-prayer",
+      "old_name": "Уткатасана с ладонями у груди",
+      "old_revision": 1,
+      "old_sha256": "1229c1734d51433e79cf8d94f330a0792a21ae729afdf4348fc643774440b235",
+      "png_sha256": "fe5235b692a149d580b089b5344bb4e06749b71a741a4bf9753dad6ca2aed85e",
+      "source_sha256": "b4bd9093bae70eb184adc38a18ed38c8d8a45ba327f9d2eea005420e4c048423",
+      "fields": {
+        "name": "Уткатасана с ладонями у груди"
+      }
+    },
+    {
+      "file": "0108",
+      "import_key": "ribka-icons-200-20261110:189-chair-eagle-arms",
+      "old_name": "Уткатасана с руками орла",
+      "old_revision": 1,
+      "old_sha256": "f105c77607c1893f80633451796f3d4e2b2eff350b48200d6252d07253014324",
+      "png_sha256": "5e660abd7267e75d5d424c1029259b012df1d2f100cea7de019e4907a56b0ff9",
+      "source_sha256": "2ae2aea855ad811c902b9443443b9cccf90aa969eab80ae1128e9be48f2ec5a2",
+      "fields": {
+        "name": "Уткатасана с руками орла"
+      }
+    },
+    {
+      "file": "0109",
+      "import_key": "ribka-icons-200-20261110:19-navasana",
+      "old_name": "Навасана",
+      "old_revision": 1,
+      "old_sha256": "f90b3c8b366e0573b975673a6f1eccaf9dd694b4254ce12295af3aadd62360ae",
+      "png_sha256": "525fa9f999f5f93f63e9586921c3745be66a2fa9be133300b7897809982459c2",
+      "source_sha256": "acd10019add97ec98692dfb5f2a11b083ac6ffffb0d5e1ec56e57914537f085a",
+      "fields": {
+        "name": "Навасана"
+      }
+    },
+    {
+      "file": "0110",
+      "import_key": "ribka-icons-200-20261110:190-chair-on-toes",
+      "old_name": "Уткатасана на носках",
+      "old_revision": 1,
+      "old_sha256": "a8a0cdc546a7b86970835110fcb63bdcece959615d53d45b6180c1bc99698b49",
+      "png_sha256": "56457df22c83bd0b7d6198f2cd7641f9079895df9138f7e10d4910e38819250b",
+      "source_sha256": "a300ce1bfe8334e2b75c772a16417c00314402f9dc27484f0b8b76766f6e8c2e",
+      "fields": {
+        "name": "Уткатасана на носках"
+      }
+    },
+    {
+      "file": "0111",
+      "import_key": "ribka-icons-200-20261110:191-tree-prayer",
+      "old_name": "Врикшасана с ладонями у груди",
+      "old_revision": 1,
+      "old_sha256": "e84fcfac0ddf5491066ff87eb5138ec80a42bb29463a7207d6ab9ef90664cc1b",
+      "png_sha256": "db02153bde0425aab45be7d6d49f7fb12183a968b3dfa1df8df4e8fd1f8ff677",
+      "source_sha256": "595f6c992bc3d51a63b683a41d037e5fc0f3f17f5a5d5d96c817ce5536e74a86",
+      "fields": {
+        "name": "Врикшасана с ладонями у груди"
+      }
+    },
+    {
+      "file": "0112",
+      "import_key": "ribka-icons-200-20261110:192-tree-side-bend",
+      "old_name": "Врикшасана с боковым наклоном",
+      "old_revision": 1,
+      "old_sha256": "97e7ed8d50d7ed6d56fd0fa30020aab7fc5b63bcb73ace8861d0d58cee16e4ee",
+      "png_sha256": "76488ac83137dc2ab89b89d8b79444945ffbcfe53532e39cc583f789092dd828",
+      "source_sha256": "ac29b3a14dfba6e652e4990f09c382139614a2d1aaaf09e9a3a57bc3e83d8b6b",
+      "fields": {
+        "name": "Врикшасана с боковым наклоном"
+      }
+    },
+    {
+      "file": "0113",
+      "import_key": "ribka-icons-200-20261110:193-mountain-arms-up",
+      "old_name": "Урдхва Хастасана",
+      "old_revision": 1,
+      "old_sha256": "a24e5f5d9948d3a6a14a267509f4ddeca0840ecfcd7a7229996873e6de3e2d23",
+      "png_sha256": "056e6ec128288c5a783c3adedd8862f0cab464efc71d7c093b9596a7106d62f4",
+      "source_sha256": "6875c59ca9aac52dc98b770ba35664983ad5774f510a5e7f14027b3f094c8ab6",
+      "fields": {
+        "name": "Урдхва Хастасана"
+      }
+    },
+    {
+      "file": "0114",
+      "import_key": "ribka-icons-200-20261110:194-standing-side-bend",
+      "old_name": "Боковой наклон стоя",
+      "old_revision": 1,
+      "old_sha256": "aba2c5d611a649d3cdac695660c8fd564e54d2dddd16c8c2b1cc317a1d10320d",
+      "png_sha256": "553ccff371cb5ee6067e7723496aec420fb8c2ecbfc415f930e9296dce126c8b",
+      "source_sha256": "15e62d221c54edc90f4302dd3428d9bc6892ebcf3e357d34d9c335f29d84fc20",
+      "fields": {
+        "name": "Боковой наклон стоя"
+      }
+    },
+    {
+      "file": "0115",
+      "import_key": "ribka-icons-200-20261110:195-standing-backbend",
+      "old_name": "Прогиб стоя",
+      "old_revision": 1,
+      "old_sha256": "64d0594c855040c26bfe0fb6f951fe3bada738503cb717f6f4dce494a1bcabb6",
+      "png_sha256": "2635b71f76ffbdd3822190563c68082520c2ddf7d69e27c6a251d8fdfc3d53e3",
+      "source_sha256": "2ccf4c28b7f5432afac000fd9541edc46e00baef664d0a44162089c4049cbd87",
+      "fields": {
+        "name": "Прогиб стоя"
+      }
+    },
+    {
+      "file": "0116",
+      "import_key": "ribka-icons-200-20261110:196-standing-fold-crossed-legs",
+      "old_name": "Наклон стоя со скрещёнными ногами",
+      "old_revision": 1,
+      "old_sha256": "9e7519326d8b0b22b23085718fb0f020703ef9f76eb730651d1ad5642c529b39",
+      "png_sha256": "28375567167f0cfa53ec670a0f4492b7d84b7cd8fecf786f29f86c0bced180fe",
+      "source_sha256": "0cb9668f1533d48dd3e5b1185d24b558890b0bc94c59b4ad998ddcef740fd1ee",
+      "fields": {
+        "name": "Наклон стоя со скрещёнными ногами"
+      }
+    },
+    {
+      "file": "0117",
+      "import_key": "ribka-icons-200-20261110:197-standing-fold-bent-knees",
+      "old_name": "Наклон стоя с согнутыми коленями",
+      "old_revision": 1,
+      "old_sha256": "7540aadb14e185ff81d5001fcb6b09eaea5d1ad3cb84c4651d5ff352454c2817",
+      "png_sha256": "e1e36b42a951207bed497a94e5eadd664d22586cfe4c77dfd704aedfcd822f2c",
+      "source_sha256": "89cea826f5d82def4eefa3b04b0f0fde963cf1d02ec6a60128e4795e7d5498fe",
+      "fields": {
+        "name": "Наклон стоя с согнутыми коленями"
+      }
+    },
+    {
+      "file": "0118",
+      "import_key": "ribka-icons-200-20261110:198-wide-fold-hands-bound",
+      "old_name": "Широкий наклон с замком за спиной",
+      "old_revision": 1,
+      "old_sha256": "4b75d78974abd0793283ede44d53d68d87d2d76fedb541542b5b5429477757a6",
+      "png_sha256": "1f3f4d2a60a196e2dd5ad094f6b9f3c45b74a05558165486c2619f08bd9da0a1",
+      "source_sha256": "133dedafbde9fe7767d820cad449af720ab3c339c2e48530a40955d2e5022ee2",
+      "fields": {
+        "name": "Широкий наклон с замком за спиной"
+      }
+    },
+    {
+      "file": "0119",
+      "import_key": "ribka-icons-200-20261110:199-supine-twist-eagle-legs",
+      "old_name": "Скрутка лёжа с ногами орла",
+      "old_revision": 1,
+      "old_sha256": "78f252addc92f723733a881871e769e628803ae7c51fc31ea73b72599decbbf6",
+      "png_sha256": "7264b1bc53bef85b9e67174c145fc722103da0bc1a7f6dccca1f33d515395241",
+      "source_sha256": "b5ee99329971124bbfd5d06d7405163bb877108c7eb38a3e5cdb5279ef00b02e",
+      "fields": {
+        "name": "Скрутка лёжа с ногами орла"
+      }
+    },
+    {
+      "file": "0120",
+      "import_key": "ribka-icons-200-20261110:20-bridge",
+      "old_name": "Сету Бандха Сарвангасана",
+      "old_revision": 1,
+      "old_sha256": "88a6f40ee089f1a2ddd4c0f942f1d75f5b713ce6c662233df4b901db6b1184e3",
+      "png_sha256": "7776835de8b763ca3fc2d992e3ce481c3a0e7192ea21b965767b45aee4118b45",
+      "source_sha256": "c5aa6221c281072ddda151858b85b115cb0163926cb0cd2b77cf51b97865e2ef",
+      "fields": {
+        "name": "Сету Бандха Сарвангасана"
+      }
+    },
+    {
+      "file": "0121",
+      "import_key": "ribka-icons-200-20261110:200-half-happy-baby",
+      "old_name": "Половинная поза счастливого ребёнка",
+      "old_revision": 1,
+      "old_sha256": "7df55004c7f2b6ad279b9647d3a11a64d94449a2a18c93760eadf5944ad2e2ac",
+      "png_sha256": "6b1a9d2efbfef2de96499b23dd3ce7a7407d1909282f34ceaceedcc223142c02",
+      "source_sha256": "ca4e44fe2c13b7c50416bef4f2013468c25398640d9450e209611c669b11e588",
+      "fields": {
+        "name": "Половинная поза счастливого ребёнка"
+      }
+    },
+    {
+      "file": "0122",
+      "import_key": "ribka-icons-200-20261110:21-plank",
+      "old_name": "Планка",
+      "old_revision": 1,
+      "old_sha256": "7ac9faab06e7f2ae1dba5c1716c2f6828e6578f7c65238d250909c4dbfce6373",
+      "png_sha256": "2e1f1209209de7ef12d12cedc9cd98930f676ac99184357ea9e00ac438b2c826",
+      "source_sha256": "55c5ee999fde3520a1812d545b04adfd7a642e3c67df3ec0291602a7531a7345",
+      "fields": {
+        "name": "Планка"
+      }
+    },
+    {
+      "file": "0123",
+      "import_key": "ribka-icons-200-20261110:22-chaturanga",
+      "old_name": "Чатуранга Дандасана",
+      "old_revision": 1,
+      "old_sha256": "d7eb824762c991a72108ff2f6769c39a7f35950441af2602cde435a1ef069eba",
+      "png_sha256": "b8b6dfe973890db27f69d6633254f322c6528339fb4895eeb7d253d661ced3c0",
+      "source_sha256": "95fcc407e944379a7a02467316741661844fcc3ae8fad7d7efcb8bbe396e8057",
+      "fields": {
+        "name": "Чатуранга Дандасана"
+      }
+    },
+    {
+      "file": "0124",
+      "import_key": "ribka-icons-200-20261110:23-upward-dog",
+      "old_name": "Урдхва Мукха Шванасана",
+      "old_revision": 1,
+      "old_sha256": "cf1f3eb1b784d0e1cc02d5579f2c5c2eaed55acf7d30b8c2e5cc081d0cc7c140",
+      "png_sha256": "8e4950b94bbb9c64d2461fa000c1bad7f0a00016538302fa8d4fb116498525bb",
+      "source_sha256": "619629a6e2e0edb7034282a799d130ca0660bf620f0135de59577c474fbb883c",
+      "fields": {
+        "name": "Урдхва Мукха Шванасана"
+      }
+    },
+    {
+      "file": "0125",
+      "import_key": "ribka-icons-200-20261110:24-tabletop",
+      "old_name": "Бхарманасана",
+      "old_revision": 1,
+      "old_sha256": "bbec8255ac4dbe20bba34fd81e091e48d0d1a51b9c3c75d9917f9415e1a84362",
+      "png_sha256": "8ab9b963f7932d41ec119b05ac72c6c5ac0b0e0e9de00b29619daec05ac55560",
+      "source_sha256": "df95c109b00938f90ab452a41862a87403983fd3afd842a45d13ca024ae9935e",
+      "fields": {
+        "name": "Бхарманасана"
+      }
+    },
+    {
+      "file": "0126",
+      "import_key": "ribka-icons-200-20261110:25-puppy",
+      "old_name": "Анахатасана",
+      "old_revision": 1,
+      "old_sha256": "f816b6d45838d4c639ee3e9d0821b514200f18ac041d75903b42a1a5139ed6f4",
+      "png_sha256": "2a9db6df7a708b4ab8d97d8d5568da3a51dc1a2ffa71823b7f8dbf4064dfe942",
+      "source_sha256": "231c17942a7e218df1de9ffe937e5dfec75f18fb2c992cee5ffe47b2194f6e8b",
+      "fields": {
+        "name": "Анахатасана"
+      }
+    },
+    {
+      "file": "0127",
+      "import_key": "ribka-icons-200-20261110:26-dolphin",
+      "old_name": "Поза дельфина",
+      "old_revision": 1,
+      "old_sha256": "f39a9c007a20b7949b159a5e6f0e7da29c945128e5d3ae5e2bfa482d4ac7b557",
+      "png_sha256": "2e66ba3b107f7da631824d2c300c5388e8a4fbd969e7b1bfa5f1fa53392608b8",
+      "source_sha256": "1315b4e3fedf179f775cf74e2329e2f8bba79b73fc6347dedde4bcf63fe515fd",
+      "fields": {
+        "name": "Поза дельфина"
+      }
+    },
+    {
+      "file": "0128",
+      "import_key": "ribka-icons-200-20261110:27-forearm-plank",
+      "old_name": "Планка на предплечьях",
+      "old_revision": 1,
+      "old_sha256": "f11ad93dc5c0f424e1b18036776c23eb387351275c7680f58cb287399a086e38",
+      "png_sha256": "c8a4fe27b493838c9417acd771070a5484448d62a43584ae2a496b5312d7106d",
+      "source_sha256": "17ade590493419124b71ffb0f27d7019b1e01c88cfc147a164b5bea1d8633dce",
+      "fields": {
+        "name": "Планка на предплечьях"
+      }
+    },
+    {
+      "file": "0129",
+      "import_key": "ribka-icons-200-20261110:28-side-plank",
+      "old_name": "Васиштхасана",
+      "old_revision": 1,
+      "old_sha256": "812d479b4611bff32b6050a5e5927259de28aa3e10a0a144c12cf14d38ff35b6",
+      "png_sha256": "c5fd6f30cb1e55a26d101dfba4e915fb309b33b06c67760671d11ce749ca3d64",
+      "source_sha256": "4c7eb2ae473826c17a8b34c5cb3fd27ad3de3fda99be13ac3758d683e388f7d9",
+      "fields": {
+        "name": "Васиштхасана"
+      }
+    },
+    {
+      "file": "0130",
+      "import_key": "ribka-icons-200-20261110:29-reverse-plank",
+      "old_name": "Пурвоттанасана",
+      "old_revision": 1,
+      "old_sha256": "61ce3379a3926876d55dc4df690ef2cf4f76fc68d6962689c7f129b0e9d1f842",
+      "png_sha256": "bc24c5c5e4ca864e6888939c3f4eea797de16fe56f8e6b5b10e6fc7c8929ee82",
+      "source_sha256": "3b1d39c7d4bf8aec3199db40247de94c127f632b363ed782cb1c717f2fd22443",
+      "fields": {
+        "name": "Пурвоттанасана"
+      }
+    },
+    {
+      "file": "0131",
+      "import_key": "ribka-icons-200-20261110:30-reverse-table",
+      "old_name": "Ардха Пурвоттанасана",
+      "old_revision": 1,
+      "old_sha256": "ecf7a5ede5199d50947497edb9c33ccba2ac5093db9674632057bedbbb5c7c5c",
+      "png_sha256": "d17f0ccc13b263d5e5a1fccb410e5ad8fcbd6ab1de10419af7e2fecc0a397046",
+      "source_sha256": "6294a412e1fc5effdde0f1a117c926be041a40c3f0cac789cc721dc1b22c6109",
+      "fields": {
+        "name": "Ардха Пурвоттанасана"
+      }
+    },
+    {
+      "file": "0132",
+      "import_key": "ribka-icons-200-20261110:31-sphinx",
+      "old_name": "Поза сфинкса",
+      "old_revision": 1,
+      "old_sha256": "5eba428955bbd1dc458744cc57db51f209e0135aaf23321453d4138d74c8d00d",
+      "png_sha256": "b519451c82dd33dab9a4332c91763c54998a167ec604db8c7e07e5297052a661",
+      "source_sha256": "24fbff724eb17ffa20d40b5a03ba9c6b97358c8086e53f9d4906e595f3237d57",
+      "fields": {
+        "name": "Поза сфинкса"
+      }
+    },
+    {
+      "file": "0133",
+      "import_key": "ribka-icons-200-20261110:32-locust",
+      "old_name": "Шалабхасана",
+      "old_revision": 1,
+      "old_sha256": "948ef7c7e18bf72c967c8252c86f7e76fad0c8c3cfd80eba29385cbe4dd8d20c",
+      "png_sha256": "be5ffc373b99cdfcc4d6c6ac566c24ba53e532f9e085dec6a2e88503a7a8a4ef",
+      "source_sha256": "47cf42e617b929ba84362e7c47d2747e24c3668d58d2e893cd71e2d002cd3f5a",
+      "fields": {
+        "name": "Шалабхасана"
+      }
+    },
+    {
+      "file": "0134",
+      "import_key": "ribka-icons-200-20261110:33-bow",
+      "old_name": "Дханурасана",
+      "old_revision": 1,
+      "old_sha256": "9ae213d9ff290b72ddcae3dc0726ebaef2440a502e05e17dc732caed1f29e7ed",
+      "png_sha256": "2cbc01897b8c6cf8f06ad90dac4f5c735786dc9b6fd0480b1a6c2221ad664f72",
+      "source_sha256": "a0c9eb981c4a4faa2aa18025cf92af6c4712934c617174b818cdddecb161b9c6",
+      "fields": {
+        "name": "Дханурасана"
+      }
+    },
+    {
+      "file": "0135",
+      "import_key": "ribka-icons-200-20261110:34-camel",
+      "old_name": "Уштрасана",
+      "old_revision": 1,
+      "old_sha256": "041546d1d14001353283589e6ec1d3e7fcaf5bdb3147012d402d20a4702475c6",
+      "png_sha256": "6e8c15db99446d56375c63719363c50413cc5870dcc2996f950cd7234241c322",
+      "source_sha256": "f1d27291cbc4719f273e110fd1ee3222d81a499ca41a0a04c0ab04f48401bfa3",
+      "fields": {
+        "name": "Уштрасана"
+      }
+    },
+    {
+      "file": "0136",
+      "import_key": "ribka-icons-200-20261110:35-half-camel",
+      "old_name": "Ардха Уштрасана",
+      "old_revision": 1,
+      "old_sha256": "6e1cf1cfbe00e571f26dc24c9454f899ebad4fa82ee9fe5b81c23ac8c3876b88",
+      "png_sha256": "9436c1b200882ffd9840016b96846add3850091488e5a94639775b9d3319e407",
+      "source_sha256": "7bcbb70790ec1f89d676ff400e20edeee1b435b0c98325973582dd31c0d65def",
+      "fields": {
+        "name": "Ардха Уштрасана"
+      }
+    },
+    {
+      "file": "0137",
+      "import_key": "ribka-icons-200-20261110:36-wheel",
+      "old_name": "Урдхва Дханурасана",
+      "old_revision": 1,
+      "old_sha256": "97ae02dc628a5f3eefa8393971139bb4a9239f926de38856f6e7c52185fca709",
+      "png_sha256": "b1f64b1279f0d15f63c28e15852ad511346a0d77df02f7ef55da16b2df9a3a1f",
+      "source_sha256": "63091bd7602abc71fb75bffc6860003d1e0cb83ae22661befb5ba686bade140d",
+      "fields": {
+        "name": "Урдхва Дханурасана"
+      }
+    },
+    {
+      "file": "0138",
+      "import_key": "ribka-icons-200-20261110:37-fish",
+      "old_name": "Матсиасана",
+      "old_revision": 1,
+      "old_sha256": "ecba955ef3602884398913ed6e346e624f4586ea82c2715a8947ed79ffb32098",
+      "png_sha256": "e8600cfc8b3793ac11751e4eb8bf02d6e718560af49bd7adca7b6d23006c7af5",
+      "source_sha256": "0b90cfd2f18b63df74e8f349a0d6ff43381df19e22a51502c5dbf30c8b5aefdf",
+      "fields": {
+        "name": "Матсиасана"
+      }
+    },
+    {
+      "file": "0139",
+      "import_key": "ribka-icons-200-20261110:38-corpse",
+      "old_name": "Шавасана",
+      "old_revision": 1,
+      "old_sha256": "57eb0fecd70d10ef627b3c94fff510989b76f6085f92ea10de6945cfad29a9a3",
+      "png_sha256": "6d2c38fd9174fd74b530964bb5389ccecac4c9d92bfb05b3132229576457718d",
+      "source_sha256": "c257a9e8c1d9dc96441f357d6aea2919e336b4a87caad69d18c8608446e676a8",
+      "fields": {
+        "name": "Шавасана"
+      }
+    },
+    {
+      "file": "0140",
+      "import_key": "ribka-icons-200-20261110:39-constructive-rest",
+      "old_name": "Отдых с согнутыми коленями",
+      "old_revision": 1,
+      "old_sha256": "5a50601efd2a32bbded316747ada762b71dca5d6304117bae525955419a7f07e",
+      "png_sha256": "704ac4fb9daddb1a3d55ce7a2e1447ef1f8dccf8712a2091922e794ae4edac4a",
+      "source_sha256": "0ac2c3d008b42ca16e03742d35dd5d4db7dff091774378fad4444e076ea9c4d6",
+      "fields": {
+        "name": "Отдых с согнутыми коленями"
+      }
+    },
+    {
+      "file": "0141",
+      "import_key": "ribka-icons-200-20261110:40-legs-up-wall",
+      "old_name": "Випарита Карани",
+      "old_revision": 1,
+      "old_sha256": "4521d8202090e6fb35a996886d94d08486dec7fcdb8d6536c1b4bce660387a8d",
+      "png_sha256": "9492a57d03f06c8182e9bca62eae192d961ddb5a1312e176ddb1c3835b0594b8",
+      "source_sha256": "92af75c8b8a9071a5cf393153338362a7d24bc234e48010ef4d97bd08ac536ce",
+      "fields": {
+        "name": "Випарита Карани"
+      }
+    },
+    {
+      "file": "0142",
+      "import_key": "ribka-icons-200-20261110:41-bound-angle",
+      "old_name": "Баддха Конасана",
+      "old_revision": 1,
+      "old_sha256": "389b2a1248fdfdbf9dc56840e279d1f63f1b3f63b8c31c4cf8ec233301a9ada9",
+      "png_sha256": "817a81ede176b20189842eac2c164a2976fd8d43ba0a31f10d31f4b2e37982b7",
+      "source_sha256": "0c51ba7ec8083157299a09bca3e332bda100a07dff44f56b24d106a53c1dfc1d",
+      "fields": {
+        "name": "Баддха Конасана"
+      }
+    },
+    {
+      "file": "0143",
+      "import_key": "ribka-icons-200-20261110:42-wide-angle",
+      "old_name": "Упавишта Конасана",
+      "old_revision": 1,
+      "old_sha256": "a3a1e45a66bce9da2ee7be95bf1fe3c98e4d218f20e319c0c319e8082ef0367d",
+      "png_sha256": "72a8d393aa918ea1f84789ae2dd727d7ad30dfdaa9c8d84618f5f5ee6c627aae",
+      "source_sha256": "56ab013316f114195d1c931db830223f16f0ad1a4b19025ec7b84f8b2e42fe16",
+      "fields": {
+        "name": "Упавишта Конасана"
+      }
+    },
+    {
+      "file": "0144",
+      "import_key": "ribka-icons-200-20261110:43-janu-sirsasana",
+      "old_name": "Джану Ширшасана",
+      "old_revision": 1,
+      "old_sha256": "346b21ef4acf9c6aa84abf39f8a2225997f4118d62365f193c170c1b8983c1fb",
+      "png_sha256": "d99d43e08db3edfc6649f74ac42c205a9e11ee5c0c055ceed0adb7cf2bee2374",
+      "source_sha256": "355918c9319bc98a9d92410dcbbe0ee84af2a08323015650d2780bb3fc532ef9",
+      "fields": {
+        "name": "Джану Ширшасана"
+      }
+    },
+    {
+      "file": "0145",
+      "import_key": "ribka-icons-200-20261110:44-seated-twist",
+      "old_name": "Ардха Матсиендрасана",
+      "old_revision": 1,
+      "old_sha256": "39064d75ef8a4ebd446a1e4349b0f4d5b53521b4588aa4cd60debb596851fd73",
+      "png_sha256": "78261ae477b60778a75f149c4ad3a1f83c06ea6c1a043e57cd5f528d86d4ceed",
+      "source_sha256": "e4c8ad96257e8a906928a4a33cd37404b6abb77288fc21c9449da09eaa598435",
+      "fields": {
+        "name": "Ардха Матсиендрасана"
+      }
+    },
+    {
+      "file": "0146",
+      "import_key": "ribka-icons-200-20261110:45-cow-face",
+      "old_name": "Гомукхасана",
+      "old_revision": 1,
+      "old_sha256": "aafbf3d6df70497ec45b31436f13721fa4d8e5f36d4f5b6912ea8293702af78e",
+      "png_sha256": "0179d1781fe4188cff51340e18a6270f849af2a19c5b96045cdaa2e1a8aeb411",
+      "source_sha256": "e1fb089ddf7eeb4d81f9b92161100e05abb1ea5d85b1f714d6278724feb42974",
+      "fields": {
+        "name": "Гомукхасана"
+      }
+    },
+    {
+      "file": "0147",
+      "import_key": "ribka-icons-200-20261110:46-lotus",
+      "old_name": "Падмасана",
+      "old_revision": 1,
+      "old_sha256": "e17e2f729d0ab1295213bb130f1eb81471c03c7df28e681a06a09375580f4a2e",
+      "png_sha256": "168e26f5140d881f80646f8e50664992b269102b5430a2765ccd7dfde42c5253",
+      "source_sha256": "de5a2eb6c28afd844e510209fa220ba297e17b43fb5834b726c96022b8eef976",
+      "fields": {
+        "name": "Падмасана"
+      }
+    },
+    {
+      "file": "0148",
+      "import_key": "ribka-icons-200-20261110:47-half-lotus",
+      "old_name": "Ардха Падмасана",
+      "old_revision": 1,
+      "old_sha256": "7d01d80da027991b91230ca6bf2b4e3bb780e2c701bff77b7b25b612885684cd",
+      "png_sha256": "d2808bd62f1b162000d6182b20d2e844c01cd27174ddda39dcb7bbc04f6db081",
+      "source_sha256": "5e279e14e7d34d1376155b0d57cb7f67b27871ed763a26f7bef9aee3709c019c",
+      "fields": {
+        "name": "Ардха Падмасана"
+      }
+    },
+    {
+      "file": "0149",
+      "import_key": "ribka-icons-200-20261110:48-fire-log",
+      "old_name": "Агни Стамбхасана",
+      "old_revision": 2,
+      "old_sha256": "76c98806e978ffd9dffa2b4afec20e3d46d281f1e29f0ee88b425f52363ccf0e",
+      "png_sha256": "2a284568923d2b4d0475cf2d27e56bddd8711ef331b484a8a2aa4a33c5c77a2f",
+      "source_sha256": "0897bfd731c3748db8bda7f148ec970a0af1dfe9f36babfd78f49c826faca828",
+      "fields": {
+        "name": "Агни Стамбхасана"
+      }
+    },
+    {
+      "file": "0150",
+      "import_key": "ribka-icons-200-20261110:49-hero",
+      "old_name": "Вирасана",
+      "old_revision": 1,
+      "old_sha256": "3ccd8dd08ee54d7c4bc5f603b6749d4aabde5cda09f7c6d662dcd2f6f6f987fc",
+      "png_sha256": "ecf615625efe8254cfc96b3fc5c582762a0cc786a780b63c3c3cc642920dccd1",
+      "source_sha256": "e5910579f40b860376e53a127bc63ae7177a594016925bedd8144c33f8479700",
+      "fields": {
+        "name": "Вирасана"
+      }
+    },
+    {
+      "file": "0151",
+      "import_key": "ribka-icons-200-20261110:50-reclined-hero",
+      "old_name": "Супта Вирасана",
+      "old_revision": 1,
+      "old_sha256": "a48c790641c9952943b08d8b9940dabb0feae1a87bcb4e36721ecb850d71cb6c",
+      "png_sha256": "a9901bd7e3225b7716073ed5b39d024af5ab2140a5e0217014a19e0ff9184d34",
+      "source_sha256": "8d56883f3f2027c547af020b4595033d4bcbac981ea8069a9889c56444543eda",
+      "fields": {
+        "name": "Супта Вирасана"
+      }
+    },
+    {
+      "file": "0152",
+      "import_key": "ribka-icons-200-20261110:51-reclined-bound-angle",
+      "old_name": "Супта Баддха Конасана",
+      "old_revision": 1,
+      "old_sha256": "c7752e1d7dff80afe33bbc3fee797518014ae918634e0a772f87e5073f033feb",
+      "png_sha256": "7b52ae062778216e8478e8b9abb6f495992dde7fe21eb00bf159b0e3e0cb7642",
+      "source_sha256": "5f4ca8eb9c10b8a757fab32dead994aca558d7e62b22a377d8279f91e2d67fdc",
+      "fields": {
+        "name": "Супта Баддха Конасана"
+      }
+    },
+    {
+      "file": "0153",
+      "import_key": "ribka-icons-200-20261110:52-supine-twist",
+      "old_name": "Скручивание лёжа",
+      "old_revision": 1,
+      "old_sha256": "46274773c99bcb70fde2f3a14a5594335fe652724cde1bc33a4ad43a60b2fc49",
+      "png_sha256": "b000c17fe5ba90e2ea934fadbc98bfd2d7b623992064253db2942929712102fe",
+      "source_sha256": "ce9a0155475d36233214cf33bc88c42c80dd9f237fb3a67be170f64c5d1c4663",
+      "fields": {
+        "name": "Скручивание лёжа"
+      }
+    },
+    {
+      "file": "0154",
+      "import_key": "ribka-icons-200-20261110:53-knees-to-chest",
+      "old_name": "Апанасана",
+      "old_revision": 1,
+      "old_sha256": "841701da242ec10eb8e11e86b4f49bb1f027ac57398ee33c5ac1272c532a0dc3",
+      "png_sha256": "5fc03eda95e546bc1b051f5396e2d0d99b13ad736373ad9fbe0cfa093c08969e",
+      "source_sha256": "7dc99e1e71d1ab029287bd8db2b413062d482f3b3abb35c1b3f91a06842602d2",
+      "fields": {
+        "name": "Апанасана"
+      }
+    },
+    {
+      "file": "0155",
+      "import_key": "ribka-icons-200-20261110:54-one-knee-to-chest",
+      "old_name": "Подтягивание одного колена лёжа",
+      "old_revision": 1,
+      "old_sha256": "7522f266802820f21aafc6a55967febc100b2b6a37d8fedad7ced2ac1ea505ec",
+      "png_sha256": "7048706a717d1502aceb14858516914eb089febe0862e2b83df8435ba3fdd872",
+      "source_sha256": "b9e13262dbd70e44de6faba95b6941d5f89089209b85b134ed5f003fa6879121",
+      "fields": {
+        "name": "Подтягивание одного колена лёжа"
+      }
+    },
+    {
+      "file": "0156",
+      "import_key": "ribka-icons-200-20261110:55-happy-baby",
+      "old_name": "Ананда Баласана",
+      "old_revision": 1,
+      "old_sha256": "3d970f643b9065368008102d872da77525490941e6ddb4fea53c6e33d9ff5e65",
+      "png_sha256": "3197bae130101e656231f818fa1bc24887cec9d68a01412d82f9a255b44a9fa6",
+      "source_sha256": "a2e51dd40b2194b8fde0fd3f3d45b1fec4a65e74ed7c508daf5631505b7e13b1",
+      "fields": {
+        "name": "Ананда Баласана"
+      }
+    },
+    {
+      "file": "0157",
+      "import_key": "ribka-icons-200-20261110:56-reclined-pigeon",
+      "old_name": "Голубь лёжа",
+      "old_revision": 1,
+      "old_sha256": "3c664f6bcff9ee26c75b6febd6cd44ec7ce3d8f2583fe8b67f5e549d61a478d2",
+      "png_sha256": "b6d76c5d0b6884e64061a79bdc1a8063e16b617b0a93f25c1c7ca8ddbf6bb9fb",
+      "source_sha256": "8b791c682a8c1aabef430e305919f88afbd83fc85db4df66f04d8a6e7313b134",
+      "fields": {
+        "name": "Голубь лёжа"
+      }
+    },
+    {
+      "file": "0158",
+      "import_key": "ribka-icons-200-20261110:57-reclining-hand-to-toe",
+      "old_name": "Супта Падангуштхасана",
+      "old_revision": 1,
+      "old_sha256": "c8ec54e294a3ad931ac7e5f758e46354197402d6c2098e2946b74699ff671f48",
+      "png_sha256": "eee947cf1fae34a3012ec4e98232e98b62ccdf136033ab5efbef43feba638f2f",
+      "source_sha256": "879913022f9d16ffe41bb1c2d50f3a1b2a69935cdcd8e3e0f1af67c0126030ac",
+      "fields": {
+        "name": "Супта Падангуштхасана"
+      }
+    },
+    {
+      "file": "0159",
+      "import_key": "ribka-icons-200-20261110:58-anantasana",
+      "old_name": "Анантасана",
+      "old_revision": 1,
+      "old_sha256": "2dc46bbb63bf10fdc72a711fa8629ceb03f4f20592b8aa8d1bfc3032a7ef6c4a",
+      "png_sha256": "fa4a40dcc1428638e1e0ce90a612d082591050e18ea3d675c843845daf49d1f4",
+      "source_sha256": "42b678f5675dad9db8f6fc9d4c5def0dfcb597ab0f911bdbf0b57ca6d4eed69c",
+      "fields": {
+        "name": "Анантасана"
+      }
+    },
+    {
+      "file": "0160",
+      "import_key": "ribka-icons-200-20261110:59-banana",
+      "old_name": "Бананасана",
+      "old_revision": 1,
+      "old_sha256": "87b208e923cb8f89787c5112e98c0e051c8c06b4a4253f558290a1d5e87d46fc",
+      "png_sha256": "341d9462c0b63875f0a099dd66037482cdd4fc3c76682630911bae47126360d7",
+      "source_sha256": "d1fa23da8ae2511bf976743fbfb54a750cd71a939cc94adbc1a014763ade417a",
+      "fields": {
+        "name": "Бананасана"
+      }
+    },
+    {
+      "file": "0161",
+      "import_key": "ribka-icons-200-20261110:60-crocodile",
+      "old_name": "Макарасана",
+      "old_revision": 1,
+      "old_sha256": "24089a2801cfac9b7dc38d93254f8911e689cec2d057fc598cadcdc175ba862c",
+      "png_sha256": "d1350cc4b1b1ef66b40fe96f91eec8e8509f0d046d595c2594a896b82ce88d99",
+      "source_sha256": "7ba8289590bdcd297ecec4f88d6f46b9e3846463b59eaf4c31be6cb81d6d9eaa",
+      "fields": {
+        "name": "Макарасана"
+      }
+    },
+    {
+      "file": "0162",
+      "import_key": "ribka-icons-200-20261110:61-reclined-easy",
+      "old_name": "Сукхасана лёжа",
+      "old_revision": 1,
+      "old_sha256": "427b0d2bd60a1ecbd6ee23ab14f739056ae89db0e71e1a772d157b0aa445b41e",
+      "png_sha256": "07f77279441eed08b8e229997b1781911724e3be779e0bc9d6c5abac8c749b07",
+      "source_sha256": "15deccae903e009ec71054c590e02011e3abaaa091a2b02bf91b689ea3356c8b",
+      "fields": {
+        "name": "Сукхасана лёжа"
+      }
+    },
+    {
+      "file": "0163",
+      "import_key": "ribka-icons-200-20261110:62-eagle",
+      "old_name": "Гарудасана",
+      "old_revision": 1,
+      "old_sha256": "2cc9a53c5d54957ba75d3b0da3c4d211f636cfae300dd52d75f501e0fee9e241",
+      "png_sha256": "2ab0d884a359faa8dc10a1e6850a734c7ed4b41f87f8130bae099bc61d898a14",
+      "source_sha256": "4b655f24b56b3c9922e85f8c828983aac6546a2e78d1be608bc907efe4f37775",
+      "fields": {
+        "name": "Гарудасана"
+      }
+    },
+    {
+      "file": "0164",
+      "import_key": "ribka-icons-200-20261110:63-dancer",
+      "old_name": "Натараджасана",
+      "old_revision": 1,
+      "old_sha256": "44b4579938d1a6bb272e7db5140ba085a700ddd62131638257d6fab7972ca426",
+      "png_sha256": "80a060c36cf9d9a6c9290f9d5601d5539f5d9169bd2d7a14b84bc6c82c70e1ee",
+      "source_sha256": "0b8045fa3e01ee2bfb8729318cc06d03abdffab964df25d390141cfca3a8980d",
+      "fields": {
+        "name": "Натараджасана"
+      }
+    },
+    {
+      "file": "0165",
+      "import_key": "ribka-icons-200-20261110:64-pyramid",
+      "old_name": "Паршвоттанасана",
+      "old_revision": 1,
+      "old_sha256": "1d16616144a0a04f5b03b944f2f499b5e8a55e399e1bd45d40c197cb537f14df",
+      "png_sha256": "789c19a4e87aaca304dcd5371745c48230b046069cd63c91411f4db6dd2d7cc1",
+      "source_sha256": "69a131f4bc50de6c2999f3ad543a82785c0f8334544eb9577cc401fc75189ddd",
+      "fields": {
+        "name": "Паршвоттанасана"
+      }
+    },
+    {
+      "file": "0166",
+      "import_key": "ribka-icons-200-20261110:65-wide-forward-fold",
+      "old_name": "Прасарита Падоттанасана",
+      "old_revision": 1,
+      "old_sha256": "7396bee227c5fd69ace0c8720576071d7428792d17c82db94a21a908141ffa45",
+      "png_sha256": "4794451a615109c646836bb0187c593c9a37980b2e83fbab45a6685d57b6ab0b",
+      "source_sha256": "1a79bad774b5ae5e19bf082fbac9fdab91f56a46045e890622266b993ac68003",
+      "fields": {
+        "name": "Прасарита Падоттанасана"
+      }
+    },
+    {
+      "file": "0167",
+      "import_key": "ribka-icons-200-20261110:66-half-forward-fold",
+      "old_name": "Ардха Уттанасана",
+      "old_revision": 1,
+      "old_sha256": "177d68416b67eba705e507e89227dcbd15a8b7e597294c1690737af2cf93668c",
+      "png_sha256": "473b3395073d7acdeb5fe20d25e00751e78cf746e3f62b0d986c50ef0e3c6ab7",
+      "source_sha256": "a07304e6916d9509d61cc7559d4424c96b438166ae6c20de5dc46b4453b566b0",
+      "fields": {
+        "name": "Ардха Уттанасана"
+      }
+    },
+    {
+      "file": "0168",
+      "import_key": "ribka-icons-200-20261110:67-goddess",
+      "old_name": "Утката Конасана",
+      "old_revision": 1,
+      "old_sha256": "0d2fc0fe9e19095ebc76cc5f7bb4d5c1dedb28a5d311f70e3033513c1bb06b0e",
+      "png_sha256": "bcff5306249c6492d4df27b455631182923f9f0afa20e8f4739d159e1bebc2f8",
+      "source_sha256": "4338cee1581f209b0962d470d887316ee3726afe662c359ce604341a950e24c1",
+      "fields": {
+        "name": "Утката Конасана"
+      }
+    },
+    {
+      "file": "0169",
+      "import_key": "ribka-icons-200-20261110:68-star",
+      "old_name": "Поза пятиконечной звезды",
+      "old_revision": 1,
+      "old_sha256": "2ed4714deb3aaa1555ba2800c1e31bf66c1b2d52b28a4f0eddb87e9e163c9fbb",
+      "png_sha256": "fa1490d81e81582794dbc8b1fb7861b10cb20dcd3136b8bbe0c57fa38051e727",
+      "source_sha256": "33ce6ebf588ec4dfc4b5e08f831d7cdd0d62710d21978d376a5f8b9b7280ebcd",
+      "fields": {
+        "name": "Поза пятиконечной звезды"
+      }
+    },
+    {
+      "file": "0170",
+      "import_key": "ribka-icons-200-20261110:69-side-lunge",
+      "old_name": "Скандасана",
+      "old_revision": 1,
+      "old_sha256": "7941ca02cf29f89ade4f6484f667fc74d26ab2468c71a17ff912381c540a1116",
+      "png_sha256": "71078efa6ef307b4db3afbd4cf4fdea122d1992747cab68c2d16af2e8849b5e9",
+      "source_sha256": "be94dce844c37ea3786fc840fd704911ef7745bd8fcdc92d0d13e13689af0a7b",
+      "fields": {
+        "name": "Скандасана"
+      }
+    },
+    {
+      "file": "0171",
+      "import_key": "ribka-icons-200-20261110:70-high-lunge",
+      "old_name": "Высокий выпад",
+      "old_revision": 1,
+      "old_sha256": "4998de474b79fd0271c172bdb392d944faa0ba40cf657ee9feaf54f811496481",
+      "png_sha256": "530becc2f9baa09ab04c2a780e6b244927c95f5a30e55e2a2311fa66d511e934",
+      "source_sha256": "e7e9405b6b22ad980a3c3fdbdcc7398346b88b6caa63c8f5892790be4e2dc5f3",
+      "fields": {
+        "name": "Высокий выпад"
+      }
+    },
+    {
+      "file": "0172",
+      "import_key": "ribka-icons-200-20261110:71-low-lunge",
+      "old_name": "Анджанейасана",
+      "old_revision": 1,
+      "old_sha256": "d04f47ba57129a696879da16c73412c1401f37fb18e54ab55ca4dab4fb0803e5",
+      "png_sha256": "b30de150db9a31021bfe35867b5ea8cd7d6aba36dc74a7b702e68f0e61f6b3c1",
+      "source_sha256": "637040b1c69355c05dc8cb46580c2f63d8db47171e73292d4fbc713abced2015",
+      "fields": {
+        "name": "Анджанейасана"
+      }
+    },
+    {
+      "file": "0173",
+      "import_key": "ribka-icons-200-20261110:72-lizard",
+      "old_name": "Уттана Приштхасана",
+      "old_revision": 1,
+      "old_sha256": "d712da91323f8eb1fb1ab31eaeec747218a9d048813dc5909a74cd03bc4f1870",
+      "png_sha256": "b32533de2afce85693e1ee606adf55836153e8621da8fc2deb915bdf6d1f8aab",
+      "source_sha256": "69652677e6d8f17d101193c60c263fe337620db8f6c8a149e7252aabdb8a229d",
+      "fields": {
+        "name": "Уттана Приштхасана"
+      }
+    },
+    {
+      "file": "0174",
+      "import_key": "ribka-icons-200-20261110:73-half-split",
+      "old_name": "Ардха Хануманасана",
+      "old_revision": 1,
+      "old_sha256": "6acb247812f576e204cc4a4d074f46c11fb72864e4e16a3dea58cf9c925390f8",
+      "png_sha256": "db3d61c7906693f73bdeb41836ebdf9835c488b2979fa9a79f6f7ca55de5429a",
+      "source_sha256": "c408986d9b1914dd195e4578c6ca08c71b7171f7261e314eb452f5537c6f9313",
+      "fields": {
+        "name": "Ардха Хануманасана"
+      }
+    },
+    {
+      "file": "0175",
+      "import_key": "ribka-icons-200-20261110:74-split",
+      "old_name": "Хануманасана",
+      "old_revision": 1,
+      "old_sha256": "83123e7962060a23b8c9a78a43a0b7dee21285d159a6af04dd99aac52c56f412",
+      "png_sha256": "9562f2ff0d911520df07be3d9e7750cf7831215146b178f449d031bfcbb93631",
+      "source_sha256": "dbfed1080d24a46a9717cdd17e70a2ada7854b6cc90893ecbbf83acd9eb77588",
+      "fields": {
+        "name": "Хануманасана"
+      }
+    },
+    {
+      "file": "0176",
+      "import_key": "ribka-icons-200-20261110:75-pigeon",
+      "old_name": "Эка Пада Раджакапотасана",
+      "old_revision": 1,
+      "old_sha256": "54f5adf9b9a558ae48bf7acccbe6895330171f56abda78764d22ea2b424a51d6",
+      "png_sha256": "b973ef98a89aa7ed1be579230723ba0c322fe8baf2ea29916686d183b3204326",
+      "source_sha256": "6a31398e3d9f5d3b865565d77460cd81d12683bb8f4d7f9aa6eabe1f6960ec93",
+      "fields": {
+        "name": "Эка Пада Раджакапотасана с опорой на ладони",
+        "information_description": "Подготовительный вариант. Передняя нога согнута, задняя вытянута, ладони на полу."
+      }
+    },
+    {
+      "file": "0177",
+      "import_key": "ribka-icons-200-20261110:76-sleeping-pigeon",
+      "old_name": "Голубь с наклоном вперёд",
+      "old_revision": 1,
+      "old_sha256": "8a802a4089203be8c6bee6d2aaba166286691b8957094906e32c94e34e065b93",
+      "png_sha256": "2bb7c82700485cf7dd41e4380abe4dc7e8ec176c058468469b375536ea2197bf",
+      "source_sha256": "0bfd383519c67d54d670d237eaf4a92c5b87739e5e1dd7a9017ddcd86bf0ecb2",
+      "fields": {
+        "name": "Голубь с наклоном вперёд"
+      }
+    },
+    {
+      "file": "0178",
+      "import_key": "ribka-icons-200-20261110:77-king-pigeon",
+      "old_name": "Эка Пада Раджакапотасана",
+      "old_revision": 1,
+      "old_sha256": "82b2293ff0a1af5778a96e235224c7553c00de67ceb68a76305cd1c8a4613ea1",
+      "png_sha256": "f83d0611a8606c8881c540d7348112cf61e20c60a6789665f696ca05880f419a",
+      "source_sha256": "21486e81dea6f290f1aa1398b58ca354a7c59b426e73d1852a7687bfe3886621",
+      "fields": {
+        "name": "Эка Пада Раджакапотасана с захватом стопы",
+        "information_description": "Передняя нога согнута. Заднее колено согнуто, рука через верх удерживает стопу за спиной."
+      }
+    },
+    {
+      "file": "0179",
+      "import_key": "ribka-icons-200-20261110:78-mermaid",
+      "old_name": "Поза русалки",
+      "old_revision": 1,
+      "old_sha256": "a7a51a78d2f8faf6079e7f0f17ef8761ad1cef46c472439f0235c4aaf8f0f63a",
+      "png_sha256": "3a72f7f97645e2e7077ab455edba763f83e9cfa6b655cc2ec366c4deaca12d94",
+      "source_sha256": "c8271b80d36057034da29d3e80ff92c35b54b2639114347f214d095ce3f8b743",
+      "fields": {
+        "name": "Поза русалки"
+      }
+    },
+    {
+      "file": "0180",
+      "import_key": "ribka-icons-200-20261110:79-gate",
+      "old_name": "Паригхасана",
+      "old_revision": 1,
+      "old_sha256": "575c0309fa851bbfd8700b5160d0315be8568470f871f0709b773050c461ca92",
+      "png_sha256": "91c474ce56121fe82847e82e07758d53c51994f894b80c84cf25a53376c4d251",
+      "source_sha256": "8126aa51e7829cba960dcbe5269740d14f5cdeeb6d70dbfc85831f6c50a64a64",
+      "fields": {
+        "name": "Паригхасана"
+      }
+    },
+    {
+      "file": "0181",
+      "import_key": "ribka-icons-200-20261110:80-half-moon",
+      "old_name": "Ардха Чандрасана",
+      "old_revision": 1,
+      "old_sha256": "6957d1b03240102d14612328363e9212ea13c412551abd40b007f323f1390fb7",
+      "png_sha256": "0baddaa51355b25ec0bc42e9928e06a5bba6c6cdbdd12bdf27b63d440f9da1fc",
+      "source_sha256": "1acef21cad46ec91c5a40ac8cc842a1c1ecba4e319b7e5188703724c8f48c563",
+      "fields": {
+        "name": "Ардха Чандрасана"
+      }
+    },
+    {
+      "file": "0182",
+      "import_key": "ribka-icons-200-20261110:81-revolved-triangle",
+      "old_name": "Паривритта Триконасана",
+      "old_revision": 1,
+      "old_sha256": "fb2c364136fd6d1d7b15b4ca795ae80e1b3b36bd3cd3b94c9f755f1d3fb312d0",
+      "png_sha256": "f3498c6d75f575b0c0a10b38acdd7ae5d1d9d176f83e4dafcc6871fb35dc6e9b",
+      "source_sha256": "c5b0b053de7bf40ee5e1a238d61646348e2f63b681d8098af3b5e8aa1c1f0a75",
+      "fields": {
+        "name": "Паривритта Триконасана"
+      }
+    },
+    {
+      "file": "0183",
+      "import_key": "ribka-icons-200-20261110:82-revolved-chair",
+      "old_name": "Паривритта Уткатасана",
+      "old_revision": 1,
+      "old_sha256": "06337e915b0a960affa7b241a29ff79a62d5baacfe748147e070e016c402cc5d",
+      "png_sha256": "5b60a4579551b830cf11f1d3478bdcd22658812987f8beaaa52083a9700eb3fd",
+      "source_sha256": "496d196a6963c5e5cb634739734034f18f20506fb7d6e2ec405b9a6897be1392",
+      "fields": {
+        "name": "Паривритта Уткатасана"
+      }
+    },
+    {
+      "file": "0184",
+      "import_key": "ribka-icons-200-20261110:83-revolved-side-angle",
+      "old_name": "Паривритта Паршваконасана",
+      "old_revision": 1,
+      "old_sha256": "97b76a5adb0ce9497601f7613a649f16d8773912a58dcf5f433fa76d4db2b80f",
+      "png_sha256": "bd78c7678e478ca7ff88b34141271b5f9f5282f819994146f86584713af44ac4",
+      "source_sha256": "df7334fe0600dbc0a4ba5bcd1623fecced602f9e43c0c7d6e2d51a2b8f753643",
+      "fields": {
+        "name": "Паривритта Паршваконасана"
+      }
+    },
+    {
+      "file": "0185",
+      "import_key": "ribka-icons-200-20261110:84-reverse-warrior",
+      "old_name": "Обратный воин",
+      "old_revision": 1,
+      "old_sha256": "ea917d369972a73eb845eb12e47a778135d6a3af174ea597166c474cb91a1d6f",
+      "png_sha256": "f567dac0cdcf7a0c5a0fc9137e531da029924e6bd50bbf49c1579c7a9661efa1",
+      "source_sha256": "0a4c975a9bcd86f9555d0437f3353257299d611dac4860ea88ddf4561edf9a5c",
+      "fields": {
+        "name": "Обратный воин"
+      }
+    },
+    {
+      "file": "0186",
+      "import_key": "ribka-icons-200-20261110:85-humble-warrior",
+      "old_name": "Смиренный воин",
+      "old_revision": 1,
+      "old_sha256": "53a38e35da7dd6c66f70a9b9eb12c992f5835e1c325cf1cb5cd33ceb56bc35f6",
+      "png_sha256": "b64638ad8ff44ffc2408eccdf43f325b17b91d2705c550aff1ac867289efcd64",
+      "source_sha256": "c2d30368529e0f2ff518ed23f1b68172e28781241e50ad5ee6d0b119356c9726",
+      "fields": {
+        "name": "Смиренный воин"
+      }
+    },
+    {
+      "file": "0187",
+      "import_key": "ribka-icons-200-20261110:86-sugarcane",
+      "old_name": "Ардха Чандра Чапасана",
+      "old_revision": 1,
+      "old_sha256": "62572ba88a2673149826e6689d029e4ed155df73f4fbb802b0a1bb4737f7a4dd",
+      "png_sha256": "fe8dde5427027bf63b4bc40225f6fd66732f7d6db6a8f7ca97bc79eba6e01dc8",
+      "source_sha256": "b34f429cbb3744434569bf3dadf9ecbc5ed244ca1d8720ea0a4579cd55204949",
+      "fields": {
+        "name": "Ардха Чандра Чапасана"
+      }
+    },
+    {
+      "file": "0188",
+      "import_key": "ribka-icons-200-20261110:87-bird-dog",
+      "old_name": "Баланс на четвереньках",
+      "old_revision": 1,
+      "old_sha256": "04c5ce2963151284e11f860fe45e6be88a61cd954423a0f3c170099424c87cd3",
+      "png_sha256": "c9e4d8a15c5ad8ade5e5007057af77474739198302567559de9e6411e342c6f4",
+      "source_sha256": "19513c3094c02daa980de5404795a16aecc93afa805cce5265c05f427142de4f",
+      "fields": {
+        "name": "Баланс на четвереньках"
+      }
+    },
+    {
+      "file": "0189",
+      "import_key": "ribka-icons-200-20261110:88-tiger",
+      "old_name": "Вьягхрасана",
+      "old_revision": 1,
+      "old_sha256": "83697e8650d6eb96c8a7d085a295204b5b12113b2e5a85cfdd73ecbd83a026ee",
+      "png_sha256": "3a4cb303b589e0bda7e8a077f3a4ed59a881cb11d134a8822fd619eaacd4a624",
+      "source_sha256": "55df72f303c42a9984e93acbc615f626fe92067ae1be39b07356899cebe8501c",
+      "fields": {
+        "name": "Вьягхрасана"
+      }
+    },
+    {
+      "file": "0190",
+      "import_key": "ribka-icons-200-20261110:89-thread-needle",
+      "old_name": "Нить в иголку",
+      "old_revision": 1,
+      "old_sha256": "7eee4721fe3ef120f7ef3e751d780669e4cfda845c3c232dcaefc971abdb40e6",
+      "png_sha256": "b65a715883ffdcabda077963e26bbddf0ebe6b595c6e4addbf4435a8e346ea92",
+      "source_sha256": "3bc49ece74ef1e48d52523f66b89ea6e71076871f212eddbb65ba91e62ab8604",
+      "fields": {
+        "name": "Нить в иголку"
+      }
+    },
+    {
+      "file": "0191",
+      "import_key": "ribka-icons-200-20261110:90-lion",
+      "old_name": "Симхасана",
+      "old_revision": 1,
+      "old_sha256": "75157a40e3e20d401fbecad03c20c2fb3976a46e13f182bcc464ff48dd6ac17f",
+      "png_sha256": "a2deef98406778700054b720071bca6daaed225ce1bcb0a4c225416729c7212c",
+      "source_sha256": "d97da9435797ca2349e54aaf9680a8fe5d5efba96d96a91208b8991d69886f93",
+      "fields": {
+        "name": "Симхасана"
+      }
+    },
+    {
+      "file": "0192",
+      "import_key": "ribka-icons-200-20261110:91-frog",
+      "old_name": "Мандукасана",
+      "old_revision": 1,
+      "old_sha256": "41e6f485a3e1c4d774cc8684cc71994b9f38cbd3421cb8dcf46917758cac3ecb",
+      "png_sha256": "faf42d792fc268f6d1d00c84fb998ec4ea0413fcdc55fac78781513c63eff309",
+      "source_sha256": "a5a9f25e138af022218e2a82c04270b7added013415495c34af818e06e48829d",
+      "fields": {
+        "name": "Мандукасана"
+      }
+    },
+    {
+      "file": "0193",
+      "import_key": "ribka-icons-200-20261110:92-heron",
+      "old_name": "Краунчасана",
+      "old_revision": 1,
+      "old_sha256": "4848b6cedefa6bbaab6a66b46334af0fa818798c89ccebe421c494cdd6ed8a06",
+      "png_sha256": "4559a0463d7ed759867f3a18378467ef7b590a222a3cf0404a0d7a4542331000",
+      "source_sha256": "04f4e8f0a6cd2108c9b9c012e1b5edad46fa23666a8b934e8ba9e495038a2006",
+      "fields": {
+        "name": "Краунчасана"
+      }
+    },
+    {
+      "file": "0194",
+      "import_key": "ribka-icons-200-20261110:93-compass",
+      "old_name": "Паривритта Сурья Янтрасана",
+      "old_revision": 1,
+      "old_sha256": "618fce3a6f3b0cd2a523479c4dcf232efae089683ba497c0e40a81fcbb8ce0f3",
+      "png_sha256": "91c07c4f556fca8a1719a97470893ff4562112166fa0543ad08617ad2587f923",
+      "source_sha256": "084a173ff75071eaba02cff044d5e8cfb6c3d5b67c5bdf5977537766087a894e",
+      "fields": {
+        "name": "Паривритта Сурья Янтрасана"
+      }
+    },
+    {
+      "file": "0195",
+      "import_key": "ribka-icons-200-20261110:94-firefly",
+      "old_name": "Титтибхасана",
+      "old_revision": 1,
+      "old_sha256": "e1eeaae40545810cb02e0800e82f287db3a2dc4e9a2ce41c33b5b1ce3deee953",
+      "png_sha256": "7e1a7d4ffcf8f78c71aaf68c05cf107fdf1be41e0204a7433c76e3d4d41c7f42",
+      "source_sha256": "45c11007c4cc94353d9335731298e566247c3dc37f385aeea6fc8ce991949459",
+      "fields": {
+        "name": "Титтибхасана"
+      }
+    },
+    {
+      "file": "0196",
+      "import_key": "ribka-icons-200-20261110:95-crow",
+      "old_name": "Какасана",
+      "old_revision": 1,
+      "old_sha256": "4789bd99d36cff4e6c92af43b7592518601e315f13d4c5f7907fab6535f08b17",
+      "png_sha256": "6dfb04d8cf85950aca1d3b44900859396f431ee8bbad6cf928113e96fbc85cf4",
+      "source_sha256": "db4a8a355e6298a1c09d369b3e20bd3327c1900c5cb62c51d4310f69f5fbacad",
+      "fields": {
+        "name": "Какасана"
+      }
+    },
+    {
+      "file": "0197",
+      "import_key": "ribka-icons-200-20261110:96-crane",
+      "old_name": "Бакасана",
+      "old_revision": 1,
+      "old_sha256": "9ed6a0d19176b1177c79361944cce48b976ef9dba443a62be89443db70c3bc42",
+      "png_sha256": "a6f93d72e6c0e819f5dedf9f256b24bd2ed30f77d5b6a737096a933727b0ba5d",
+      "source_sha256": "afdf087f23ef671cd184f71f9602ca6c52492eb7c54bf488c451d2008d856bfa",
+      "fields": {
+        "name": "Бакасана"
+      }
+    },
+    {
+      "file": "0198",
+      "import_key": "ribka-icons-200-20261110:97-side-crow",
+      "old_name": "Паршва Бакасана",
+      "old_revision": 1,
+      "old_sha256": "c330bcfa4cd6d0d7e3c52dda9812b3d3e813626c3c8c6fcb6054f4b4c52d1754",
+      "png_sha256": "db467fc7d55b24a9f332f5fbf1abbfdee6ef3c2b65f254e1bfbf38fc279f2732",
+      "source_sha256": "d4beba042b0896befbb77e86be30771038ac41ca3a202d78ecc883249c901d59",
+      "fields": {
+        "name": "Паршва Бакасана"
+      }
+    },
+    {
+      "file": "0199",
+      "import_key": "ribka-icons-200-20261110:98-scale",
+      "old_name": "Толасана",
+      "old_revision": 1,
+      "old_sha256": "1f2225c63939ffed29de8390df47354b3cc4c1b6ef926fced7d17737cac0e95a",
+      "png_sha256": "fdf1914fcfadcc88845bde64c6d6cc4c1d809431d7fae59127085c9474819a1d",
+      "source_sha256": "78b225e7046502d041bed30520f6aab290b5103bf58ed255a7ffbdad96c7d34b",
+      "fields": {
+        "name": "Толасана"
+      }
+    },
+    {
+      "file": "0200",
+      "import_key": "ribka-icons-200-20261110:99-pendant",
+      "old_name": "Лоласана",
+      "old_revision": 1,
+      "old_sha256": "8a7040f306b6ccc09f1e5a8c7a1bd0a3ecd92852a805c9ba0d64d86383211c1d",
+      "png_sha256": "ee1100eb97788e80ac37a3e5451df18147a995d68b3dff75928b9bebcdeb88e3",
+      "source_sha256": "8a0ff71fe9a1547319f36f1ca2a770976d5374a9e716e3a0a4637a9b84da5daf",
+      "fields": {
+        "name": "Лоласана"
+      }
+    },
+    {
+      "file": "0201",
+      "import_key": "spinal-five-v1:s1-r1-1-c03",
+      "old_name": "Сидя с одной согнутой и одной вытянутой ногой",
+      "old_revision": 1,
+      "old_sha256": "6aaf2a9d8de4557c706ce26888c6e128a6910e65d779e4148cc5a9f2c4742d21",
+      "png_sha256": "6ce1d557ee2e22188143b710c48b3cb340f78350ce64b0e5bd96e90fc84b4188",
+      "source_sha256": "5c415c51aeabaf3a88880aca46744c296f0e669bf4908c669aca30ce1c1dcc87",
+      "fields": {
+        "name": "Сидя с одной согнутой и одной вытянутой ногой"
+      }
+    },
+    {
+      "file": "0202",
+      "import_key": "spinal-five-v1:s1-r1-1-c04",
+      "old_name": "Вытяжение рук вверх сидя (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "67124cafdbfd32aa71f793c4267bea719cd33ab2d45d3db4bbcc2f39795a8dc8",
+      "png_sha256": "dd7570090163c9bc1861cdcaf35f4d4383389063065c59435ccc3589218fde9f",
+      "source_sha256": "709eeaea30658eecfb303942aead5411fc7df2b5855123269b3f29c07e86cd63",
+      "fields": {
+        "name": "Сидя со скрещёнными ногами и руками над головой",
+        "information_description": "Ноги перекрещены, руки согнуты над головой."
+      }
+    },
+    {
+      "file": "0203",
+      "import_key": "spinal-five-v1:s1-r1-2-c01",
+      "old_name": "Навасана",
+      "old_revision": 1,
+      "old_sha256": "9e89aab8d1030309d1f280e6e59532a436bc9ea46c432de244b20382c90558f5",
+      "png_sha256": "83aca941e124c4b01543862c0e39179d5934265ca9382206c86f41c9ffd52c64",
+      "source_sha256": "093712ea577e3e32dd259bee1b09b98552be1b9e7cf6cff3f35fc281baad638f",
+      "fields": {
+        "name": "Навасана"
+      }
+    },
+    {
+      "file": "0204",
+      "import_key": "spinal-five-v1:s1-r1-2-c02",
+      "old_name": "Навасана с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "da5af30138547c3251b3d2d3915acf49993a178b81a8d7eec456fcbdecb9cccc",
+      "png_sha256": "013827bdb8425d79406dcf77f09cd2f0b38aad5c3b68b91e18a07f37e0a77928",
+      "source_sha256": "cce0e768e5078727272a23e2b54aecd6ff434368e8d2438d3e049829da7ddb6b",
+      "fields": {
+        "name": "Навасана с движением согнутых ног",
+        "information_description": "Равновесие сидя сохраняется; зелёная отметка и две фазы на оригинале показывают движение ног."
+      }
+    },
+    {
+      "file": "0205",
+      "import_key": "spinal-five-v1:s1-r1-2-c03",
+      "old_name": "Ардха Навасана",
+      "old_revision": 1,
+      "old_sha256": "2b78d5836e83a1c1cb3fcb3d706a480c8ba74e2ea902a7316597c31b84949dc1",
+      "png_sha256": "624ad787d105f4596a46cdc90e9130bdf71421fde37ec2a77a1358ec65fa0df9",
+      "source_sha256": "9a8b7c5a597848dee014b2613556a4e0f74de2fd4caa1d81e793d8c1ceb1478a",
+      "fields": {
+        "name": "Ардха Навасана"
+      }
+    },
+    {
+      "file": "0206",
+      "import_key": "spinal-five-v1:s1-r1-2-c04",
+      "old_name": "Лёжа на спине с согнутыми ногами и согнутой рукой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "1002142b696bbfd95163a5fd0c9d33cae8468c96cb0f8a70a81581bada507a5a",
+      "png_sha256": "922d7e693971f5af09edf9920f0f930727677f99c3113647f28eb5b7cda777db",
+      "source_sha256": "aa1c866838f2307ccb23e6c83d6bfbfca624b4fad6931457a966d7a5280458f5",
+      "fields": {
+        "name": "Лёжа на спине с согнутыми коленями и отведённым локтем"
+      }
+    },
+    {
+      "file": "0207",
+      "import_key": "spinal-five-v1:s1-r1-2-c05",
+      "old_name": "Равновесие сидя с одной прямой ногой вверх (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "77a53e51ea945fcec7fd5ba892f98ca4020910f2842111efe9e25fc3eaf58938",
+      "png_sha256": "b37eb43c5f1beda758f296bb1d3719c8f07941ca1dcd5f145ddbf26c83d8d808",
+      "source_sha256": "0bf759602c6393e55e211e4305ab8ed8a6c18e499967cf6a1c1ab8e192a0b48b",
+      "fields": {
+        "name": "Равновесие сидя с одной прямой ногой вверх"
+      }
+    },
+    {
+      "file": "0208",
+      "import_key": "spinal-five-v1:s1-r1-3-c01",
+      "old_name": "Сидя с опорой на руки сзади (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "abc7b09a2125af87ea9c77829fa207aa2af84ef5221f587d6a10ef4de77194a7",
+      "png_sha256": "e57473c33ab478325e9d06f03e63d005d56f9409658434a9ae76c525c8ca3fe3",
+      "source_sha256": "98bb29c650b14c0fcbfe6374c5850aa11b4bfda4baebf2419271b6fa376aa1a3",
+      "fields": {
+        "name": "Сидя с опорой на руки сзади и согнутыми ногами"
+      }
+    },
+    {
+      "file": "0209",
+      "import_key": "spinal-five-v1:s1-r1-3-c02",
+      "old_name": "Сидя с согнутыми ногами и рукой вперёд (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "cf1331f9f06681a9218775805cec65a8de24924e7b3bc06f5fea88bf52f6b1ba",
+      "png_sha256": "6023b807c3b6a2199a639331a7bb4aaaaa0bfd83e3c4f615fb12da612f9572df",
+      "source_sha256": "147930ceca1752e8d0f49665fc347f7a0b45ff54761931e7a77890d2b3b87dc6",
+      "fields": {
+        "name": "Сидя с согнутыми ногами и вытянутой вперёд рукой"
+      }
+    },
+    {
+      "file": "0210",
+      "import_key": "spinal-five-v1:s1-r1-3-c03",
+      "old_name": "Наклон вперёд сидя с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "9e64ee02a78c13da9e84e922dc632184064a235cb0952942e43520b500ac2d48",
+      "png_sha256": "714d466e07ef02010e604c1363e6e8b03424ee4372cfcaf10aa0b4e9ac826eb8",
+      "source_sha256": "2131ac7f1d5dd50b043b46492ad8bd8e896440342515a79a5a4eb86dc78b055d",
+      "fields": {
+        "name": "Наклон вперёд сидя с согнутыми ногами"
+      }
+    },
+    {
+      "file": "0211",
+      "import_key": "spinal-five-v1:s1-r1-3-c04",
+      "old_name": "Наклон на коленях с руками за головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "17b854100f0409a739cc33fc2718ac2633c7e4b7558e400b612ab9502933d9f0",
+      "png_sha256": "ecbe8007d0eb83316a2d65fa903027ea1f9d94a5825a50a9e490edcac42945ad",
+      "source_sha256": "18dd303e504b98d61e3b78ec5dd6639d81b4dc863d9637133d30b572530b86e9",
+      "fields": {
+        "name": "Наклон в упоре на колено с вытянутыми руками"
+      }
+    },
+    {
+      "file": "0212",
+      "import_key": "spinal-five-v1:s1-r1-3-c06",
+      "old_name": "Сгибание корпуса с широкой опорой ног (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "61e71a4c282c03f7ecce2a6b9b9f39d6edf14f0b31083b95615f1d9c4921ba4a",
+      "png_sha256": "eea5bbe2d1b8fd83cdfa621b5b77bb99eef06303faf5b0331dfb4100d5003f73",
+      "source_sha256": "3e8ea52d16e16f9783f37bac4148b56948e5f46ca23937a3641eabca006575f0",
+      "fields": {
+        "name": "Наклон в широкой стойке с опорой на руки"
+      }
+    },
+    {
+      "file": "0213",
+      "import_key": "spinal-five-v1:s1-r1-4-c01",
+      "old_name": "Сахаджа Пурвоттанасана",
+      "old_revision": 1,
+      "old_sha256": "3bdb7b17b43f0eea014c9835248e61fb4d957625eada3947e4ee7f662bb2579a",
+      "png_sha256": "1d21b868ab01a6c3b520b2ee32e107143d5df4103720c446a234c293d7673d4a",
+      "source_sha256": "0035d31dd7f17b0843026e23b3273a676fd97f00c2861bc1720d3f55a75b4a09",
+      "fields": {
+        "name": "Сахаджа Пурвоттанасана",
+        "information_description": "Обратный упор на ладони и стопы. Колени согнуты, корпус поднят до горизонтали."
+      }
+    },
+    {
+      "file": "0214",
+      "import_key": "spinal-five-v1:s1-r1-4-c02",
+      "old_name": "Положение на четвереньках",
+      "old_revision": 1,
+      "old_sha256": "8802f8c1d0f71b876ba229de5e2853da313263c997721911ebc8d180437b5a15",
+      "png_sha256": "459568e1ade0c000cb5ff86b1e9c5de3525e1e482079c17d12a1d2ca72890966",
+      "source_sha256": "d4fd3459e724c746fbfa6d61e3b10ad5692ccd24601d3d46031f2ac298c168bc",
+      "fields": {
+        "name": "Положение на четвереньках"
+      }
+    },
+    {
+      "file": "0215",
+      "import_key": "spinal-five-v1:s1-r1-4-c04",
+      "old_name": "Баласана с вытянутыми руками",
+      "old_revision": 1,
+      "old_sha256": "75cbccc04545759bd4dfcf009f1bc766b4db4c08879685d323e821ff601b25f5",
+      "png_sha256": "619a46a1e7ac7094d044b551a839f4c56a63f9adc3ba62b17f8bf68a037d5928",
+      "source_sha256": "c8dbe8f7682e4e84c80825619182d9acbea64a45fc778cd42c920c3895a7fe1b",
+      "fields": {
+        "name": "Баласана с вытянутыми руками"
+      }
+    },
+    {
+      "file": "0216",
+      "import_key": "spinal-five-v1:s1-r1-4-c06",
+      "old_name": "Вытяжение в упоре на колени и руки (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "3a54c78477069f42e73d688941ba5666b9c9c951b60ff21fff14aec883a19f62",
+      "png_sha256": "b6785904153e974d6fd5de53f7d7ffec108c8c8105a841e11729b0c64654f5be",
+      "source_sha256": "c48140dfd6b27a42d3600bf926cd3d00b6dc420263e20d91fc13eebf21065663",
+      "fields": {
+        "name": "Вытяжение на коленях с опорой на предплечья"
+      }
+    },
+    {
+      "file": "0217",
+      "import_key": "spinal-five-v1:s1-r1-5-c01",
+      "old_name": "Кумбхакасана",
+      "old_revision": 1,
+      "old_sha256": "2a1da848a36967ee7c48a9303b8c4b8082d12032969a6a20966851a89cb38ef6",
+      "png_sha256": "c8a70cbc7ee9797abec0508ee329c886158f7bd29ad9f636093f2ec2d39208ff",
+      "source_sha256": "bf6e406e2bcc88e9c204f37df8d4b65277fd5ae661c81e92dba980e25ea4ee17",
+      "fields": {
+        "name": "Кумбхакасана"
+      }
+    },
+    {
+      "file": "0218",
+      "import_key": "spinal-five-v1:s1-r1-5-c02",
+      "old_name": "Чатуранга Дандасана",
+      "old_revision": 1,
+      "old_sha256": "24f312ca59451c55f5e0e6cfa8275dcaf4b3d77772a84f0c26092e96304cd20f",
+      "png_sha256": "b8b6dfe973890db27f69d6633254f322c6528339fb4895eeb7d253d661ced3c0",
+      "source_sha256": "59f699e0432d7b26b9621948c302de749a194e545d1ad8fb0a875f6ca0ed60cb",
+      "fields": {
+        "name": "Чатуранга Дандасана",
+        "information_description": "Корпус в низком упоре с опорой на ладони и стопы. Локти согнуты."
+      }
+    },
+    {
+      "file": "0219",
+      "import_key": "spinal-five-v1:s1-r1-5-c03",
+      "old_name": "Аштанга Намаскарасана",
+      "old_revision": 1,
+      "old_sha256": "38e743137d7bb03af8be234e7223b74c98a6859db7450af9870ad6866d106b78",
+      "png_sha256": "68cecb0f3c37b79324e00bea5ef6ea447c4d0d3ef8439f0a09cddb89fc6a7ced",
+      "source_sha256": "06f1182eaec2c37189da459c0ef9cd77130ab2d2c94f74c8ae7e344745560690",
+      "fields": {
+        "name": "Аштанга Намаскарасана"
+      }
+    },
+    {
+      "file": "0220",
+      "import_key": "spinal-five-v1:s1-r1-5-c04",
+      "old_name": "Прогиб с коленями на полу (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "20440cce0b3ebaadf4f33288583f2d26d8a8096220046f3026983dff73575f17",
+      "png_sha256": "8b805a3f3e6521e385b63ec91bacfdf047f2ac7f61140c9a670531d943e81541",
+      "source_sha256": "c74115fc7e5e4850bab993e13ef04b4d084848eea54d07cb3c19fd11ad61ee71",
+      "fields": {
+        "name": "Прогиб в упоре на ладони и колени",
+        "information_description": "Опора приходится на голени, колени и ладони; корпус изогнут."
+      }
+    },
+    {
+      "file": "0221",
+      "import_key": "spinal-five-v1:s1-r1-5-c05",
+      "old_name": "Урдхва Мукха Шванасана",
+      "old_revision": 1,
+      "old_sha256": "cf1f3eb1b784d0e1cc02d5579f2c5c2eaed55acf7d30b8c2e5cc081d0cc7c140",
+      "png_sha256": "8e4950b94bbb9c64d2461fa000c1bad7f0a00016538302fa8d4fb116498525bb",
+      "source_sha256": "ad9b6ff0bc0fdd3b3632f855841684f0454d72b24530d44c594d5dfbca8aa13f",
+      "fields": {
+        "name": "Урдхва Мукха Шванасана"
+      }
+    },
+    {
+      "file": "0222",
+      "import_key": "spinal-five-v1:s1-r1-5-c06",
+      "old_name": "Планка с округлением спины (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "0ce19998e6005807ce2bd82a7c65e831a6eda8987f692629f1544429010b41a7",
+      "png_sha256": "91363c632ee9fc5c19ff4a079a99ca7efd75ea0d63a1caf28c08324b19f82939",
+      "source_sha256": "29c9d31cc37b3ad7203b7e976b06b22fc5a7a2bfafdf0b04d278bee7afe14779",
+      "fields": {
+        "name": "Планка с округлением спины",
+        "information_description": "Ладони остаются на полу, верх спины округлён."
+      }
+    },
+    {
+      "file": "0223",
+      "import_key": "spinal-five-v1:s1-r2-1-c03",
+      "old_name": "Шалабхасана",
+      "old_revision": 1,
+      "old_sha256": "948ef7c7e18bf72c967c8252c86f7e76fad0c8c3cfd80eba29385cbe4dd8d20c",
+      "png_sha256": "67430cdfbe053ed4bcc7531adaeb4634c9027b80fb15238c74191de5bcf7eef3",
+      "source_sha256": "2ed56ac08002a7bb1779a53390d8e42ebccd90560c5d2b802535deb6f52006c1",
+      "fields": {
+        "name": "Шалабхасана"
+      }
+    },
+    {
+      "file": "0224",
+      "import_key": "spinal-five-v1:s1-r2-1-c05",
+      "old_name": "Прогиб лёжа с поднятой рукой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "546e6391b8d21fa8b798ea43e968335fd4613895ad752492c86cbb45cb9de747",
+      "png_sha256": "250cf385b31a44c293948e644d67bb1ee26e8daa341b710d36f6c06f2767477f",
+      "source_sha256": "0253289c60465ef27e2104ef82225bae87b211a6fa371317432f0e4efe5bc080",
+      "fields": {
+        "name": "Прогиб лёжа на животе с рукой вверх"
+      }
+    },
+    {
+      "file": "0225",
+      "import_key": "spinal-five-v1:s1-r2-2-c04",
+      "old_name": "Наклон корпуса с опорой на предплечье (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "3cab796bba39a30e66ffbafb660025102784ec2903019a3f695f6527fd27f165",
+      "png_sha256": "268531edf1e1ff0e03ead4160c29b1b8714c6159cccbb234233f349f7c7b2c57",
+      "source_sha256": "808bbc6365d6b3457b318b3e6ef4a0ece1e20fe51e7e959c9e92b19c171856e1",
+      "fields": {
+        "name": "Наклон корпуса с опорой на предплечье"
+      }
+    },
+    {
+      "file": "0226",
+      "import_key": "spinal-five-v1:s1-r2-2-c05",
+      "old_name": "Опора на руку и ноги с рукой за спиной (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "d1dc4edfa01195b1b9ae3e5a6e70ce7ed98fa0f41524718b917dbad0f373ff4b",
+      "png_sha256": "d1672488dadc48d7300366d9e1d019486d23c7b85544268132250a323e3b0215",
+      "source_sha256": "c865e00a12b4e3e5cc7421ea8aa33d3b4f7b0386d3e38703f30b03c32c059b66",
+      "fields": {
+        "name": "Боковой упор со свободной рукой за спиной"
+      }
+    },
+    {
+      "file": "0227",
+      "import_key": "spinal-five-v1:s1-r2-2-c06",
+      "old_name": "Боковой упор с рукой вверх (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "f0b49df1e0b284b1ba9def9dcf260cafa8a9edb9c5bd4328882287994e482bfd",
+      "png_sha256": "18c34a6573513a6a7368f0505209e924b9fcfce4aebfd1f2f26a075a2731b0ce",
+      "source_sha256": "3d38afdbde7dd4afd448ada8bc04a98cfff63227b7a5e33f8196fdf3ede35b8f",
+      "fields": {
+        "name": "Боковая планка с поднятой рукой"
+      }
+    },
+    {
+      "file": "0228",
+      "import_key": "spinal-five-v1:s1-r2-2-c07",
+      "old_name": "Вирабхадрасана I (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "c5cd09adf9c41a3f4d3b3004ee09ba82504b99b9e6625e53e84e153bd07a7e79",
+      "png_sha256": "bae980da051b938cda81a4bbf56e4dd0e342247dd6118b4ded1f5256ccc6cc4f",
+      "source_sha256": "366783fa9d2b571a1e78a5f506ab8b7ab453e8d475844779221054652f9ddb3f",
+      "fields": {
+        "name": "Высокий выпад с прогибом назад",
+        "information_description": "Переднее колено согнуто, задняя нога выпрямлена, корпус и рука направлены назад."
+      }
+    },
+    {
+      "file": "0229",
+      "import_key": "spinal-five-v1:s1-r3-1-c05",
+      "old_name": "Присед с перекрёстом ног и рукой за спиной (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "7a3d8bd3e7fe86623f864b7a66a74616e43875e2a7d9719a0d19b778b62ff5bc",
+      "png_sha256": "f4fa5989c04cae990110563e833d11cb9b5d80b4ffeab63332cb64677cacfba2",
+      "source_sha256": "9a17fbb82e714d69db552af78375bd516dff63a23c59dbebbfd3ac8dcc372199",
+      "fields": {
+        "name": "Присед со скрещёнными ногами и рукой за головой",
+        "information_description": "В исходнике рука согнута и поднимается за голову."
+      }
+    },
+    {
+      "file": "0230",
+      "import_key": "spinal-five-v1:s1-r3-2-c01",
+      "old_name": "Уттхита Хаста Падангуштхасана I",
+      "old_revision": 1,
+      "old_sha256": "0e337b3cbc98bc572689751fa587f32d6125c9bf9665f28265ea6a788b03c71f",
+      "png_sha256": "36380d22d410cbae0fff23f024dfe251875e2a0ec2ecd3ba17d0ccd8d509c6c7",
+      "source_sha256": "488ab0ec921d8f0fb1bbdab80e49e77b6001af2ca8a6d5b6dfc09af9e6c36039",
+      "fields": {
+        "name": "Уттхита Хаста Падангуштхасана I",
+        "information_description": "Опора на одну ногу. Вторая нога вытянута вперёд, рука удерживает стопу."
+      }
+    },
+    {
+      "file": "0231",
+      "import_key": "spinal-five-v1:s1-r3-2-c02",
+      "old_name": "Уттхита Хаста Падангуштхасана II",
+      "old_revision": 1,
+      "old_sha256": "a437d13e40e80e365953d153911b03478f9dbb588aa81c52149a69e382462c1d",
+      "png_sha256": "3e99dcb34a4f03e5d449a2df7f0e812f7f286b502e6fcb54772992e43e0b9efb",
+      "source_sha256": "306750241d3c40229f8e567e02c8ffb0ed8bf207ca40dcd4a98f27b63d74a497",
+      "fields": {
+        "name": "Уттхита Хаста Падангуштхасана II",
+        "information_description": "Опора на одну ногу. Вторая нога отведена в сторону, свободная рука вытянута в противоположную сторону."
+      }
+    },
+    {
+      "file": "0232",
+      "import_key": "spinal-five-v1:s1-r3-2-c04",
+      "old_name": "Наклон корпуса стоя под прямым углом (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "a1e1e28475df6f4ff2104fcf536f37a16e396721b7e105eb26f432343c829490",
+      "png_sha256": "67daf19ff73128b4a1f3de133fdf953628dd431f457a415a1e96024523c58fa6",
+      "source_sha256": "da47c5250fbd1b9a4ff45652998ad2d5d422cf203421475522eb8afa52181ad1",
+      "fields": {
+        "name": "Наклон стоя до горизонтали с вытянутыми руками",
+        "information_description": "Стопы на полу, ноги вертикальны, корпус и вытянутые руки расположены горизонтально.",
+        "aliases": [
+          "Ардха Уттанасана с руками вперёд"
+        ]
+      }
+    },
+    {
+      "file": "0233",
+      "import_key": "spinal-five-v1:s1-r4-1-c01",
+      "old_name": "Уткатасана с руками вперёд",
+      "old_revision": 1,
+      "old_sha256": "25131e55c2d0c1e1eeb6501a15b152addb81a169f65f90fafe817a6199a3a0fa",
+      "png_sha256": "244abada4c65b6e094db8e421465020c7e4dc6a41f2f63ce76b89b0c172df646",
+      "source_sha256": "1158f3b2d106636d71cb948d87fbcd89dda463e0210e9e36f200e45afe59523c",
+      "fields": {
+        "name": "Уткатасана с руками вперёд"
+      }
+    },
+    {
+      "file": "0234",
+      "import_key": "spinal-five-v1:s1-r4-1-c03",
+      "old_name": "Отклонение назад с опорой на одно колено (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "14d4fa07979b1bfc301f5108dcbf92f1a5a3a41f9770defa97cc6e62a6f94d8c",
+      "png_sha256": "6d91dc437ea14c0541ce073d7b9a93c714774f312764f1755a826374af7ded50",
+      "source_sha256": "cf4c7a5f9ae98d2c6b64ec819ae69994839c66003d1998372bef2ea27f0146c8",
+      "fields": {
+        "name": "Отклонение назад с опорой на одно колено",
+        "information_description": "Вариант с одной видимой опорной голенью и вытянутыми вперёд руками."
+      }
+    },
+    {
+      "file": "0235",
+      "import_key": "spinal-five-v1:s1-r4-1-c04",
+      "old_name": "Наклон корпуса вперёд с руками за спиной (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "2068907bef6d80a3d4c61a58279bd2122769db5d52b210b70516710d19722859",
+      "png_sha256": "39af3ede4d01d52592f6fb6a3d78597cfe2592a561831abb3f85627283f99fe5",
+      "source_sha256": "b8b2917120e2980311a8bb4da52b7c359b204d35ca365eb2bbb85eb566672a20",
+      "fields": {
+        "name": "Наклон корпуса вперёд с руками за спиной"
+      }
+    },
+    {
+      "file": "0236",
+      "import_key": "spinal-five-v1:s1-r4-2-c01",
+      "old_name": "Ширшасана у стены с согнутой ногой",
+      "old_revision": 1,
+      "old_sha256": "ec59d63872d8091a8c9377ed1b01a8bc24e81d5b141f9fe7018df91e6710e9f7",
+      "png_sha256": "9f6ab3e098e4fa20af11f9bf831bbf126fc159ce678ef99c9146807812b916c1",
+      "source_sha256": "a9b079533d2fb09013c0c6c063ab3ff10fa53cf4526054c3cc599158321b966a",
+      "fields": {
+        "name": "Ширшасана у стены с согнутой ногой"
+      }
+    },
+    {
+      "file": "0237",
+      "import_key": "spinal-five-v1:s1-r4-2-c02",
+      "old_name": "Стойка у стены с опорой на руки (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "4e2dc1e32ab2517122e3c427e97d2e7b19e350dd71d0016661cd4a9d04d32605",
+      "png_sha256": "296c3d8c4a52bdada7aeeb324e93135be69db568d85b1fb4d3f139e44144a2ac",
+      "source_sha256": "440a920274aa6deec54c964e9341c0a65ea4344740e78b6bd069f816a0da8953",
+      "fields": {
+        "name": "Перевёрнутая опора на руки со стопой у стены"
+      }
+    },
+    {
+      "file": "0238",
+      "import_key": "spinal-five-v1:s1-r5-1-c02",
+      "old_name": "Халасана с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "4deb384cd98be197dc118c8ad0b6292df442c22437c2e5fa45d63dd4999fa85e",
+      "png_sha256": "b78a35bb71a8c48f41d3f294384e87bcd81d2629c47eb2ab268eb96faa1e4953",
+      "source_sha256": "a05263eeed686160111178216f14fc44b400df9b4884d94c49484a3f9e11bee4",
+      "fields": {
+        "name": "Халасана со стопами на полу",
+        "information_description": "Стопы опущены за голову, линия ног в исходнике вытянута."
+      }
+    },
+    {
+      "file": "0239",
+      "import_key": "spinal-five-v1:s1-r5-1-c03",
+      "old_name": "Сарвангасана",
+      "old_revision": 1,
+      "old_sha256": "adedc47d8ce478e5ffe8092e1f48abaded2e187b72678792c78aa09aadc1a841",
+      "png_sha256": "3c2225754bd875a351ca64fb4e12d13fa00809d779e442e24e59981cd8bdfcb6",
+      "source_sha256": "2a5f487b6aaaf9f06c7f916bd5bcbda8295f4150ec6f14a6a65e8bd95b43c9d2",
+      "fields": {
+        "name": "Сарвангасана"
+      }
+    },
+    {
+      "file": "0240",
+      "import_key": "spinal-five-v1:s1-r5-1-c04",
+      "old_name": "Халасана",
+      "old_revision": 1,
+      "old_sha256": "0b05bf94142a36a138955c2d044ea44082cd70bc55dc160eb374fe5d56beab2d",
+      "png_sha256": "e76b43fca3609434539e54dc3bc2b86b0cbfcc4f6774b1e4e9f44342560594de",
+      "source_sha256": "f70add88aeca24fd2031a09401f91b74be81cb49595a45b3167fd57b0e5cf162",
+      "fields": {
+        "name": "Халасана"
+      }
+    },
+    {
+      "file": "0241",
+      "import_key": "spinal-five-v1:s1-r5-1-c06",
+      "old_name": "Шавасана",
+      "old_revision": 1,
+      "old_sha256": "556147cbb6831ec19a21eac956023698c99b907a9642b6857003501a463c57ce",
+      "png_sha256": "6d2c38fd9174fd74b530964bb5389ccecac4c9d92bfb05b3132229576457718d",
+      "source_sha256": "80dcdcc4f96112a55a40231d90d84a68f03e46d52513fa32a4c0ed045c2cbc70",
+      "fields": {
+        "name": "Шавасана"
+      }
+    },
+    {
+      "file": "0242",
+      "import_key": "spinal-five-v1:s2-r1-2-c06",
+      "old_name": "Подтягивание колена лёжа с вытянутой второй ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "449203022b9e6771a736cb7d6e90fdef0e51e93c2a37fc6dd65e5ee04c894fdb",
+      "png_sha256": "232dbd3a68c2687c0d0db979518da0dc9dc6c2d1d4580970c82a1354f713c6fd",
+      "source_sha256": "0029e760f2ca0662dfb0bf0f40ce324c70d38b036149cd847ed60056a41972de",
+      "fields": {
+        "name": "Подтягивание колена лёжа с вытянутой второй ногой",
+        "information_description": "Одно колено согнуто, другая нога остаётся вытянутой."
+      }
+    },
+    {
+      "file": "0243",
+      "import_key": "spinal-five-v1:s2-r1-3-c04",
+      "old_name": "Наклон корпуса вперёд с вытянутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "f93cb984124d7f13f39bf2bbe3f3d9ab2400ca800ccc9067d9b793458cf130cb",
+      "png_sha256": "2870389e75105d32b4d7905ca4d6aeb2b05b7242579b884ba6acf65363cc72d7",
+      "source_sha256": "5973868c258f4b8c351ff6079631e4bd0e2a4ab42867e10eab4d7fccc34aa963",
+      "fields": {
+        "name": "Наклон к вытянутой ноге с опорой на вторую"
+      }
+    },
+    {
+      "file": "0244",
+      "import_key": "spinal-five-v1:s2-r1-3-c06",
+      "old_name": "Обратный стол с дополнительной опорой стоп (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "ca634ed0e5dbbc961115748f29b709727b82d4f3e849913d0593aafe99c0c1b4",
+      "png_sha256": "96d3bc0549abc97260a7f10f4b3a52bb8f05552d6ba16169f0327afc0c337a90",
+      "source_sha256": "b02bbff71548fb850deda6169398afcda06a4abf9386a4343c43c6a574f14607",
+      "fields": {
+        "name": "Обратный стол со стопами на блоке"
+      }
+    },
+    {
+      "file": "0245",
+      "import_key": "spinal-five-v1:s2-r1-3-c07",
+      "old_name": "Пурвоттанасана с опорой стоп (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "609b78e225c03d430561fb936ed5033c64d995df2711a6545cfcbef4421bec78",
+      "png_sha256": "a92bea74a9d9940394e048cdd27041cf0c38a23cba8538f431b3d1d9c3ed9624",
+      "source_sha256": "ea20ba241918e6454c1bfe3a0db246c9a5e20c912789978ccea0c7b6155e3abb",
+      "fields": {
+        "name": "Пурвоттанасана с опорой стоп на блок",
+        "information_description": "Перевёрнутая опора на руки; у стоп в оригинале отмечена опора."
+      }
+    },
+    {
+      "file": "0246",
+      "import_key": "spinal-five-v1:s2-r1-3-c08",
+      "old_name": "Положение на четвереньках с опорой коленей (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "8c930533552583ec7fcdcc045313823f4416b327bc4403f235956596535c9095",
+      "png_sha256": "1221c62dfa45d3f39e71b64312497011880a42676ac309339b1917845eff8afd",
+      "source_sha256": "9afed142428cf56ebbcedc0677f362e91038ba92e41ee6bcb95edbd233d5e1c4",
+      "fields": {
+        "name": "На четвереньках с округлённой спиной",
+        "information_description": "Опора на ладони и колени. Спина округлена, стопы остаются низко."
+      }
+    },
+    {
+      "file": "0247",
+      "import_key": "spinal-five-v1:s2-r1-4-c01",
+      "old_name": "Положение на четвереньках с опорой ладоней (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "9e4620683fccb3f66056be8f9866c11f1b23800b9f3cf239d03818bad5716b93",
+      "png_sha256": "e6d05685075195b3e6383734508a21131dc54a7dfb89c53622a59ae23a75a03c",
+      "source_sha256": "ea81a375acfb67e3d4ded4b7c39758785385ae00ad79a3038158ede5b4b9bf29",
+      "fields": {
+        "name": "На четвереньках с блоком под ладонями",
+        "information_description": "Зелёная отметка располагается у опорной руки; в перерисовке под ладонью показан блок."
+      }
+    },
+    {
+      "file": "0248",
+      "import_key": "spinal-five-v1:s2-r1-4-c03",
+      "old_name": "Адхо Мукха Шванасана с блоком под головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "dc2feb0dfa1d87f0527bfc3caa746753f41e0d14f59225acdc5ec6efa17307e6",
+      "png_sha256": "595b7258b57e41204109fff0614d76e63eb58b3a84c7507abe64c882a20b64cc",
+      "source_sha256": "24621c6e5d6553acf02ad62258e9b95384275e694a1fdd8dbb205063627aef40",
+      "fields": {
+        "name": "Дельфин с опорой головы на блок",
+        "information_description": "Таз поднят, стопы и предплечья на полу, голова опирается на блок."
+      }
+    },
+    {
+      "file": "0249",
+      "import_key": "spinal-five-v1:s2-r1-4-c09",
+      "old_name": "Низкий прогиб с опорой на согнутые руки (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "83557d42fab3c4c043e881d4195ec6336ba50f6609054f393ca491c56bfe8da7",
+      "png_sha256": "803a968121974fbfc39f728d25c7d4a408bd2f1afef7ff902db7597951c4a768",
+      "source_sha256": "ae0c15d68545072f3938927d113dcbb7d8070b637b768fa50de9573d2c227c17",
+      "fields": {
+        "name": "Низкая кобра на согнутых руках"
+      }
+    },
+    {
+      "file": "0250",
+      "import_key": "spinal-five-v1:s2-r2-1-c01",
+      "old_name": "Адхо Мукха Шванасана",
+      "old_revision": 1,
+      "old_sha256": "3115aeae4435ecaf2ade20b6135ed323dbe449ddb799e4ae5e104199afc30492",
+      "png_sha256": "b8bad268a0093c85cd2781239d69746ef453272c01f129904fcb17d05df095be",
+      "source_sha256": "e3971e191ba6b020d1301b41b8c57e1a2e6ced4661f52adb7282f08c17fe11fe",
+      "fields": {
+        "name": "Адхо Мукха Шванасана"
+      }
+    },
+    {
+      "file": "0251",
+      "import_key": "spinal-five-v1:s2-r2-1-c05",
+      "old_name": "Прогиб лёжа с согнутой ногой и рукой вверх (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "ddf69b16acfdf27855690960364325c687e16f1343b9149c94ce59033318f9b1",
+      "png_sha256": "89fec43a734142f74e210bd60d82ab054bc0dea3b0c943a6c4657e01f1fe4aa5",
+      "source_sha256": "08a1bb9d7a9a31ade2a0d685cee1221757f34bb90db4e4586d7c08aab3ee04a3",
+      "fields": {
+        "name": "Прогиб лёжа на животе с согнутой ногой и рукой вверх"
+      }
+    },
+    {
+      "file": "0252",
+      "import_key": "spinal-five-v1:s2-r2-2-c03",
+      "old_name": "Адхо Мукха Шванасана с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "6acf965b92f005c29671bb7baa64ea5f96313f83c95bf378159ba092f6742cac",
+      "png_sha256": "43013157a8697a938b02c0c7eac6f1de7ea0af3e9c8396522f3b4f455cb87eec",
+      "source_sha256": "d504af8fd30c33333760b8ebdfad81ab868f3fbcdbc922f072533a0daccb523b",
+      "fields": {
+        "name": "Адхо Мукха Шванасана с поднятой ногой"
+      }
+    },
+    {
+      "file": "0253",
+      "import_key": "spinal-five-v1:s2-r2-2-c06",
+      "old_name": "Планка с дополнительной опорой стоп (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "f2a087c6ec12419b92c98addc25640df49ad1bba2b335a3ddcf892dba817fb5a",
+      "png_sha256": "1dfe879f1e6b4a34d85a3af68bcb6f82d11c450ce36ed3b581ccc297d20716e6",
+      "source_sha256": "2409de738ab1c4693771c36ccfd43d9cbf20eef2e3d488643d01e29259a3ec70",
+      "fields": {
+        "name": "Планка со стопами на блоке",
+        "information_description": "Тело в прямой диагонали, под стопами обозначена невысокая опора."
+      }
+    },
+    {
+      "file": "0254",
+      "import_key": "spinal-five-v1:s2-r2-3-c01",
+      "old_name": "Уттанасана с руками на полу (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "f6c7f1199de82271c218a6406f9469af62eaabe14674dd15500745138b9c3e79",
+      "png_sha256": "04d8cf71faa0ac66c9bebcc1691d7298f302de82487533ec581d812bfcc9658d",
+      "source_sha256": "2674d10446c3d9049811e309944a035dea5c632102c051fa32d8cd5d47c49851",
+      "fields": {
+        "name": "Уттанасана с опорой на предплечья",
+        "information_description": "Опора с согнутыми руками и низкое положение головы различимы на оригинале."
+      }
+    },
+    {
+      "file": "0255",
+      "import_key": "spinal-five-v1:s2-r2-3-c03",
+      "old_name": "Уттанасана с опорой головы на блок (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "62fb46fbdef3cd56f97c26ce3a9c3c17e49ab18daad81f1460be568a97b4fbf8",
+      "png_sha256": "78b08545ee695ad514cb2fd49c2196e2ce10c234b1740aac7c2a093940cfd1bc",
+      "source_sha256": "8dd9e7907d0d80c928ae9e6fbeda1b9e1d5575e5126b91965f0b196b86fad5a7",
+      "fields": {
+        "name": "Уттанасана с опорой головы на блок",
+        "information_description": "Голова у блока, ноги почти прямые, руки направлены к полу."
+      }
+    },
+    {
+      "file": "0256",
+      "import_key": "spinal-five-v1:s2-r2-3-c04",
+      "old_name": "Наклон стоя с согнутыми коленями и блоком (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "533ed9a18f27cbdb608d8d40b351420bece2a68d7a818a980329b105d90ca9d0",
+      "png_sha256": "88a3b3d84c3541ad43e1ccd675c0cac41ba24f61fe3806586bc2094f37bb87fb",
+      "source_sha256": "f18c3814669cbd00b920afe47dc5dbbdeb64ddc73853f02b4ae474e08810677a",
+      "fields": {
+        "name": "Наклон стоя с согнутыми коленями и опорой головы на блок",
+        "information_description": "Колени согнуты. Голова опирается на блок, стопы и ладонь на полу."
+      }
+    },
+    {
+      "file": "0257",
+      "import_key": "spinal-five-v1:s2-r2-3-c05",
+      "old_name": "Наклон стоя спиной к стене (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "8d7419a1f247339fda2c1e0c6c740253dcc0b3759269351d782d32d4895f60e6",
+      "png_sha256": "57f253150db8fa68c45c0021b390f37c41f4c2991ae840b2ed4240613d04d482",
+      "source_sha256": "f1ced7190be2554632b7cdabaa220df7ab6e4d11fecb0b1ca555480aff8ef948",
+      "fields": {
+        "name": "Наклон стоя спиной к стене",
+        "information_description": "На оригинале стена находится сзади, руки направлены к полу."
+      }
+    },
+    {
+      "file": "0258",
+      "import_key": "spinal-five-v1:s2-r3-1-c03",
+      "old_name": "Стоя с руками за головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "02f7b2db2586d369327e366f764955a2616bc6b1150dc63076d6f9f10e9a1bac",
+      "png_sha256": "e5c6c45d40f855f7697616a598b18067e8f14b62470b6e67e2b4045919d4cb31",
+      "source_sha256": "ad232a640cc7f850eb1d5dd9a58aa73e2c93fd554836d51f47e8b70fe1cdaa91",
+      "fields": {
+        "name": "Баланс стоя с согнутой ногой и руками за головой"
+      }
+    },
+    {
+      "file": "0259",
+      "import_key": "spinal-five-v1:s2-r3-1-c05",
+      "old_name": "Присед на одной ноге с наклоном корпуса (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "c8c2ec1a128ecb8d87e3a2555e6fda2e297a4922dc5ac4dee62bc58ec10cc4a2",
+      "png_sha256": "456dc22f856e035ebc93f33c40a228ca9dc8bdc5573f698cd7251e6981e52a85",
+      "source_sha256": "4edaa76140c9d56d8e8e7af5a0e8251b45dfdbf64f5f5ef6fc5f81dfba815233",
+      "fields": {
+        "name": "Присед на одной ноге с наклоном корпуса",
+        "information_description": "Корпус наклонён, изображение сохраняет сгиб опорного колена и отдельный контур свободной ноги."
+      }
+    },
+    {
+      "file": "0260",
+      "import_key": "spinal-five-v1:s2-r3-1-c06",
+      "old_name": "Равновесие с одной вытянутой ногой и наклоном корпуса (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "2f2c5d83e11c85431421770718375f745fd15ee6324fc77da31ee426677b4950",
+      "png_sha256": "8d66027c02c8126fde70b74471384d7bebf0efca82ddf35f5ecf3c7224bd2cb1",
+      "source_sha256": "a70e2b347206683684e6f548b4f76e66ae56f254262b5649dc53e93ee5400cf5",
+      "fields": {
+        "name": "Равновесие с захватом вытянутой стопы"
+      }
+    },
+    {
+      "file": "0261",
+      "import_key": "spinal-five-v1:s2-r4-1-c04",
+      "old_name": "Отклонение корпуса назад с опорой рукой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "a9e2dd7fe98311c1348573d75ae9e831a807fdeac598ef67ef9cd61848d802cb",
+      "png_sha256": "604055c4fd4feabc435bd2eb529049a33f77a769a09158ca2d410d7784f1502c",
+      "source_sha256": "e3287f0d231c4339eca456fb1df002b02c8f06280a8429d2ebe743db11258163",
+      "fields": {
+        "name": "Отклонение назад на коленях с опорной рукой"
+      }
+    },
+    {
+      "file": "0262",
+      "import_key": "spinal-five-v1:s2-r4-2-c01",
+      "old_name": "Ардха Пинча Ширшасана",
+      "old_revision": 1,
+      "old_sha256": "62cd10082d3bf6230b8913fea314af435328ef946d24902492fe7699a5b68b9a",
+      "png_sha256": "be35adfdabc389523372cb6b1885b886f36088e9067b270b0252bd34a12a0022",
+      "source_sha256": "d10fb60af566f5b9b31d6a2051418a6da7b6355dd1a1cbe3d5d83ef2efbf510e",
+      "fields": {
+        "name": "Ардха Пинча Ширшасана",
+        "information_description": "Таз поднят. Предплечья и стопы на полу, голова опущена над полом."
+      }
+    },
+    {
+      "file": "0263",
+      "import_key": "spinal-five-v1:s2-r4-2-c03",
+      "old_name": "Ширшасана",
+      "old_revision": 1,
+      "old_sha256": "a105e60304122c7d362c1ec65ba34c21a9b0e956ba8af9f3f6b48d990c652ffa",
+      "png_sha256": "a5959bd90150ba03912bc0a7a37bc5d9a5e7903b5d99cae8c24e298c8e66f73a",
+      "source_sha256": "9895d2c9e7fe89d8ec06d47d19f083b3b051057af42d9c896e74d7accf2c5f8a",
+      "fields": {
+        "name": "Ширшасана"
+      }
+    },
+    {
+      "file": "0264",
+      "import_key": "spinal-five-v1:s2-r4-2-c04",
+      "old_name": "Пинча Маюрасана",
+      "old_revision": 1,
+      "old_sha256": "f570ae87e388a19986c8152e122e0cdd32fbed1be4585a7c4ba0cb0a0c1ba384",
+      "png_sha256": "2cbff19bb02eede965be0e2dc233a4023946c5e43b5f19afe1fc97bafddf317f",
+      "source_sha256": "c7f026c9615e473b74a854fea4e1058133c18fa2045b0b146bd40ff2e1678712",
+      "fields": {
+        "name": "Пинча Маюрасана"
+      }
+    },
+    {
+      "file": "0265",
+      "import_key": "spinal-five-v1:s2-r5-1-c02",
+      "old_name": "Скручивание лёжа с одной согнутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "880f2b87bc81e32e3bda1280c788eab5a196825a4fcbc48d8c04ddd81416277b",
+      "png_sha256": "e5d36c3033cce778440148b18416031f24038d6f69abada8f3a566a7feeeeec2",
+      "source_sha256": "d43bff268625b8a935e53b73a4fb32f9ba8bac44e6f33ada3a1c2158d1855861",
+      "fields": {
+        "name": "Скручивание лёжа с одной согнутой ногой"
+      }
+    },
+    {
+      "file": "0266",
+      "import_key": "spinal-five-v1:s2-r5-1-c03",
+      "old_name": "Лёжа на спине с согнутыми ногами и поднятой рукой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "c3ea6791ce434578e87c14b3ea531599bdef10b45f5411bdfd6814b69ec70972",
+      "png_sha256": "d4a30a1f81876cf1820f1fee68d478d44785cc9b1bc2579032d998f2ee276adf",
+      "source_sha256": "a5420a13d9bae6df3b31f2b1a8099af7ffe99dc1b97c4295306ab52a4df3f281",
+      "fields": {
+        "name": "Лёжа на спине с согнутыми коленями и поднятой рукой"
+      }
+    },
+    {
+      "file": "0267",
+      "import_key": "spinal-five-v1:s2-r5-1-c04",
+      "old_name": "Ноги вверх лёжа (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "66476f1dfdd14bf7e0c1734ef3f525d353b5ce32df5d59439571ea165809019b",
+      "png_sha256": "c1f7765b767ebbe0704d5ea0d2ad559821e83ad606d756155eb553ab51877425",
+      "source_sha256": "5711bee82285bb933d58e88ce68a42ff8f1955511514da81eb21a5c37c821fd2",
+      "fields": {
+        "name": "Подъём прямых ног лёжа на спине",
+        "information_description": "Спина на полу, прямые ноги направлены вертикально вверх."
+      }
+    },
+    {
+      "file": "0268",
+      "import_key": "spinal-five-v1:s2-r5-2-c01",
+      "old_name": "Сукхасана с руками перед грудью",
+      "old_revision": 1,
+      "old_sha256": "5febd81db4ccc9d06b40dfe33b3700e4ddc4513a305ba8beb7891cefe96694b0",
+      "png_sha256": "9113876d154db56a358909284b4511c76c5707f745086dc41b27c2cf0e734038",
+      "source_sha256": "783f98172c629b3c86225f9ffd0fffe54dfc4d68626840ea75ae5c2d614019cf",
+      "fields": {
+        "name": "Сукхасана с руками перед грудью"
+      }
+    },
+    {
+      "file": "0269",
+      "import_key": "spinal-five-v1:s3-r1-1-c02",
+      "old_name": "Боковой наклон сидя",
+      "old_revision": 1,
+      "old_sha256": "25e0357889645449c69de6dba934a6bb76673f63a2c0e7e6149fa096a48b8777",
+      "png_sha256": "de26b34e872036df1fc6de04cb87849deb27b947d266dcc0c1238cd86c43ffbd",
+      "source_sha256": "d3705c950378d1ae307cc3a5858b4b1f547d64211de0b81861d8431fb092ed7e",
+      "fields": {
+        "name": "Боковой наклон сидя"
+      }
+    },
+    {
+      "file": "0270",
+      "import_key": "spinal-five-v1:s3-r1-2-c03",
+      "old_name": "Ардха Навасана с поднятой ногой и рукой",
+      "old_revision": 1,
+      "old_sha256": "1172899d8da31a2035ef772512b522bd1e2949c20382f829239b563d66ef53c4",
+      "png_sha256": "7817947526259d0469ae0270b7f3385480b9a44e3a6d871a12af48f5c2373830",
+      "source_sha256": "9ef279ce0f0828d15f27d0e9d53e8f787ded3cc41003d9751eb9ec47f6b3c4fe",
+      "fields": {
+        "name": "Ардха Навасана с поднятой ногой и рукой"
+      }
+    },
+    {
+      "file": "0271",
+      "import_key": "spinal-five-v1:s3-r1-2-c05",
+      "old_name": "Лёжа на спине с ногами на полу (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "67c47e6cafb06d71624380bcbceca3687799246a06b098d0b9c40446e178b56f",
+      "png_sha256": "844ba473fcb926b50237a3b31e6c8e7a4557ef97ec4d3c5fac5027e197b5024b",
+      "source_sha256": "1769deee35b867b853f66b4b7491b2cfb30d5f543af1231d799d997b51bb7bc2",
+      "fields": {
+        "name": "Лёжа на спине с согнутыми коленями",
+        "information_description": "Корпус лежит на спине, ноги согнуты; стопы показаны в разных положениях."
+      }
+    },
+    {
+      "file": "0272",
+      "import_key": "spinal-five-v1:s3-r1-2-c08",
+      "old_name": "Ноги у стены лёжа",
+      "old_revision": 1,
+      "old_sha256": "c2ed90d0ec27575e791976d0096ed531f16527c374cfeefc8326e0cf37544b7f",
+      "png_sha256": "c8806940fe0b96086c872557c7e6cd75f3ba6ee52eb62e571aaf689ba5468fb3",
+      "source_sha256": "00cbd5d0e65847896705fd440dd04b7b481905125edd34652cad38a2a25bd8e0",
+      "fields": {
+        "name": "Ноги у стены лёжа"
+      }
+    },
+    {
+      "file": "0273",
+      "import_key": "spinal-five-v1:s3-r1-2-c09",
+      "old_name": "Сгибание ног у стены лёжа",
+      "old_revision": 1,
+      "old_sha256": "79ce2995c480cc7f9aca08bf558ab9a91357b00da987d81a67db9903e620efd6",
+      "png_sha256": "cd970bbbf812a7818232626f43515e2d760284ecf77e082d515d1b0535e9e1f4",
+      "source_sha256": "039690d28117967a377ba9a93a3f5c64d671d395ef86247629330ad1d7bcb918",
+      "fields": {
+        "name": "Сгибание ног у стены лёжа"
+      }
+    },
+    {
+      "file": "0274",
+      "import_key": "spinal-five-v1:s3-r1-3-c05",
+      "old_name": "Подъём руки в положении стола (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "cce696d4791a7d1e4ddc9bf39ca7bd125e87b1b8c7fb68fe4d30aad63de74666",
+      "png_sha256": "7f6a19cb5edbf511fd54df9cc633b1b521ad8eb5655c67b3262545b91eaaf513",
+      "source_sha256": "82b3fc087c5576aba0f6081e1f4da182a627f6cc73b9ab6a8a699349be964873",
+      "fields": {
+        "name": "Подъём руки в обратном столе"
+      }
+    },
+    {
+      "file": "0275",
+      "import_key": "spinal-five-v1:s3-r1-3-c06",
+      "old_name": "Баласана",
+      "old_revision": 1,
+      "old_sha256": "878cbd3d1d5304874c80a2880ab97d65c881ead8f88594fe8bb31326066d2efd",
+      "png_sha256": "53fd9e1916d7800d6641bba5d917fdcf0060c101b8a78ae4c5a94a6dd0024c4e",
+      "source_sha256": "672f82dce66fcaa3cba2aecf5df576d6b2b9409b1fb12c4c1f5039ad1db55ca7",
+      "fields": {
+        "name": "Баласана"
+      }
+    },
+    {
+      "file": "0276",
+      "import_key": "spinal-five-v1:s3-r1-4-c04",
+      "old_name": "Волнообразное вытяжение в упоре с опущенной головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "2b5b04ca89176f6bd7b13380c4c69fa7f9e68b172da61e76efda53cce6cc8f76",
+      "png_sha256": "71c84a149ea35490c14f5e9e6b1be1c3a194d25340ad6121d803f77c348a3195",
+      "source_sha256": "5ea8e3810660e85ee79d3ff6950f85e91f8c0ed73e425e8ac73ac1f724d86c22",
+      "fields": {
+        "name": "Упор с округлённой спиной и опущенной головой"
+      }
+    },
+    {
+      "file": "0277",
+      "import_key": "spinal-five-v1:s3-r1-4-c05",
+      "old_name": "Прогиб в упоре с вытянутой ногой",
+      "old_revision": 1,
+      "old_sha256": "dfc1289991a6f82890c64949d6a079c09173eec83d312ebe9342a2eb0a79da27",
+      "png_sha256": "d720a1b19d56fdea44d3e71ed8563344a67c7d275747af29e6a555d7bb527b23",
+      "source_sha256": "85cd27392d693f9230ef7a5fac9f61c1d1e4b1f43725d8e1ae26d9d48b9d1680",
+      "fields": {
+        "name": "Прогиб в упоре с вытянутой ногой"
+      }
+    },
+    {
+      "file": "0278",
+      "import_key": "spinal-five-v1:s3-r2-2-c05",
+      "old_name": "Упор на одну руку с вытянутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "73cbc51e3c50596f586f7f8e2fce5f6446b407fe046c3400e0cfc94f257120c8",
+      "png_sha256": "693e16ba6f55714bf8c058e3d252ee166d793ce171cef640e0a14b8bbf2e37eb",
+      "source_sha256": "902fcdb60831be0884650d33cafe76757a049f12bf0d4f7368c6027ec64ff723",
+      "fields": {
+        "name": "Упор на одну руку с вытянутой ногой"
+      }
+    },
+    {
+      "file": "0279",
+      "import_key": "spinal-five-v1:s3-r2-3-c01",
+      "old_name": "Уттанасана с захватом голеней",
+      "old_revision": 1,
+      "old_sha256": "f0e52d9148b5f469144ee3812ca78fbe5694ed5f09124f4e9224df0340253614",
+      "png_sha256": "d61945e747c38cf46b8d6bbbb47e426ec22fc42dac3ce19a69a9729d6ba86654",
+      "source_sha256": "e63e4c0659eb94cf794f746b2d0895fd8beb4a97d56589c56ea7235ab0cf164a",
+      "fields": {
+        "name": "Уттанасана с захватом голеней"
+      }
+    },
+    {
+      "file": "0280",
+      "import_key": "spinal-five-v1:s3-r2-3-c02",
+      "old_name": "Перевёрнутая опора у стены с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "4821489025ab8fe639cafdba40f3501bae81afbde6c7d7eb7e0608baae8563e6",
+      "png_sha256": "a665d5886cd81e0a297c95dbf1fc73f08c3baca63061daf1515bed3017d15e71",
+      "source_sha256": "1830c3fcf55ab77a807db7546e076dffae800966ce36a813925210aff5c903d8",
+      "fields": {
+        "name": "Перевёрнутая опора на предплечьях со стопами у стены"
+      }
+    },
+    {
+      "file": "0281",
+      "import_key": "spinal-five-v1:s3-r3-1-c02",
+      "old_name": "Врикшасана",
+      "old_revision": 1,
+      "old_sha256": "18a1c86a8ec563af10dac41721a93bbee3e6a0c61dfeb2ca3bd97e7e53597039",
+      "png_sha256": "b805199d69464c48ec670203ded460d20dff00ba08f453c2b64f7c29c5e38b27",
+      "source_sha256": "ee8ea76ff9b558c6b7dead9562fd6c9b73333adafe9c401a0e39859c63baf48a",
+      "fields": {
+        "name": "Врикшасана"
+      }
+    },
+    {
+      "file": "0282",
+      "import_key": "spinal-five-v1:s3-r3-1-c05",
+      "old_name": "Равновесие стоя с переплетёнными ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "6b6895975a534aac1beb94a893ebccd26cae852c5b6651e1005e83aa8974c341",
+      "png_sha256": "ad7113616b71392d0a9d1173670f908d09bafe271a82785dc0709670afce4585",
+      "source_sha256": "fe3c53c1a5880f45ab9cee43fb58ee9cf068253c9d338b5ea188d60795885a5e",
+      "fields": {
+        "name": "Баланс стоя с перекрёстом ног и захватом"
+      }
+    },
+    {
+      "file": "0283",
+      "import_key": "spinal-five-v1:s3-r3-1-c06",
+      "old_name": "Присед с переплетёнными ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "b6364afbb284142b71d8c23e5c07dd87d55ac3df161b3e3b73c0276f44b4ba9a",
+      "png_sha256": "552fd1b9d43d4d083f423ca0467fc2b65df6819f3a2aab21d63f795842f3a7dd",
+      "source_sha256": "5559154392e889bfc8586943c84f993c2bdf5565554a38b99f4ce76e53d45108",
+      "fields": {
+        "name": "Присед с переплетёнными ногами"
+      }
+    },
+    {
+      "file": "0284",
+      "import_key": "spinal-five-v1:s3-r4-1-c08",
+      "old_name": "Ширшасана с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "47505dc78e16eb7e9c337ced2d2ec4b5332450e2670b77361e9bd1efa068701a",
+      "png_sha256": "72d74347a0ed23b796be101608dd6c5563800d2f8f4aef82ef718de97064e6b7",
+      "source_sha256": "7c7808daee7a2d51d507695db7bfd6194915ec81d17869068324323dc4da6788",
+      "fields": {
+        "name": "Перевёрнутая опора с согнутыми и разведёнными ногами"
+      }
+    },
+    {
+      "file": "0285",
+      "import_key": "spinal-five-v1:s3-r4-2-c02",
+      "old_name": "Перевёрнутая опора у стены с опущенной ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "f316953e5a1fc1d8516c2920035caff8db28098363c2ed83284ef43f62f0c8e6",
+      "png_sha256": "4e1f1c60f94dc9759b36bee093b943aeec98843e888b7695eb235a7404d3ba41",
+      "source_sha256": "c6731ccd4a9523ba809f53fd841fdcbce5e4ef9804d12f0685d492c3ee3d090b",
+      "fields": {
+        "name": "Перевёрнутая опора у стены с одной ногой вниз"
+      }
+    },
+    {
+      "file": "0286",
+      "import_key": "spinal-five-v1:s3-r5-1-c07",
+      "old_name": "Скручивание лёжа с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "af9ba68554a6a69b50620d98e437d871b7857c59097973657fc4a02f0960ddfb",
+      "png_sha256": "963dea15bce13ac9c287468a2d5d6f27646a7357fb96d2639435e7ec595ee1d2",
+      "source_sha256": "97c8db67ff795bbb063d6276ba4c9d1b752fac13508b1ac08d1642d8ddff9f0a",
+      "fields": {
+        "name": "Скручивание лёжа с согнутыми коленями"
+      }
+    },
+    {
+      "file": "0287",
+      "import_key": "spinal-five-v1:s4-r1-1-c01",
+      "old_name": "Сукхасана",
+      "old_revision": 1,
+      "old_sha256": "7057383afbd56cd54d40e407f8b1354c3d6568f35a01fa7e35f003f338dd8fdc",
+      "png_sha256": "a198059896bdf05524c1d59e4e4135e5a04abec75469ae3449ebbf489f932389",
+      "source_sha256": "b00942536844d15e97bf7ca4b8d31b4ad9b801748bbf56aae760e364758c3987",
+      "fields": {
+        "name": "Сукхасана"
+      }
+    },
+    {
+      "file": "0288",
+      "import_key": "spinal-five-v1:s4-r1-2-c01",
+      "old_name": "Равновесие сидя с коленями у груди (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "faca26af96417b0a615f3b67e39487862334053d54d4c4b9b9314c4d094387ff",
+      "png_sha256": "914c0a3dc2fa724bc4c4bebcc3c314c7d764919da73550ddf718c529db052935",
+      "source_sha256": "d266eab13290f9537c436a577149e7c270a6b9c9787f48e1f46908f7822cf2af",
+      "fields": {
+        "name": "Равновесие сидя с коленями у груди",
+        "information_description": "Корпус вертикален, ноги согнуты и подняты близко к корпусу."
+      }
+    },
+    {
+      "file": "0289",
+      "import_key": "spinal-five-v1:s4-r1-2-c06",
+      "old_name": "Равновесие сидя с одной поднятой ногой и блоком (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "539164bb58e635ad714d8277262650194a84c7742e5f081c8c70d4db7d2abdd3",
+      "png_sha256": "cc8107a48621fbdc4ce7079e78301302ffc7d72a0cff7c7f242c621e6c1ad256",
+      "source_sha256": "7ec6b2b54d281adfd5a3a5987829d40964416da44777c0a5eb4ba8943a2149ff",
+      "fields": {
+        "name": "Равновесие сидя с блоком на поднятой стопе"
+      }
+    },
+    {
+      "file": "0290",
+      "import_key": "spinal-five-v1:s4-r1-2-c07",
+      "old_name": "Навасана с блоком на стопе",
+      "old_revision": 1,
+      "old_sha256": "72a4ff72480809267869cf03443a14b42ce32e97fe12f11422628e9fdc3c0a3c",
+      "png_sha256": "dc11dbafd05b38c963d5e06906b3d57eda3e1a273b55b53cb9b13a9eac92cae1",
+      "source_sha256": "10bc85c870aaee5774b8fcaaf1b6f26cec3715fca22e56aefaa484550a6eb8b4",
+      "fields": {
+        "name": "Навасана с блоком на стопе"
+      }
+    },
+    {
+      "file": "0291",
+      "import_key": "spinal-five-v1:s4-r1-3-c02",
+      "old_name": "Скручивание сидя с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "ec50c753528bbd0074e41c7c4d5573da81a539493c451473b3228daaada5f01a",
+      "png_sha256": "d96561d5cbb7b922474288b26d078b54bd2878b08320b6b6db3d9f820ac3ad04",
+      "source_sha256": "a2742508eb650247c882e281e60d83b5403ff1a5318c4dc907be73d8d908b012",
+      "fields": {
+        "name": "Скручивание сидя с согнутыми ногами",
+        "information_description": "Корпус повёрнут; одна рука остаётся опорной."
+      }
+    },
+    {
+      "file": "0292",
+      "import_key": "spinal-five-v1:s4-r1-3-c03",
+      "old_name": "Сидя с согнутыми ногами и поднятой рукой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "7873896a871434effe291b7427f4333cbf9ff0a98a98f6108395afbb8a927dac",
+      "png_sha256": "9dcc6a75151d1dea73f2c11a0ffcbebca4baab666d585f0c22501f8543ddf421",
+      "source_sha256": "322f55353fc3e55bcc1f13e4d94ddabae8bd6b9388cfe1dca57b9c831e84aac5",
+      "fields": {
+        "name": "Сидя с согнутыми ногами и поднятой рукой"
+      }
+    },
+    {
+      "file": "0293",
+      "import_key": "spinal-five-v1:s4-r1-3-c04",
+      "old_name": "Наклон корпуса сидя с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "eb45a966c6277c01b62907d550ba983efc6d84fc98b14bd696e18f6ccc7271b4",
+      "png_sha256": "7ffa57833dc3d5979ae11687dfe50912d7fac17ad62d82e18ee79a77c014e1b5",
+      "source_sha256": "bee9ea1fb063af1c8a0c7020467da979b5084c44ca696643b6b210c935209f03",
+      "fields": {
+        "name": "Наклон корпуса сидя с согнутыми ногами"
+      }
+    },
+    {
+      "file": "0294",
+      "import_key": "spinal-five-v1:s4-r1-3-c06",
+      "old_name": "Наклон в приседе с руками за спиной (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "162a95a91d903ccebd537499824bcef9a06fca0b33a531f9dfe59c00998580d7",
+      "png_sha256": "b69a615508386aa25f4b49df5c3529042df0b650063bb002249376f06810b196",
+      "source_sha256": "06032dc423647becf205f3dcea1c59b4dad5388b39c7fad0b603a14fe0aa586f",
+      "fields": {
+        "name": "Наклон вперёд с опорой на ладонь",
+        "information_description": "Корпус округлён и наклонён вперёд. Одна рука служит опорой, отдельно читается согнутая нога."
+      }
+    },
+    {
+      "file": "0295",
+      "import_key": "spinal-five-v1:s4-r1-3-c08",
+      "old_name": "Обратная опора с низким положением таза (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "821f58f2aa581d1ba5638c725f73e0672a60424e8a1d433b97add4de6a2af1d8",
+      "png_sha256": "5baf934981aff0e72b1ce6fab5a5152330dde5e288b37b0fab2ef2f3f5e0180e",
+      "source_sha256": "b8b43fc0e255373058795e9f0a243c6ed4ec2ad1d56e59b9826f4b5a21476b9d",
+      "fields": {
+        "name": "Обратный упор с опущенным тазом"
+      }
+    },
+    {
+      "file": "0296",
+      "import_key": "spinal-five-v1:s4-r1-4-c01",
+      "old_name": "Вытяжение руки в наклоне (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "4e4ca93ea0e6799e68e4198c9b59882ea04c58373e933f50dcd820c454bf40e8",
+      "png_sha256": "647a0f9cf7d7d0606678ac90f47816c14465b29c78b5e7aabb57d92594c76de6",
+      "source_sha256": "442b4c3d21454dbbca61c2db4e5f4ec3190d7e38d2ed7b1c85022edd72c5ce42",
+      "fields": {
+        "name": "Наклон стоя с разнонаправленными руками"
+      }
+    },
+    {
+      "file": "0297",
+      "import_key": "spinal-five-v1:s4-r1-4-c02",
+      "old_name": "Баласана с опорой головы на блок",
+      "old_revision": 1,
+      "old_sha256": "4f30d7115a2ec698b9415712de4b56b1132b3e124b4a0a5bf1db14744aaef2a4",
+      "png_sha256": "53f94e81c694def5824c09e8e47eef426b9e096edfc114f9db715f810ad57a8c",
+      "source_sha256": "105f451a3d9672fadb64852fc2ee4a723eb179ae69ed06a45cad2a6977916ef5",
+      "fields": {
+        "name": "Баласана с опорой головы на блок"
+      }
+    },
+    {
+      "file": "0298",
+      "import_key": "spinal-five-v1:s4-r1-4-c03",
+      "old_name": "Прогиб на четвереньках",
+      "old_revision": 1,
+      "old_sha256": "8c7250e4619f97d79715e5955e846dcd05f19e461d6bbb95e3844b11eb1cee7b",
+      "png_sha256": "ac5b0f15a7aa7bde1a37bf6c134642f8786b98bf0f0348a307bcda7d84e5f0cb",
+      "source_sha256": "2c1c01aed8b23d7032e46da4141c21f943d99d5c3343405671c361bb2891d3e1",
+      "fields": {
+        "name": "Прогиб на четвереньках"
+      }
+    },
+    {
+      "file": "0299",
+      "import_key": "spinal-five-v1:s4-r1-4-c04",
+      "old_name": "Наклон на коленях с поднятым тазом",
+      "old_revision": 1,
+      "old_sha256": "0605cbc218c2cb1b7f3e220778e0aefe3f98e2ebcd999906b8a4c37faafb95e2",
+      "png_sha256": "6976141b47c83ab540947c699702cd3ecc80cd12216b49ddb46b11e92a83276b",
+      "source_sha256": "2b5159106b8ff23810d4e1c0ca1dee79338cf42cbe96925610843dcd10625d97",
+      "fields": {
+        "name": "Наклон на коленях с поднятым тазом"
+      }
+    },
+    {
+      "file": "0300",
+      "import_key": "spinal-five-v1:s4-r1-4-c06",
+      "old_name": "Низкий упор на колени с блоком перед головой",
+      "old_revision": 1,
+      "old_sha256": "8b155f2148371ea85039a16f212ab8c57fe0f8f4ab6ce6dfd37996f12286faad",
+      "png_sha256": "f08ee076d7c41467e68773f827dd6dd90a402f01ee4f229b7f8de2ffe5af8646",
+      "source_sha256": "e8c38ccc4f881d0dc197ae132bd72e0aba892afb97ccc455882457c4223ba157",
+      "fields": {
+        "name": "Низкий упор на колени с блоком перед головой"
+      }
+    },
+    {
+      "file": "0301",
+      "import_key": "spinal-five-v1:s4-r1-4-c07",
+      "old_name": "Упор на колени и грудь с поднятой рукой и блоком",
+      "old_revision": 1,
+      "old_sha256": "65cbb1acb6e74f77eb40adf1a5c6266909f9fd20f34a1e848a66f21b7c800688",
+      "png_sha256": "46f26f36e18481810d21fa5f3f3d45df0b07cf4fea17c057ebff962842ed9562",
+      "source_sha256": "3fdf84fa035a6f3d4fc21ea46e7bdc9923ccc76e6fbbb72580a8cb813a7e296e",
+      "fields": {
+        "name": "Упор на колени и грудь с поднятой рукой и блоком"
+      }
+    },
+    {
+      "file": "0302",
+      "import_key": "spinal-five-v1:s4-r1-4-c08",
+      "old_name": "Вытяжение с опорой на колени и поднятым блоком",
+      "old_revision": 1,
+      "old_sha256": "ed240c338702b00ac3515c5c953485276b31b42fa027d2b556ad7f9f7b434908",
+      "png_sha256": "14f46f0f4b3a295f0fbd78ad96bbaebd922e0a69820c61a901a72152face3271",
+      "source_sha256": "c8e3819a57001419745827d2cedc1fd0a8626df0f94224b1c34cf62309182179",
+      "fields": {
+        "name": "Вытяжение с опорой на колени и поднятым блоком"
+      }
+    },
+    {
+      "file": "0303",
+      "import_key": "spinal-five-v1:s4-r1-4-c10",
+      "old_name": "Низкая планка с поднятой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "b853a8581b8521513b923bc437063a087090ea5d389c06ef4a95e1cfc51be57d",
+      "png_sha256": "0cee17e1a5dedadd134bce8df67bda07da389b4440c07994b239a1de6b562627",
+      "source_sha256": "0391f1d79fa48a43bb23c679141d51e42fb7639b1ee5bb7ed77d58600ee0bb0c",
+      "fields": {
+        "name": "Низкая планка с поднятой ногой"
+      }
+    },
+    {
+      "file": "0304",
+      "import_key": "spinal-five-v1:s4-r2-1-c08",
+      "old_name": "Наклон стоя с опорой стопы на блок",
+      "old_revision": 1,
+      "old_sha256": "dd89c62fc401dc1cf5c09ea5c8fff1bab76b711413f827d4a148b2a8b0abe1c5",
+      "png_sha256": "33ea42bb4a1cfd42ccce4b80de77cba9c61c24780ab0c62487af5cba850cf318",
+      "source_sha256": "063ba344486a82165167299aafda2ce7b7c6daa4a6988a0ed6dc410577c01570",
+      "fields": {
+        "name": "Наклон стоя с опорой стопы на блок"
+      }
+    },
+    {
+      "file": "0305",
+      "import_key": "spinal-five-v1:s4-r2-2-c02",
+      "old_name": "Наклон корпуса с опорой на руку и согнутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "031c85e459b13e48067e9c06336babba92d4f5a7911dd0694b0d9a38c6ce1762",
+      "png_sha256": "a4c9b6ddcb7692597b6f190949b68134f911753e2005a42aafafca78ce155fe6",
+      "source_sha256": "9027c11908e90aed93d126b4e5631332e0b824f760c8c0ea092ecec78060d271",
+      "fields": {
+        "name": "Наклон с опорой на руку и согнутой ногой"
+      }
+    },
+    {
+      "file": "0306",
+      "import_key": "spinal-five-v1:s4-r2-2-c03",
+      "old_name": "Баланс на одной ноге с рукой над головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "b0490a3a1ecb58f096731aa1b474b9506bb748987f9ced88098f29016c1f2f04",
+      "png_sha256": "93f8c16ecf6fe17f675553060051cf248f26a0f4be16d44b5e6e944f32fbb1e6",
+      "source_sha256": "a2863e1faf9439bb464f11e12b72bf8f665aad1a398d1d43d5ee473f0de576cf",
+      "fields": {
+        "name": "Наклон в выпаде с рукой над головой"
+      }
+    },
+    {
+      "file": "0307",
+      "import_key": "spinal-five-v1:s4-r2-2-c04",
+      "old_name": "Равновесие сидя с согнутыми ногами и отклонённым корпусом (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "993ac4370d38351feeb052a6080bdf304be8553f3acb16925f4423195b69c036",
+      "png_sha256": "c58a7b16d9f6bfc3222eb188a18d39daf48a42f2a452d36fd6490d79b9560dbe",
+      "source_sha256": "c2fab0f2bb69245572723f941e7a215fa86865f89611fa60ed4c3150e964beb9",
+      "fields": {
+        "name": "Равновесие сидя с согнутыми ногами и вытяжением руки"
+      }
+    },
+    {
+      "file": "0308",
+      "import_key": "spinal-five-v1:s4-r2-3-c01",
+      "old_name": "Уткатасана с руками вверх",
+      "old_revision": 1,
+      "old_sha256": "4ba14a3523f4d5bfda649d634cb7b80776aa191bca70bd9193e2db881f9bcc5c",
+      "png_sha256": "55fef48a2ee1b11aa5fc2d5958cb2477596bdabe4aa403183368646dfa7b85aa",
+      "source_sha256": "11cd31bf5beae1df51ec65dc32cebe5c8bb30ad53fa555c01ba75495507acc82",
+      "fields": {
+        "name": "Уткатасана с руками вверх"
+      }
+    },
+    {
+      "file": "0309",
+      "import_key": "spinal-five-v1:s4-r2-3-c04",
+      "old_name": "Перевёрнутая опора у стены с одной ногой вверх (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "2f23feefc52552cc2cd4bda330c3f8b4dfa48f821816112a98f687b481736b30",
+      "png_sha256": "5cff005f7b784394eb93d1042541b0e07e536ada4befcc0c09f5aee8b5f1bf1e",
+      "source_sha256": "f90bf7079310e9c979b8b0dbf247e1f638fecd92db63bbd9d81c53eacba75056",
+      "fields": {
+        "name": "Стойка на руках у стены с одной ногой вверх"
+      }
+    },
+    {
+      "file": "0310",
+      "import_key": "spinal-five-v1:s4-r3-1-c01",
+      "old_name": "Тадасана",
+      "old_revision": 1,
+      "old_sha256": "710ec8db93a3658dde4a577fac918e853c295ca823a75f39e55007be310a3f30",
+      "png_sha256": "86a1799c44b7eb804fda03f5c30269f576012d3bde1ac9238c292e986275f1e1",
+      "source_sha256": "8725cb002d79cc6493ffaf48d1382c1a2a60d67022ccfc17df165faceb7ee2dd",
+      "fields": {
+        "name": "Тадасана"
+      }
+    },
+    {
+      "file": "0311",
+      "import_key": "spinal-five-v1:s4-r3-1-c05",
+      "old_name": "Наклон корпуса стоя с руками за головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "a603e183c2c66d9635bf57da1265ccf39eb3484ba7c6274c8f9d5fc07b84c84f",
+      "png_sha256": "5c6d7d0bcec6032172a985230203e93946969bbfdef2ce1f1b8d7daab1d007ef",
+      "source_sha256": "3093096bd77b2fdb1e39c9d773c264296ef40f844d189b99b6e31ff70eec1ede",
+      "fields": {
+        "name": "Наклон стоя с руками за головой",
+        "information_description": "Руки согнуты вблизи головы, корпус наклонён вперёд."
+      }
+    },
+    {
+      "file": "0312",
+      "import_key": "spinal-five-v1:s4-r3-1-c06",
+      "old_name": "Наклон к бедру на одной ноге (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "dd9adc362db37d15a2124a41876c704ae2b6c6fef7f46d2b69a22e2bc6336a64",
+      "png_sha256": "23beca95dce715a9b32d56df8a0661f88aaebbbfdee7682715b70204d2b48a4e",
+      "source_sha256": "8ffe0a2212da4e9d1c8df9cb77f040fedd5ccd342cb1eef71a0531b453fe1d6f",
+      "fields": {
+        "name": "Наклон к поднятой ноге стоя"
+      }
+    },
+    {
+      "file": "0313",
+      "import_key": "spinal-five-v1:s4-r3-1-c07",
+      "old_name": "Равновесие сидя с вытянутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "cad6ccf77a9a7560d4ae4b79614926a30a6daf67c7c854aa24e9d0fb397cbc2e",
+      "png_sha256": "6476f245177957274ea3602212fa17ec166b706a1492f372f17b21982c736fc6",
+      "source_sha256": "2642db8b11e1b37138f94b813688644208dd2a111c674a91316c5fafec414b83",
+      "fields": {
+        "name": "Равновесие с вытянутой ногой и захватом стопы"
+      }
+    },
+    {
+      "file": "0314",
+      "import_key": "spinal-five-v1:s4-r4-1-c01",
+      "old_name": "Глубокий присед с раскрытием плеч (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "56dec236c1fb226678534d908459526ff4fbeb86cfc624b2c7de905f192a95ff",
+      "png_sha256": "13cee03d5865af662ab194b9e0aa63a146835bc6d4941e667aab03371db4e96a",
+      "source_sha256": "a2a8d696199319458bba1fc2309e2b70b72ca18c8279c1adc3330115a66cdb0c",
+      "fields": {
+        "name": "Глубокий присед с широко разведёнными коленями"
+      }
+    },
+    {
+      "file": "0315",
+      "import_key": "spinal-five-v1:s4-r4-1-c03",
+      "old_name": "Присед с отклонением корпуса назад (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "5c6edb03c6e41dee3910607194cc498124da593e34dc1fd875edec50a1853a51",
+      "png_sha256": "4ccf4537fdd2025379f55bf6aa8f50addd289c90e0cc5bfd4e128a17c718908a",
+      "source_sha256": "ec580e93e13aa4717057af5f37537ce93c71afbc2f5bf1f8390df57c9848409f",
+      "fields": {
+        "name": "Присед с отклонением назад и руками вперёд",
+        "information_description": "Корпус отклонён; руки вытянуты вперёд для равновесия."
+      }
+    },
+    {
+      "file": "0316",
+      "import_key": "spinal-five-v1:s4-r4-1-c04",
+      "old_name": "Отклонение корпуса назад на коленях (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "6febe8505e19c79f1e9de74983b4f6804c05fbec881f05a719502990865b7836",
+      "png_sha256": "f1658f2fd76a39438037928ac474b30b23cb18e00ab1a8d9b63f5e7bad54e4c5",
+      "source_sha256": "d41c6b4b90d355be2bc40a488c64ace863190c2816706807678480ef066082f3",
+      "fields": {
+        "name": "Отклонение назад на коленях с руками вперёд",
+        "information_description": "Голени на полу, руки вытянуты перед собой, от головы до колен единая наклонная линия."
+      }
+    },
+    {
+      "file": "0317",
+      "import_key": "spinal-five-v1:s4-r4-1-c05",
+      "old_name": "Глубокий присед",
+      "old_revision": 1,
+      "old_sha256": "a08d5bb28e490b9794903d640d2cbcabc5339d93a714ac082e3c09fcb9787e71",
+      "png_sha256": "d10803fc1694da804730bf7ec2b646d2bf62f77060d80cd00d82c34b17940558",
+      "source_sha256": "cc7fc1fbf0826888ee754a78383696d220bace86d08e57cbcc8adedcb1e5ed9c",
+      "fields": {
+        "name": "Глубокий присед"
+      }
+    },
+    {
+      "file": "0318",
+      "import_key": "spinal-five-v1:s4-r4-1-c06",
+      "old_name": "Урдхва Дханурасана",
+      "old_revision": 1,
+      "old_sha256": "97ae02dc628a5f3eefa8393971139bb4a9239f926de38856f6e7c52185fca709",
+      "png_sha256": "b1f64b1279f0d15f63c28e15852ad511346a0d77df02f7ef55da16b2df9a3a1f",
+      "source_sha256": "98e90bc832802e88c4c358b47fb94bb523b6c747c5c91fd29b0c0988768bd502",
+      "fields": {
+        "name": "Урдхва Дханурасана"
+      }
+    },
+    {
+      "file": "0319",
+      "import_key": "spinal-five-v1:s4-r4-1-c08",
+      "old_name": "Баланс на руках с согнутыми коленями (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "07fce715bad518684055584089e2718afd044d1153ad8031d7678d8a1b398405",
+      "png_sha256": "dbaec4c809e2222780e7bd2ed9f0561d10f9b1d6694e3558b59120310fb328c7",
+      "source_sha256": "c4029cb89b9e0fb6bc834a7fe71e59e764e6546a238c6fedfbee040aa9cf22bb",
+      "fields": {
+        "name": "Баланс на руках с согнутыми коленями",
+        "information_description": "Туловище близко к горизонтали, ноги согнуты, видна опора руками."
+      }
+    },
+    {
+      "file": "0320",
+      "import_key": "spinal-five-v1:s4-r4-1-c09",
+      "old_name": "Баланс на руках с опущенной стопой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "0d371b800847066b63329348f6b57cae84ba3b0ff4e67620b347c0430eb3b3a0",
+      "png_sha256": "f785d3a747d59d9cc71a729a78b76b3a32bb2110566ec229e80dba9593007489",
+      "source_sha256": "24b15f73f0457aa455669639d8e5f1efa2797094651eb3f725df7df5543feb4e",
+      "fields": {
+        "name": "Баланс на руках с согнутой ногой, опущенной вниз"
+      }
+    },
+    {
+      "file": "0321",
+      "import_key": "spinal-five-v1:s4-r5-1-c01",
+      "old_name": "Апанасана",
+      "old_revision": 1,
+      "old_sha256": "43302c26592d4c9d657f32cd7dfb55d863645350cf37dfb3821755003fe6f106",
+      "png_sha256": "f45650bed7ae4dfee51ee2a9897ee2ed345c242ba634f8fc0220aa7384bb32de",
+      "source_sha256": "675e5c518049f75348da9e161c25a6b446cc166ff8cc7da0a89e8583c00a60a1",
+      "fields": {
+        "name": "Апанасана"
+      }
+    },
+    {
+      "file": "0322",
+      "import_key": "spinal-five-v1:s4-r5-1-c02",
+      "old_name": "Движение согнутых ног лёжа на спине (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "7a07746bfe942de30e42c44f3e50308386619010f9a081be1aa70d399bbed3f0",
+      "png_sha256": "1630d3ffb53095024bb2ff19e92715cfc7ed4539786841a942ef76959ed2e895",
+      "source_sha256": "4d0a5479a5f993b44d5a5bd0fe3f6b6f74ec4c939e1a044ccb561735d0327c4c",
+      "fields": {
+        "name": "Перенос согнутых ног лёжа на спине",
+        "information_description": "Ноги подняты и согнуты; на оригинале есть указание движения."
+      }
+    },
+    {
+      "file": "0323",
+      "import_key": "spinal-five-v1:s4-r5-1-c04",
+      "old_name": "Переход в плуг с поднятой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "f38c892a6f4d7497c81da0d933bc8e4df596253642bed3219915b7af0cd6e434",
+      "png_sha256": "5f9f794bb63e8f5b638dc815002fba92404421e91d489d34fb54e7c9a4169aa3",
+      "source_sha256": "2ca2cd44474ec31cd3e7ae6bad9f44e5d72178202526b0588e9070f76550a44b",
+      "fields": {
+        "name": "Подъём ног в подготовке к плугу"
+      }
+    },
+    {
+      "file": "0324",
+      "import_key": "spinal-five-v1:s4-r5-1-c08",
+      "old_name": "Лёжа на спине с одной согнутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "eafe7176e0463681f33dbe66a3ffec4f4c882243013e6c5dfb00db2480eafa27",
+      "png_sha256": "a0d3464440e9f1a68c351c75f09ab58c6437ec252b396540da697a7b56c48025",
+      "source_sha256": "ead535e85e0883e834b2a048944f8eda4fa98af00a65df1784a575f360c2ea5b",
+      "fields": {
+        "name": "Лёжа на спине с одним согнутым коленом"
+      }
+    },
+    {
+      "file": "0325",
+      "import_key": "spinal-five-v1:s5-r1-2-c04",
+      "old_name": "Лёжа с поднятыми согнутыми ногами",
+      "old_revision": 1,
+      "old_sha256": "b9736340b96da333279b5d78a5e1a61ebb1387d7e2625a7592933fb5ca7f47df",
+      "png_sha256": "61fa93828192ffe20f6058393a90904d4afa9db169289a3621a5bb2d26388529",
+      "source_sha256": "ebcc8c641b6b7ba67046ea1a2f7af46a145847fd52b10828f1ea71f09c07c7f5",
+      "fields": {
+        "name": "Лёжа с поднятыми согнутыми ногами"
+      }
+    },
+    {
+      "file": "0326",
+      "import_key": "spinal-five-v1:s5-r1-2-c05",
+      "old_name": "Равновесие с подтянутыми коленями и вытянутыми руками",
+      "old_revision": 1,
+      "old_sha256": "9be87cca1f8665f090c51ed281dc050ef2b64edf9d8701a37afde27f227a5cec",
+      "png_sha256": "d80625f6fc5922916322dd8accb9ae26eedd95d6db6043ab22d023b98d99172d",
+      "source_sha256": "0d78be83a1f86276bf3fe920815824271467b8ec929a78aba3b91939a2afda6d",
+      "fields": {
+        "name": "Равновесие с подтянутыми коленями и вытянутыми руками"
+      }
+    },
+    {
+      "file": "0327",
+      "import_key": "spinal-five-v1:s5-r1-2-c06",
+      "old_name": "Ардха Навасана с согнутой ногой",
+      "old_revision": 1,
+      "old_sha256": "64b8c777ed68f38dd5d86e0dfea0c75015eb4248021662f1c882098e6c57beb4",
+      "png_sha256": "0e5cb11dad6e95afde96785898c34b197bb7cfb144416b647bae7812993dcb6c",
+      "source_sha256": "7940118028eb9960e84b6530f87c6c15270d14a26bf515603e767353b6cceb52",
+      "fields": {
+        "name": "Ардха Навасана с согнутой ногой"
+      }
+    },
+    {
+      "file": "0328",
+      "import_key": "spinal-five-v1:s5-r1-2-c07",
+      "old_name": "Лёжа на спине с согнутыми и разведёнными ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "5837078f9c985b6f61ada2710f0091c77a04ba60301e0c985da25f65a12b3dfd",
+      "png_sha256": "2cb6ffba7551a6c8630cba4f59f9e1104382ab9ffb56f0b70d492646c752dec3",
+      "source_sha256": "e85f257d22b5bb6d5d4a80eb8dbcc9d2daf960f3423d572c1a99c2a9a536c228",
+      "fields": {
+        "name": "Лёжа на спине с разведёнными согнутыми ногами",
+        "information_description": "Корпус лежит на спине, согнутые ноги разведены."
+      }
+    },
+    {
+      "file": "0329",
+      "import_key": "spinal-five-v1:s5-r1-2-c08",
+      "old_name": "Подъём прямой ноги лёжа",
+      "old_revision": 1,
+      "old_sha256": "39078d7f16230daa16d790a6413ca947e68e14019e1760ed7dcc0e1ca6055bc2",
+      "png_sha256": "bd7726564eeb83be4719d8f281a3f1b947a934482a5a40b5475f503ee9c754b8",
+      "source_sha256": "97528917e2135285096cc4a3611907e9484c8b1be339f2c47ec75ba7de2867ab",
+      "fields": {
+        "name": "Подъём прямой ноги лёжа"
+      }
+    },
+    {
+      "file": "0330",
+      "import_key": "spinal-five-v1:s5-r1-2-c09",
+      "old_name": "Плуг с блоком и согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "6001dc4a93e40d6152c2389fa62db4ea7c3cd7ba81bf2ee86ac878dafb96e318",
+      "png_sha256": "6795c5bc2e0d7794a8728b1cce28300db3689332e485e222ebb800c8b1c7c73b",
+      "source_sha256": "08ab32025edf7deb1cdd4e7012799fd29b7c5103af49f6a24281cc88635a40ee",
+      "fields": {
+        "name": "Плуг с согнутыми ногами и стопами на блоке"
+      }
+    },
+    {
+      "file": "0331",
+      "import_key": "spinal-five-v1:s5-r1-2-c11",
+      "old_name": "Плуг с блоком и вытянутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "8637c926bbaf4719cd56bbc31f1af5122bc2a9b91a3bfb2b907598be0ce90454",
+      "png_sha256": "4278cd87e2845de3144c80644d8aab136311e6116d58fbd08e12bcef2534e0c1",
+      "source_sha256": "45e486cb905db2232eabfb6287a5b17de79c50f7243a07c59787fb2fa47ff052",
+      "fields": {
+        "name": "Плуг с блоком под прямыми ногами"
+      }
+    },
+    {
+      "file": "0332",
+      "import_key": "spinal-five-v1:s5-r1-2-c12",
+      "old_name": "Навасана с блоком перед корпусом",
+      "old_revision": 1,
+      "old_sha256": "a0a74cdf6331ceab2f4f53b3e6dce2bb29115884c8e862b475dfa7e6193370cc",
+      "png_sha256": "8d18acbe5b11e867098d1fa292cd43f20a2904cf2c41fd61ca811ff186b1f1ef",
+      "source_sha256": "a660939be80124b229b4153a45cdfb4dcb9a9a477a17907752911c7124317e06",
+      "fields": {
+        "name": "Навасана с блоком перед корпусом"
+      }
+    },
+    {
+      "file": "0333",
+      "import_key": "spinal-five-v1:s5-r1-3-c03",
+      "old_name": "Круговое движение корпуса сидя (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "3eabb0d53628c2357905f5d2d196b6a3319cc3683e3ec04362c51a2420991316",
+      "png_sha256": "a8766b683b04b063dedf465e1ecb4deed7235f9abab7d375a87bd2cb1752d42b",
+      "source_sha256": "0f5972f397870d682825d37aad8c84e930e2e15c5a626051a403f93caf87b084",
+      "fields": {
+        "name": "Круговое движение корпуса сидя",
+        "information_description": "Круговое направление обозначено зелёным указателем на оригинале."
+      }
+    },
+    {
+      "file": "0334",
+      "import_key": "spinal-five-v1:s5-r1-3-c04",
+      "old_name": "Наклон вперёд сидя на пятках (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "2955f57b813ffc6509380c304a3b79e38434015f553f92772dbaa5c8528b568a",
+      "png_sha256": "12fb8d55726229cf150f4c150c607fef535ab21967378cab959ea7c49e0fcb63",
+      "source_sha256": "dee8ac91ca6f9c1b531cf339e2ab96d4669ba40ef58ad14dbded46ebd8970578",
+      "fields": {
+        "name": "Наклон вперёд сидя на пятках"
+      }
+    },
+    {
+      "file": "0335",
+      "import_key": "spinal-five-v1:s5-r1-3-c05",
+      "old_name": "Наклон к стене с опорой на блок (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "c6105ed0fd59c8aab4cea4dfc3aff2435ba99eab21177098f8b77864913642aa",
+      "png_sha256": "ec7690f27468b1934b4a34b50b7490b253d61c96c0ef08a5ed85b3bbecdde656",
+      "source_sha256": "ed41fa8407266cc70caaf80bad47da5cd603714dac93178a79be6deada26674c",
+      "fields": {
+        "name": "Наклон к стене с опорой рук на блок"
+      }
+    },
+    {
+      "file": "0336",
+      "import_key": "spinal-five-v1:s5-r1-3-c06",
+      "old_name": "Наклон к стене с опорой на блок и согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "4cc7e7746503a67201a71f64e2dc0274aea513732306c55795c2e97585320669",
+      "png_sha256": "111149de00f90ff3dbd5ae6d08ba007260520e41ade690e2514dbf689fbdf5af",
+      "source_sha256": "02356fa2d2fb8109fa6a20453e070d2dc8a6b0805ce3467bbb0d17d77b07e3ef",
+      "fields": {
+        "name": "Наклон к стене с согнутыми ногами и опорой рук на блок"
+      }
+    },
+    {
+      "file": "0337",
+      "import_key": "spinal-five-v1:s5-r1-3-c08",
+      "old_name": "Обратная опора с согнутыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "c54e2653c1975016a8836035263177e653714324bb1997df2c7abf2b19ef7d93",
+      "png_sha256": "28df4252a0601fb8684f2d839c68db2dac39e521f255147b10026208da43094c",
+      "source_sha256": "68380dfd37bef58278fd24b11a238cbbf87bfa192a715bf860bc04ad8032c4e6",
+      "fields": {
+        "name": "Обратный упор с согнутыми ногами"
+      }
+    },
+    {
+      "file": "0338",
+      "import_key": "spinal-five-v1:s5-r1-3-c09",
+      "old_name": "Наклон в приседе с опорой рук у ног (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "ac8e60d03cda58b23484c3d61388b616da17e514420b3da0d1fc28cf626f4e7b",
+      "png_sha256": "a60aaff81dd3894df4325c4ba19a3bf69ca0e434b3fc4eb48e4f0e4ddf08b16b",
+      "source_sha256": "20b840ba2e2f59d094352ab35a0220833d8f6c812b06056a82322d04a2370fd0",
+      "fields": {
+        "name": "Наклон в приседе с руками у стоп"
+      }
+    },
+    {
+      "file": "0339",
+      "import_key": "spinal-five-v1:s5-r1-4-c05",
+      "old_name": "Движение корпуса на четвереньках (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "9650da4fd597ce86f1e507a8de01ee2544cd1723550a6baf80380652ef8a77f8",
+      "png_sha256": "b53ae6ff91fb64aecba5e5e88408700b994c539c38f2b6dbf658fcf70281c098",
+      "source_sha256": "e81e2b61b5b35eff5732fd73af62523e18f755cb7b33c221dd91c23bb4dc5aed",
+      "fields": {
+        "name": "Перенос веса на четвереньках",
+        "information_description": "Таз над коленями, плечевой пояс подан вперёд; оригинал показывает направление движения."
+      }
+    },
+    {
+      "file": "0340",
+      "import_key": "spinal-five-v1:s5-r1-4-c06",
+      "old_name": "Поворот корпуса на четвереньках (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "3f292c558bed3fa59942385c0cb0496a6dea53d1154f8c0d7455fb6ad3b5207b",
+      "png_sha256": "f3a87b238b9829ae5f889e14720f0ec24fadd315533990100fbbcfe2e3640935",
+      "source_sha256": "a63d2b9b17799a8512af9e8a9ca3d0200c33556e9733df455e0c4bb5c0afe7be",
+      "fields": {
+        "name": "Поворот корпуса на четвереньках",
+        "information_description": "Опора на колени сохраняется; направление поворота показано стрелкой на оригинале."
+      }
+    },
+    {
+      "file": "0341",
+      "import_key": "spinal-five-v1:s5-r1-4-c07",
+      "old_name": "Планка с опорой на блок",
+      "old_revision": 1,
+      "old_sha256": "d32ec5b4009014c632df41e8a12dddc4a21d5fed6207307eeb6a23967ce1a964",
+      "png_sha256": "7cda45141928c33a348b564b93b08fb161af485e8625d3944de6977b5786702d",
+      "source_sha256": "e46f6c460c1b50b524902ed5e9597c3213f0560014431bbc416519f8b8202fcb",
+      "fields": {
+        "name": "Планка с опорой на блок"
+      }
+    },
+    {
+      "file": "0342",
+      "import_key": "spinal-five-v1:s5-r1-4-c09",
+      "old_name": "Низкий упор с блоком под опорой рук",
+      "old_revision": 1,
+      "old_sha256": "2ffe39d24bca4289d680f8c4fb16d24876a661e3e064c98c2a87a2eab5804ce9",
+      "png_sha256": "f2de087df28fb79e7560be02dc86a5cfa40d11666538e7425fbd6eab7f77b39a",
+      "source_sha256": "2610374bc250111ec29533f7951fd4f9f3c6d1abe350dc853a0d4dbe7b815df5",
+      "fields": {
+        "name": "Низкий упор с блоком под опорой рук"
+      }
+    },
+    {
+      "file": "0343",
+      "import_key": "spinal-five-v1:s5-r2-2-c04",
+      "old_name": "Планка с подтягиванием колена (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "0d14319dadf5606f5defeaaf77f2aab8fcf95a498a55215d2ee01a76429938d6",
+      "png_sha256": "7344ac757a1f88e876fe1e391019d2e99802ed7a978b2ed213e14f3f02c01348",
+      "source_sha256": "90086be3aef7846b44824548a19bba9e8757455ec7b9717dc187d7b09933b550",
+      "fields": {
+        "name": "Планка с подтягиванием колена",
+        "information_description": "Одна нога вытянута, вторая сгибается под корпусом."
+      }
+    },
+    {
+      "file": "0344",
+      "import_key": "spinal-five-v1:s5-r2-2-c05",
+      "old_name": "Баланс на руках с одной вытянутой ногой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "fb0a9efb782d8cbb896620f20f951b44363720c590966005a52b72dea1d285e9",
+      "png_sha256": "47129f9c58a5794287ed091e46d281c4b00ccbfc14c05d5da5471d8f43b83eb6",
+      "source_sha256": "9b4973e3e3631148bdf58640bed99c357635059caf548f306e1da0fce1331ab6",
+      "fields": {
+        "name": "Баланс на руках с одной вытянутой ногой"
+      }
+    },
+    {
+      "file": "0345",
+      "import_key": "spinal-five-v1:s5-r2-2-c07",
+      "old_name": "Равновесие в приседе с рукой вверх (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "dbe66e99d051175cfbda06ccfe2885bb532eee6a12c95f243d6e210ecfed210e",
+      "png_sha256": "c14e1a85be75e12b514be31f06e31fe48ddc65118dfbf4181743edd43f3068e4",
+      "source_sha256": "4e9633fd46ada314ca05d3801bade32e17f432f39b9837763bb69b3bf4ff714d",
+      "fields": {
+        "name": "Баланс в приседе с поднятой рукой"
+      }
+    },
+    {
+      "file": "0346",
+      "import_key": "spinal-five-v1:s5-r2-3-c04",
+      "old_name": "Планка с поднятой ногой",
+      "old_revision": 1,
+      "old_sha256": "3f5b60db1f838bee46ae76a933f87caa2108e8ddf5e470606b5585ed066ebb13",
+      "png_sha256": "7a478d5c61fac68d059558f01e26c6cdf76e3851adbf2fbd72d38544111fc242",
+      "source_sha256": "ff7803cf90c2e30c4af54962fffbbb738963162a20e4dab75367a1e74ba78899",
+      "fields": {
+        "name": "Планка с поднятой ногой"
+      }
+    },
+    {
+      "file": "0347",
+      "import_key": "spinal-five-v1:s5-r2-3-c06",
+      "old_name": "Перевёрнутая опора у стены с прямыми ногами (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "77bf4c3f39693a3f028f3784c33f1506abf399629c34852e6bc1447752ea1e36",
+      "png_sha256": "bc7169f34ebb4ab9296d0d113cebf72666278d1c0e55f9c244bdfc2a311a0cf9",
+      "source_sha256": "99ea4dc8b1a42d486836c54b9b63fb4c4bb7a63cbd8a48671c66f3715cc5bc90",
+      "fields": {
+        "name": "Перевёрнутая опора у стены с вытянутыми ногами"
+      }
+    },
+    {
+      "file": "0348",
+      "import_key": "spinal-five-v1:s5-r2-3-c07",
+      "old_name": "Перевёрнутое положение у стены с блоком (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "705285dac71d775c4db2520852536d431d8ed6fa49b47263be4d92ee07b09cfc",
+      "png_sha256": "65bcc0be8cd2019ce8f601cbbf9ce127d67c4ded4a7aab0b4b49031cb5a33a64",
+      "source_sha256": "661de23907242218e859e274be980ff59f64f0a4902b5c9396ef8c45febb2908",
+      "fields": {
+        "name": "Перевёрнутое положение у стены с блоком у стоп"
+      }
+    },
+    {
+      "file": "0349",
+      "import_key": "spinal-five-v1:s5-r3-1-c02",
+      "old_name": "Баланс стоя с поднятым коленом и рукой над головой (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "0e9ea7eac36498cf874ba05288e92bf30b9abb2d23e6cb2b08145dfbdfebca0f",
+      "png_sha256": "f2180fd29d05cb7ce77655de876e1572cd5ff398da571731f7b4da5e0461c75a",
+      "source_sha256": "82126cb6b6d6b83a29192a9a4139c8b73c57f0e6befd1fb49d46427f7f36a427",
+      "fields": {
+        "name": "Баланс стоя с поднятым коленом и рукой над головой"
+      }
+    },
+    {
+      "file": "0350",
+      "import_key": "spinal-five-v1:s5-r3-1-c06",
+      "old_name": "Положение с одной вытянутой ногой и опорой на колено (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "d2e3078775bcba83bbb2aef481832fa060c599716acfed423295e6c1ba1ac294",
+      "png_sha256": "b9f75585ead6543827eaed1860f406691feb8b8151cecfcd7ced4342f899800b",
+      "source_sha256": "950c2f5b247d62fd3481a287d05d68152fd78658d2678d371f377d4ed4fba36d",
+      "fields": {
+        "name": "Опора на одно колено с вытянутой ногой"
+      }
+    },
+    {
+      "file": "0351",
+      "import_key": "spinal-five-v1:s5-r3-1-c07",
+      "old_name": "Равновесие в приседе с рукой за спиной (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "366343bd554b745e98ec50ecd2306c9ffff553bedd478c470b3eb8062b0b1169",
+      "png_sha256": "86c45e3a40973dd6969d4f8fd629fca3e9a8d45a5c2a1db23ffe5bf1a1a8f465",
+      "source_sha256": "d369a15c12251566f8983b3c667b24720d2f89d6f021ca91bd972c8b2cc6c5b2",
+      "fields": {
+        "name": "Баланс в приседе со свободной рукой вперёд"
+      }
+    },
+    {
+      "file": "0352",
+      "import_key": "spinal-five-v1:s5-r4-1-c09",
+      "old_name": "Перевёрнутая опора с одной ногой вверх (уточнить)",
+      "old_revision": 1,
+      "old_sha256": "42c1c4d57cc3ccca96a50604ee04abcf0fd58e142b020d0fa4b4d835f0f3090b",
+      "png_sha256": "39b57b578794fb14785b5c10ab11b4132a0dd2a7db2cb3a6cf70b955997a125e",
+      "source_sha256": "cb3bf4fbb4e78386b3f5732bacfaaea38126444601b98604c19b38f592cbcfa8",
+      "fields": {
+        "name": "Перевёрнутая опора с ногами в разножке"
+      }
+    },
+    {
+      "file": "0353",
+      "import_key": "spinal-five-v1:s5-r4-2-c02",
+      "old_name": "Низкий прогиб с опорой на предплечья",
+      "old_revision": 1,
+      "old_sha256": "411acd135f2296d00bfb472f7f51eae9a0caf2c184b6e8874716b499d704161d",
+      "png_sha256": "24a99ee8f94e2e4f9401d1422b8958a9c24d4640594038e3dcecc5f8ad6d0697",
+      "source_sha256": "f51b03fc68afc23a6982dca4c52bb0b0e7151f5b624040154317a606b8f8d241",
+      "fields": {
+        "name": "Низкий прогиб с опорой на предплечья"
+      }
+    }
+  ]
+}

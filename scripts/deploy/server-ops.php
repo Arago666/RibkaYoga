@@ -11,7 +11,7 @@ try {
     $project = realpath($argv[2] ?? '') ?: throw new RibkaOperatorFailure('Project directory is missing.');
     $backup = realpath($argv[3] ?? '') ?: throw new RibkaOperatorFailure('Private backup directory is missing.');
     $newDatabase = $argv[4] ?? '';
-    if (! preg_match('/^[a-z][a-z0-9_]{1,62}$/D', $newDatabase)) {
+    if ($operation !== 'backup' && ! preg_match('/^[a-z][a-z0-9_]{1,62}$/D', $newDatabase)) {
         throw new RibkaOperatorFailure('Invalid new database name.');
     }
     if ($operation === 'restore-env') {
@@ -37,7 +37,7 @@ try {
     if (! is_file($environment) || is_link($environment)) {
         throw new RibkaOperatorFailure('Expected a regular .env file.');
     }
-    if ($newDatabase === $cfg['database']) {
+    if ($operation !== 'backup' && $newDatabase === $cfg['database']) {
         throw new RibkaOperatorFailure('New and active databases must be different.');
     }
     $port = (string) ($cfg['port'] ?? 5432);
