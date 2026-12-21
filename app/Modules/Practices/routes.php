@@ -33,6 +33,7 @@ Route::middleware(['web', 'auth'])->prefix('api')->group(function () {
     Route::post('mesocycles/{id}/restore', [MesocycleController::class, 'restore'])->whereUuid('id');
     Route::post('editor/cards/resolve', [PracticeController::class, 'resolve'])->middleware('throttle:120,1');
     Route::post('editor/snapshots/resolve', [PracticeController::class, 'resolveSnapshots'])->middleware('throttle:120,1');
+    Route::get('editor/snapshots/{id}/drawing', [PracticeController::class, 'snapshotDrawing'])->whereUuid('id');
     Route::get('practices', [PracticeController::class, 'index']);
     Route::post('practices', [PracticeController::class, 'store']);
     Route::post('practices/copy-local', [PracticeController::class, 'copyLocal']);

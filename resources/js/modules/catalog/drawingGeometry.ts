@@ -433,6 +433,11 @@ export function hitElement(
       local.y <= bounds.y + bounds.height
     );
   }
+  if (
+    element.kind === 'figure' &&
+    Math.hypot(local.x - element.points[0].x, local.y - element.points[0].y) <= headRadius(element)
+  )
+    return true;
   const path = elementPath(element, smoothing);
   ctx.save();
   ctx.lineWidth = element.width + tolerance * 2;
@@ -461,6 +466,46 @@ export function editPoints(original: DrawingElement, points: Point[]): DrawingEl
   const delta = { x: before.x - after.x, y: before.y - after.y };
   const rotated = rotatePoint(delta, { x: 0, y: 0 }, original.rotation);
   return moveElement(next, delta.x - rotated.x, delta.y - rotated.y);
+}
+
+function closedPenStroke(points: Point[]): boolean {
+  const first = points[0],
+    last = points[points.length - 1];
+  return points.length > 2 && Math.hypot(first.x - last.x, first.y - last.y) <= 1;
+}
+
+/** Use every vertex of a short polyline and a fixed set of anchors on a dense stroke. */
+export function penAnchorIndices(points: Point[]): number[] {
+  if (points.length < 2) return [];
+  const length = points.length - (closedPenStroke(points) ? 1 : 0);
+  const count = Math.min(12, length);
+  return Array.from({ length: count }, (_, index) => Math.round((index * (length - 1)) / (count - 1)));
+}
+
+export function movePenAnchor(points: Point[], anchors: number[], index: number, delta: Point): Point[] {
+  const position = anchors.indexOf(index);
+  if (position === -1) return points;
+  const end = points.length - 1,
+    closed = closedPenStroke(points);
+  const previous = anchors[position - 1] ?? (closed ? (anchors.at(-1) ?? end) - end : index);
+  const next = anchors[position + 1] ?? (closed ? end : index);
+
+  return points.map((point, sample) => {
+    // At the seam, move both stored end samples so a closed outline stays closed.
+    const distance = previous <= 0 && closed && index === 0 && sample > next ? sample - end : sample;
+    if (distance !== index && (distance <= previous || distance >= next)) return point;
+    const influence =
+      distance === index
+        ? 1
+        : distance < index
+          ? (distance - previous) / (index - previous)
+          : (next - distance) / (next - index);
+    const weight = influence * influence * (3 - 2 * influence);
+    return {
+      x: Math.max(0, Math.min(1024, point.x + delta.x * weight)),
+      y: Math.max(0, Math.min(1024, point.y + delta.y * weight)),
+    };
+  });
 }
 
 /** Keep both stored coordinates and the visible rotated outline inside the printable sheet. */

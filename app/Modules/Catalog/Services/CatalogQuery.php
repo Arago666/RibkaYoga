@@ -6,6 +6,7 @@ use App\Modules\Access\PublicApi\CatalogWorkspace;
 use App\Modules\Catalog\Models\Asana;
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Collections\PublicApi\CollectionMembership;
+use App\Modules\Practices\PublicApi\SnapshotNames;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +19,7 @@ class CatalogQuery
 
     private const REFERENCE_PREFIX = 'ribka-icons-200-20261110:';
 
-    public function __construct(private CatalogWorkspace $workspace, private CatalogReader $reader, private Facets $facets, private CollectionMembership $collections) {}
+    public function __construct(private CatalogWorkspace $workspace, private CatalogReader $reader, private Facets $facets, private CollectionMembership $collections, private SnapshotNames $snapshotNames) {}
 
     public function input(Request $request): array
     {
@@ -43,6 +44,16 @@ class CatalogQuery
         }
         $input = $request->validate($rules);
         $input['library'] = $input['library'] ?? $this->workspace->library();
+        $input['q'] = $this->poseTitle($input['q'] ?? '');
+        if ($input['q'] !== '') {
+            $history = [];
+            foreach ($this->snapshotNames->inCurrentWorkspace() as $snapshot) {
+                if (str_contains($this->poseTitle($snapshot->name), $input['q'])) {
+                    $history[$snapshot->source_asana_id] = true;
+                }
+            }
+            $input['_history_ids'] = array_keys($history);
+        }
         foreach (Facets::DIMENSIONS as $dimension) {
             if (empty($input[$dimension])) {
                 continue;
@@ -78,7 +89,12 @@ class CatalogQuery
             'archived' => $query->whereNotNull('archived_at'), 'all' => null, default => $query->whereNull('archived_at'),
         };
         if (! empty($input['q'])) {
-            $query->where('normalized_search_text', 'like', Names::like($input['q']));
+            $query->where(function (Builder $search) use ($input) {
+                $search->where('normalized_search_text', 'like', Names::like($input['q']));
+                if (! empty($input['_history_ids'])) {
+                    $search->orWhereIn('id', $input['_history_ids']);
+                }
+            });
         }
         if (isset($input['_source_ids'])) {
             $query->whereIn('id', $input['_source_ids']);
@@ -176,6 +192,14 @@ class CatalogQuery
             str_starts_with($asana->import_key ?? '', self::REFERENCE_PREFIX) => 'reference',
             default => null,
         };
+    }
+
+    private function poseTitle(string $name): string
+    {
+        $normalized = Names::normalize($name);
+        return str_ends_with($normalized, ' (уточнить)')
+            ? trim(substr($normalized, 0, -strlen(' (уточнить)')))
+            : $normalized;
     }
 
     public function counts(array $input): array

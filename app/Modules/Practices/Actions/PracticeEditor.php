@@ -7,6 +7,7 @@ use App\Modules\Billing\PublicApi\Entitlements;
 use App\Modules\Catalog\PublicApi\AsanaReader;
 use App\Modules\Catalog\PublicApi\CatalogUsage;
 use App\Modules\Media\PublicApi\AssetStore;
+use App\Modules\Practices\PublicApi\NativeImages;
 use App\Modules\Practices\PublicApi\SnapshotClassifications;
 use App\Modules\Practices\Services\ExecutionParameters;
 use Illuminate\Database\Query\Builder;
@@ -473,10 +474,18 @@ class PracticeEditor
         return array_map(fn ($id) => $snapshots[$id], $ids);
     }
 
-    /** Legacy representation arguments remain accepted; new snapshots always use the canonical image. */
-    public function resolveCards(array $asanaIds, array $variantIds = [], array $illustration = ['style' => 'original', 'character' => 'neutral']): array
+    public function snapshotDrawing(string $id): ?array
     {
-        return DB::transaction(function () use ($asanaIds) {
+        $snapshot = $this->owned('practice_card_snapshots')->where('id', strtolower($id))->first();
+        abort_unless($snapshot, 404, 'Рисунок недоступен в этом пространстве.');
+
+        return app(NativeImages::class)->source($snapshot->image_asset_id);
+    }
+
+    /** Legacy representation arguments remain accepted; new snapshots always use the canonical image. */
+    public function resolveCards(array $asanaIds, array $variantIds = [], array $illustration = ['style' => 'original', 'character' => 'neutral'], ?int $expectedRevision = null): array
+    {
+        return DB::transaction(function () use ($asanaIds, $expectedRevision) {
             // Saved cycle clouds and drafts can still select a former starter card by its exact ID.
             $asanas = $this->asanas->findAvailableForHistory($asanaIds);
             $result = [];
@@ -485,6 +494,7 @@ class PracticeEditor
                 if (! $asana || ! empty($asana['archived_at'])) {
                     throw ValidationException::withMessages(['asana_ids' => 'Одна из асан недоступна или находится в архиве. Обновите библиотеку.']);
                 }
+                abort_if($expectedRevision !== null && $asana['revision'] !== $expectedRevision, 409, 'Карточка изменена в другом окне.');
                 $imageAssetId = $asana['image_asset_id'];
                 $result[] = $this->createCardSnapshot($id, $asana['name'], $imageAssetId) + [
                     'illustration_variant_id' => null, 'image_asset_id' => $imageAssetId,

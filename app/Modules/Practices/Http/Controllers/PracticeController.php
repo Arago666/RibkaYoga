@@ -75,6 +75,7 @@ class PracticeController
     {
         $data = $request->validate([
             'asana_ids' => ['required', 'array', 'list', 'min:1', 'max:100'], 'asana_ids.*' => ['required', 'uuid', 'distinct:ignore_case'],
+            'expected_revision' => ['sometimes', 'integer', 'min:1'],
             'illustration_variants' => ['sometimes', 'array', 'list', 'max:100'],
             'illustration_variants.*.asana_id' => ['required', 'uuid', 'distinct:ignore_case'],
             'illustration_variants.*.variant_id' => ['present', 'nullable', 'uuid'],
@@ -90,7 +91,7 @@ class PracticeController
             $variants[$asanaId] = $variant['variant_id'] ? strtolower($variant['variant_id']) : null;
         }
 
-        return response()->json(['data' => $this->editor->resolveCards($ids, $variants, $data['illustration'] ?? ['style' => 'original', 'character' => 'neutral'])], 201);
+        return response()->json(['data' => $this->editor->resolveCards($ids, $variants, $data['illustration'] ?? ['style' => 'original', 'character' => 'neutral'], isset($data['expected_revision']) ? (int) $data['expected_revision'] : null)], 201);
     }
 
     public function refreshPreview(string $id): JsonResponse
@@ -116,6 +117,11 @@ class PracticeController
         $input = $request->validate(['snapshot_ids' => 'required|array|list|min:1|max:100', 'snapshot_ids.*' => 'required|uuid|distinct:ignore_case']);
 
         return response()->json(['data' => $this->editor->readSnapshots($input['snapshot_ids'])]);
+    }
+
+    public function snapshotDrawing(string $id): JsonResponse
+    {
+        return response()->json(['data' => $this->editor->snapshotDrawing($id)])->header('Cache-Control', 'private, no-store');
     }
 
     public function rowIndex(Request $request): JsonResponse

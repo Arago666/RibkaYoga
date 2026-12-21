@@ -7,7 +7,6 @@ import variants as v
 from corrections import corrected
 ROOT=Path(__file__).resolve().parents[3]
 OUT=ROOT/'.runtime/local-redesign-20261115/artwork'
-OUT.mkdir(parents=True,exist_ok=True)
 # Every icon has an explicit anatomical family. The second set preserves the named variation.
 first='easyseat mountain tree chair warrior1 warrior2 warrior3 triangle side-angle forwardfold downdog kneeling cobra child cat cow staff seated-fold boat bridge plank chaturanga updog table puppy dolphin forearm-plank side-plank reverse-plank reverse-table sphinx locust bow camel half-camel wheel fish corpse constructive-rest legsup boundangle wide-seat janu seated-twist cowface lotus lotus firelog kneeling saddle reclined-boundangle supine-twist kneehug half-kneehug happy-baby supine-pigeon supine-handtoe anantasana banana crocodile reclined-easy eagle dancer pyramid wide-forwardfold half-forwardfold goddess star skandasana high-lunge low-lunge lizard half-split split pigeon pigeon pigeon pigeon gate halfmoon revolved-triangle revolved-chair revolved-side-angle reverse-warrior humble-warrior sugarcane bird-dog tiger thread-needle lion frog heron compass firefly crow crane side-crow scale scale peacock elephant eightangle koundinya1 bird-paradise standing-handtoe standing-handtoe standing-kneehug standing-split revolved-halfmoon triangle side-angle squat bharadvaja archer tortoise koundinya2 headstand headstand forearmstand handstand shoulderstand plow plow scorpion fish'.split()
 last='half-boat boat boat wildthing noose boat bridge bridge bridge downdog downdog downdog downdog downdog dolphin plank plank side-plank plank forearm-plank side-plank side-plank side-plank side-plank side-plank reverse-plank reverse-table locust locust locust frog cobra frog bow pigeon camel easyseat seated-fold wide-seat janu wide-seat easyseat easyseat easyseat easyseat lotus baddha-padma mountain kneeling child child child puppy puppy low-lunge low-lunge low-lunge low-lunge high-lunge high-lunge warrior3 warrior2 chair chair chair tree tree mountain standing-sidebend mountain forwardfold forwardfold wide-forwardfold supine-twist happy-baby'.split()
@@ -75,22 +74,7 @@ def document(key, paths, head):
  add('ellipse',[[x-rx,y-ry],[x+rx,y+ry]])
  return {'format':'ribka-drawing','version':2,'width':1024,'height':1024,'smoothing':0,'elements':elements}
 
-catalog=json.loads((ROOT/'resources/imports/asana-icons-200-20261110/catalog.json').read_text())
-prior=json.loads((ROOT/'resources/imports/figure-redraw-bold-20261105/manifest.json').read_text())['items']
-source=json.loads(gzip.decompress((ROOT/'.runtime/local-redesign-20261115/production.json.gz').read_bytes()))
-bykey={a['import_key']:a for a in source['tables']['catalog_asanas']}
-records=[]
-for item in prior:
- a=bykey[item['source_key']];p=g.PRIOR[item['index']];paths=[]
- for d in [p['torso'],*p['arms'],*p['legs'],p.get('neck','')]:
-  if d:paths.append((points(d),'#202820'))
- for extra in p.get('extra',[]):
-  if extra.get('d'):paths.append((points(extra['d']),'#202820'))
- for prop in p.get('props',[]):
-  if prop.get('d'):paths.append((points(prop['d']),'#55775f'))
- doc=document(a['import_key'],paths,p['head'])
- records.append({'id':a['id'],'key':a['import_key'],'name':a['name'],'family':None,'drawing':doc,'old_asset_id':a['current_image_asset_id'],'original_index':item['index']})
-for item in catalog:
+def reference_pose(item):
  n=item['number'];family=FAMILIES[n-1];base=deepcopy(g.BASE[family]);feature=v.features(item['english'],family)[0];feature.update(OVERRIDES.get(n,{}))
  if family=='low-lunge':base['legs'][1]=[[235,255],[105,455],[25,455]]
  # The reference names describe the base, not an additional generic arm/leg modification.
@@ -130,14 +114,40 @@ for item in catalog:
  if n==106:
   p={'head':[250,85],'torso':[[250,135],[250,315]],'arms':[[[250,135],[80,135]],[[250,135],[390,170],[450,245]]],'legs':[[[250,315],[250,470],[275,470]],[[250,315],[450,245],[475,250]]],'props':[]}
  p=corrected(n,p)
- x,y=p['head'];shoulder=p['torso'][0];distance=math.dist([x,y],shoulder);neck=[]
- if distance>28:neck=[[[x+(shoulder[0]-x)*27/distance,y+(shoulder[1]-y)*27/distance],shoulder]]
- paths=[(q,'#202820') for q in [*neck,p['torso'],*p['legs'],*p['arms']]]
- for prop in p.get('props',[]):
-  if prop.get('points'):paths.append((prop['points'],'#55775f'))
- a=bykey['ribka-icons-200-20261110:'+item['slug']]
- records.append({'id':a['id'],'key':a['import_key'],'name':a['name'],'family':family,'features':feature,'drawing':document(a['import_key'],paths,[x,y,27,27]),'old_asset_id':a['current_image_asset_id'],'number':n,'reference':item['source'],'description':item['description']})
-assert len(records)==353
-for r in records:(OUT/(r['id']+'.json')).write_text(json.dumps(r['drawing'],ensure_ascii=False))
-(OUT/'manifest.json').write_text(json.dumps([{k:v for k,v in r.items() if k!='drawing'} for r in records],ensure_ascii=False,indent=2))
-print('Prepared',len(records),'individual vector drawings')
+ return p,family,feature
+
+
+def main():
+ OUT.mkdir(parents=True,exist_ok=True)
+ catalog=json.loads((ROOT/'resources/imports/asana-icons-200-20261110/catalog.json').read_text())
+ prior=json.loads((ROOT/'resources/imports/figure-redraw-bold-20261105/manifest.json').read_text())['items']
+ source=json.loads(gzip.decompress((ROOT/'.runtime/local-redesign-20261115/production.json.gz').read_bytes()))
+ bykey={a['import_key']:a for a in source['tables']['catalog_asanas']}
+ records=[]
+ for item in prior:
+  a=bykey[item['source_key']];p=g.PRIOR[item['index']];paths=[]
+  for d in [p['torso'],*p['arms'],*p['legs'],p.get('neck','')]:
+   if d:paths.append((points(d),'#202820'))
+  for extra in p.get('extra',[]):
+   if extra.get('d'):paths.append((points(extra['d']),'#202820'))
+  for prop in p.get('props',[]):
+   if prop.get('d'):paths.append((points(prop['d']),'#55775f'))
+  doc=document(a['import_key'],paths,p['head'])
+  records.append({'id':a['id'],'key':a['import_key'],'name':a['name'],'family':None,'drawing':doc,'old_asset_id':a['current_image_asset_id'],'original_index':item['index']})
+ for item in catalog:
+  n=item['number'];p,family,feature=reference_pose(item)
+  x,y=p['head'];shoulder=p['torso'][0];distance=math.dist([x,y],shoulder);neck=[]
+  if distance>28:neck=[[[x+(shoulder[0]-x)*27/distance,y+(shoulder[1]-y)*27/distance],shoulder]]
+  paths=[(q,'#202820') for q in [*neck,p['torso'],*p['legs'],*p['arms']]]
+  for prop in p.get('props',[]):
+   if prop.get('points'):paths.append((prop['points'],'#55775f'))
+  a=bykey['ribka-icons-200-20261110:'+item['slug']]
+  records.append({'id':a['id'],'key':a['import_key'],'name':a['name'],'family':family,'features':feature,'drawing':document(a['import_key'],paths,[x,y,27,27]),'old_asset_id':a['current_image_asset_id'],'number':n,'reference':item['source'],'description':item['description']})
+ assert len(records)==353
+ for r in records:(OUT/(r['id']+'.json')).write_text(json.dumps(r['drawing'],ensure_ascii=False))
+ (OUT/'manifest.json').write_text(json.dumps([{k:v for k,v in r.items() if k!='drawing'} for r in records],ensure_ascii=False,indent=2))
+ print('Prepared',len(records),'individual vector drawings')
+
+
+if __name__ == "__main__":
+ main()

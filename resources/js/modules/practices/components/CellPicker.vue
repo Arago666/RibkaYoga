@@ -50,7 +50,12 @@ function saveName() {
 </script>
 
 <template>
-  <Modal :open="open" :title="hasCurrent ? 'Изменить асану' : 'Заполнить ячейку'" wide @close="emit('close')">
+  <Modal
+    :open="open"
+    :title="cell?.card ? 'Заменить асану' : hasCurrent ? 'Изменить название' : 'Заполнить ячейку'"
+    wide
+    @close="emit('close')"
+  >
     <section v-if="hasCurrent" class="current-asana" aria-label="Текущая асана в ячейке">
       <img v-if="cell?.card?.image_url" :src="cell.card.image_url" :alt="currentName" />
       <div v-else class="current-asana-text" aria-hidden="true"><Type :size="26" /></div>

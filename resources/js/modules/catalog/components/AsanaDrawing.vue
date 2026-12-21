@@ -14,6 +14,7 @@ import {
   Check,
   MousePointer2,
   Hand,
+  Move,
   Minus,
   Plus,
   Circle,
@@ -70,6 +71,8 @@ import {
   lineToCurve,
   mirrorElement,
   moveElement,
+  movePenAnchor,
+  penAnchorIndices,
   rotatePoint,
   rotationHandle,
   quadraticControlPoint,
@@ -98,7 +101,8 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-type Tool = Exclude<DrawingKind, 'image'> | 'asana' | 'select' | 'lasso' | 'rotate' | 'pan' | 'marker';
+type Tool =
+  Exclude<DrawingKind, 'image'> | 'asana' | 'select' | 'lasso' | 'rotate' | 'hand' | 'pan' | 'marker';
 interface Snapshot {
   drawing: DrawingDocument;
   brushWidth: number;
@@ -150,7 +154,7 @@ const headCenter = computed(() => drawingHeadCenter(drawing.value.elements));
 const guides = ref<DrawingGuide[]>([]),
   snapLabel = ref<string | null>(null);
 const branch = ref<{ start: Point; segment?: [Point, Point] } | null>(null);
-const showSelection = computed(() => ['asana', 'select', 'lasso', 'rotate'].includes(tool.value));
+const showSelection = computed(() => ['asana', 'select', 'lasso', 'rotate', 'hand'].includes(tool.value));
 const brushWidth = ref(5),
   brushColor = ref('#111111'),
   brushOpacity = ref(1);
@@ -232,7 +236,7 @@ const tools = [
   { id: 'line', label: 'Линия', hint: 'Провести прямую линию (L)', icon: Minus },
   { id: 'curve', label: 'Кривая', hint: 'Нарисовать изгиб и изменить его точки (C)', icon: Spline },
   { id: 'ellipse', label: 'Круг', hint: 'Нарисовать круг или эллипс (O)', icon: Circle },
-  { id: 'pan', label: 'Рука', hint: 'Двигать увеличенный лист (H или пробел)', icon: Hand },
+  { id: 'hand', label: 'Рука', hint: 'Переместить фигуру внутри листа (H)', icon: Hand },
 ] as const;
 const kindNames: Record<DrawingKind, string> = {
   pen: 'Линия от руки',
@@ -243,16 +247,22 @@ const kindNames: Record<DrawingKind, string> = {
   figure: 'Человечек',
   image: 'Фото',
 };
-const editablePoints = computed(() =>
-  selected.value && ['line', 'curve', 'figure'].includes(selected.value.kind)
-    ? selected.value.points.map((point, index) => ({
-        ...(selected.value!.kind === 'curve' && index === 1
-          ? curveMidpoint(selected.value!)
-          : worldPoint(point, selected.value!)),
-        index,
-      }))
-    : [],
-);
+const editablePoints = computed(() => {
+  const element = selected.value;
+  if (!element) return [];
+  const indices =
+    element.kind === 'pen'
+      ? penAnchorIndices(element.points)
+      : ['line', 'curve', 'figure'].includes(element.kind)
+        ? element.points.map((_, index) => index)
+        : [];
+  return indices.map((index) => ({
+    ...(element.kind === 'curve' && index === 1
+      ? curveMidpoint(element)
+      : worldPoint(element.points[index], element)),
+    index,
+  }));
+});
 const corners = computed(() =>
   multiple.value ? frameCorners(groupBounds.value) : selected.value ? selectionCorners(selected.value) : [],
 );
@@ -339,12 +349,13 @@ function commit(before = lastSnapshot) {
   scheduleRender();
 }
 function restoreSnapshot(value: string) {
+  // History is written locally by snapshot(). Restore its working state exactly.
   const state = JSON.parse(value) as Snapshot;
-  drawing.value = parseDrawing(state.drawing);
+  drawing.value = state.drawing;
   brushWidth.value = state.brushWidth;
   brushColor.value = state.brushColor ?? '#111111';
   brushOpacity.value = state.brushOpacity ?? 1;
-  if (!selected.value) selectedId.value = null;
+  setSelection(selectedIds.value);
   pointIndex.value = 0;
   branch.value = null;
   guides.value = [];
@@ -725,7 +736,7 @@ function near(a: Point, b: Point, radius = hitRadius()): boolean {
   return Math.hypot(a.x - b.x, a.y - b.y) <= radius;
 }
 function setTool(value: Tool) {
-  if (locked.value || interacting.value || (fixedSheet.value && value === 'pan')) return;
+  if (locked.value || interacting.value || (value === 'pan' && (fixedSheet.value || zoom.value <= 1))) return;
   tool.value = value;
   if (value === 'marker') setSelection([]);
   branch.value = null;
@@ -885,7 +896,7 @@ function begin(event: PointerEvent) {
   const point = pointFromEvent(event);
   const base: Interaction = { mode: 'pan', pointer: event.pointerId, start: point, before: snapshot() };
   if (tool.value === 'pan' || spacePan.value || event.button === 1) {
-    if (fixedSheet.value) return;
+    if (fixedSheet.value || zoom.value <= 1 || event.button === 2) return;
     capture(event, { ...base, start: { x: event.clientX, y: event.clientY }, pan: { ...pan.value } });
     return;
   }
@@ -893,6 +904,37 @@ function begin(event: PointerEvent) {
     if (!['asana', 'line', 'curve', 'select'].includes(tool.value)) return;
     const endpoint = endpointAt(point);
     if (endpoint) beginDrawing(event, base, 'line', endpoint.point, endpoint.segment);
+    return;
+  }
+  if (tool.value === 'hand') {
+    const found = elementAt(point);
+    const bounds = groupBounds.value;
+    const insideSelection =
+      selectedElements.value.length > 0 &&
+      point.x >= bounds.x &&
+      point.x <= bounds.x + bounds.width &&
+      point.y >= bounds.y &&
+      point.y <= bounds.y + bounds.height;
+    const selectionBefore = [...selectedIds.value];
+    if (!found && !insideSelection) {
+      setSelection([]);
+      return;
+    }
+    if (found && (!selectedIds.value.includes(found.id) || selectedElements.value.length === 1)) {
+      const elements = drawing.value.elements;
+      // Older asana cards can represent one figure as separate, ungrouped strokes.
+      const singleDrawing =
+        !props.sketchbook &&
+        elements.every((item) => !item.group_id && item.kind !== 'figure' && item.kind !== 'image');
+      if (singleDrawing) setSelection(elements.map((item) => item.id));
+      else toggleSelection(found);
+    }
+    capture(event, {
+      ...base,
+      mode: 'group-move',
+      originals: JSON.parse(JSON.stringify(selectedElements.value)),
+      selectionBefore,
+    });
     return;
   }
   if (branch.value) {
@@ -983,7 +1025,10 @@ function begin(event: PointerEvent) {
   if (tool.value === 'select' || tool.value === 'asana') {
     const element = selected.value;
     if (element && !event.shiftKey && !additiveSelection.value) {
-      const node = editablePoints.value.find((handle) => near(handle, point));
+      const node = editablePoints.value
+        .map((handle) => ({ ...handle, distance: Math.hypot(handle.x - point.x, handle.y - point.y) }))
+        .filter((handle) => handle.distance <= hitRadius())
+        .sort((a, b) => a.distance - b.distance)[0];
       if (node) {
         pointIndex.value = node.index;
         capture(event, {
@@ -1072,10 +1117,10 @@ function move(event: PointerEvent) {
   if (!interaction || interaction.pointer !== event.pointerId || !canvas.value) return;
   const state = interaction;
   if (state.mode === 'pan') {
-    pan.value = {
+    pan.value = constrainPan({
       x: state.pan!.x + event.clientX - state.start.x,
       y: state.pan!.y + event.clientY - state.start.y,
-    };
+    });
     return;
   }
   const point = pointFromEvent(event);
@@ -1203,6 +1248,16 @@ function move(event: PointerEvent) {
     snapLabel.value = `${Math.round(((rotation + 540) % 360) - 180)}°`;
     replaceSelected({ ...original, rotation: ((rotation + 540) % 360) - 180 });
   } else if (state.mode === 'point') {
+    if (original.kind === 'pen') {
+      const delta = rotatePoint(
+        { x: point.x - state.start.x, y: point.y - state.start.y },
+        { x: 0, y: 0 },
+        -original.rotation,
+      );
+      const points = movePenAnchor(original.points, penAnchorIndices(original.points), state.index!, delta);
+      replaceSelected(editPoints(original, points));
+      return;
+    }
     const world =
       original.kind === 'line'
         ? snappedPoint(
@@ -1313,6 +1368,7 @@ function finish(event?: PointerEvent) {
 function cancelInteraction(event?: PointerEvent) {
   if (!interaction || (event && event.pointerId !== interaction.pointer)) return;
   const state = interaction;
+  if (state.mode === 'pan' && state.pan) pan.value = state.pan;
   if (state.original) replaceSelected(state.original);
   if (state.originals) replaceMany(state.originals);
   if (state.selectionBefore) setSelection(state.selectionBefore);
@@ -1602,14 +1658,23 @@ function nudge(dx: number, dy: number, node = false) {
   }
   const original = selected.value!;
   if (node && editablePoints.value.length) {
-    const index = Math.min(pointIndex.value, original.points.length - 1),
-      points = original.points.map((point) => ({ ...point }));
+    const index =
+      editablePoints.value.find((point) => point.index === pointIndex.value)?.index ??
+      editablePoints.value[0].index;
     const destination = rotatePoint({ x: dx, y: dy }, { x: 0, y: 0 }, -original.rotation);
-    const factor = original.kind === 'curve' && index === 1 ? 2 : 1;
-    points[index] = clampPoint({
-      x: points[index].x + destination.x * factor,
-      y: points[index].y + destination.y * factor,
-    });
+    const points =
+      original.kind === 'pen'
+        ? movePenAnchor(
+            original.points,
+            editablePoints.value.map((point) => point.index),
+            index,
+            destination,
+          )
+        : original.points.map((point, position) => {
+            if (position !== index) return point;
+            const factor = original.kind === 'curve' && index === 1 ? 2 : 1;
+            return clampPoint({ x: point.x + destination.x * factor, y: point.y + destination.y * factor });
+          });
     replaceSelected(editPoints(original, points));
   } else replaceSelected(moveElement(original, dx, dy));
   commit();
@@ -1627,12 +1692,27 @@ function setZoom(next: number, anchor?: Point) {
   }
   const focus = anchor ?? { x: viewport.value.clientWidth / 2, y: viewport.value.clientHeight / 2 };
   const ratio = limited / zoom.value;
-  pan.value = { x: focus.x - (focus.x - pan.value.x) * ratio, y: focus.y - (focus.y - pan.value.y) * ratio };
+  pan.value = constrainPan(
+    { x: focus.x - (focus.x - pan.value.x) * ratio, y: focus.y - (focus.y - pan.value.y) * ratio },
+    limited,
+  );
   zoom.value = limited;
+  if (zoom.value <= 1 && tool.value === 'pan') setTool('hand');
+}
+function constrainPan(position: Point, scale = zoom.value): Point {
+  if (!viewport.value) return position;
+  const width = canvasWidth.value * scale;
+  const x = viewport.value.clientWidth - width,
+    y = viewport.value.clientHeight - width;
+  return {
+    x: x >= 0 ? x / 2 : Math.max(x, Math.min(0, position.x)),
+    y: y >= 0 ? y / 2 : Math.max(y, Math.min(0, position.y)),
+  };
 }
 function resetView() {
   zoom.value = 1;
   pan.value = { x: 0, y: 0 };
+  if (tool.value === 'pan') setTool('hand');
 }
 function wheel(event: WheelEvent) {
   if (fixedSheet.value || locked.value || interacting.value || !viewport.value) return;
@@ -1645,7 +1725,7 @@ function wheel(event: WheelEvent) {
     });
   } else if (zoom.value > 1) {
     event.preventDefault();
-    pan.value = { x: pan.value.x - event.deltaX, y: pan.value.y - event.deltaY };
+    pan.value = constrainPan({ x: pan.value.x - event.deltaX, y: pan.value.y - event.deltaY });
   }
 }
 function keydown(event: KeyboardEvent) {
@@ -1668,9 +1748,11 @@ function keydown(event: KeyboardEvent) {
   if (interacting.value) return;
   if (command && physicalKey === 'z') {
     event.preventDefault();
+    event.stopPropagation();
     event.shiftKey ? redo() : undo();
   } else if (command && physicalKey === 'y') {
     event.preventDefault();
+    event.stopPropagation();
     redo();
   } else if (command && physicalKey === 'd') {
     event.preventDefault();
@@ -1693,7 +1775,13 @@ function keydown(event: KeyboardEvent) {
   } else if (command && physicalKey === 'g') {
     event.preventDefault();
     event.shiftKey ? ungroupSelected() : groupSelected();
-  } else if (!command && event.code === 'Space' && !target.closest('button,a,summary')) {
+  } else if (
+    !command &&
+    !fixedSheet.value &&
+    zoom.value > 1 &&
+    event.code === 'Space' &&
+    !target.closest('button,a,summary')
+  ) {
     event.preventDefault();
     spacePan.value = true;
   } else if (!command && !event.altKey) {
@@ -1706,7 +1794,7 @@ function keydown(event: KeyboardEvent) {
       l: 'line',
       c: 'curve',
       o: 'ellipse',
-      h: 'pan',
+      h: 'hand',
       q: 'lasso',
     };
     if (physicalKey === 'b') {
@@ -1734,7 +1822,7 @@ function keydown(event: KeyboardEvent) {
   }
 }
 function keyup(event: KeyboardEvent) {
-  if (!fixedSheet.value && event.code === 'Space') spacePan.value = false;
+  if (event.code === 'Space') spacePan.value = false;
 }
 function blur() {
   spacePan.value = false;
@@ -1849,7 +1937,6 @@ function collapse() {
 }
 watch(fixedSheet, (fixed) => {
   if (fixed) {
-    if (tool.value === 'pan') tool.value = 'select';
     spacePan.value = false;
     resetView();
   }
@@ -1950,9 +2037,7 @@ onBeforeUnmount(() => {
             <fieldset class="drawing-controls drawing-primary-controls" :disabled="locked || interacting">
               <div class="toolbar tools" aria-label="Инструменты рисунка">
                 <button
-                  v-for="item in tools.filter(
-                    (item) => (!fixedSheet || item.id !== 'pan') && (sketchbook || item.id !== 'marker'),
-                  )"
+                  v-for="item in tools.filter((item) => sketchbook || item.id !== 'marker')"
                   :key="item.id"
                   type="button"
                   class="tool-button"
@@ -2347,6 +2432,18 @@ onBeforeUnmount(() => {
                 <Plus :size="18" />
               </button>
               <button
+                v-if="!fixedSheet && zoom > 1"
+                type="button"
+                class="btn"
+                :class="tool === 'pan' ? 'btn-secondary' : 'btn-ghost'"
+                title="Сдвиг увеличенного листа (пробел или средняя кнопка мыши)"
+                :aria-pressed="tool === 'pan'"
+                :disabled="locked || interacting"
+                @click="setTool(tool === 'pan' ? 'hand' : 'pan')"
+              >
+                <Move :size="18" /> Сдвиг вида
+              </button>
+              <button
                 type="button"
                 class="btn btn-ghost"
                 :disabled="locked || interacting"
@@ -2366,16 +2463,16 @@ onBeforeUnmount(() => {
               ref="viewport"
               class="drawing-viewport"
               :class="{
-                panning: !fixedSheet && (tool === 'pan' || spacePan),
+                panning: tool === 'hand' || (!fixedSheet && zoom > 1 && (tool === 'pan' || spacePan)),
                 selecting: tool === 'select' || tool === 'lasso',
                 rotating: tool === 'rotate',
-                drawing: !['select', 'lasso', 'rotate', 'pan'].includes(tool),
+                drawing: !['select', 'lasso', 'rotate', 'hand', 'pan'].includes(tool),
               }"
               @pointerdown.prevent="begin"
               @pointermove.prevent="move"
               @pointerup="finish"
               @pointercancel="cancelInteraction"
-              @lostpointercapture="finish"
+              @lostpointercapture="cancelInteraction"
               @contextmenu.prevent
               @dblclick.prevent="doubleClick"
               @wheel="wheel"
@@ -2437,44 +2534,46 @@ onBeforeUnmount(() => {
                   aria-hidden="true"
                 >
                   <polygon :points="polygon" class="selection-box" />
-                  <line
-                    v-if="rotateHandle"
-                    :x1="(corners[0].x + corners[1].x) / 2"
-                    :y1="(corners[0].y + corners[1].y) / 2"
-                    :x2="rotateHandle.x"
-                    :y2="rotateHandle.y"
-                    class="selection-box"
-                  />
-                  <circle
-                    v-if="rotateHandle"
-                    :cx="rotateHandle.x"
-                    :cy="rotateHandle.y"
-                    :r="hitRadius() * 0.72"
-                    class="rotate-handle"
-                  />
-                  <rect
-                    v-for="(corner, index) in corners"
-                    :key="`corner-${index}`"
-                    :x="corner.x - hitRadius() * 0.55"
-                    :y="corner.y - hitRadius() * 0.55"
-                    :width="hitRadius() * 1.1"
-                    :height="hitRadius() * 1.1"
-                    class="resize-handle"
-                  />
-                  <polyline
-                    v-if="selected?.kind === 'curve'"
-                    :points="editablePoints.map((point) => `${point.x},${point.y}`).join(' ')"
-                    class="curve-guide"
-                  />
-                  <circle
-                    v-for="point in editablePoints"
-                    :key="`point-${point.index}`"
-                    :cx="point.x"
-                    :cy="point.y"
-                    :r="hitRadius() * 0.68"
-                    class="point-handle"
-                    :class="{ active: point.index === pointIndex }"
-                  />
+                  <template v-if="tool !== 'hand'">
+                    <line
+                      v-if="rotateHandle"
+                      :x1="(corners[0].x + corners[1].x) / 2"
+                      :y1="(corners[0].y + corners[1].y) / 2"
+                      :x2="rotateHandle.x"
+                      :y2="rotateHandle.y"
+                      class="selection-box"
+                    />
+                    <circle
+                      v-if="rotateHandle"
+                      :cx="rotateHandle.x"
+                      :cy="rotateHandle.y"
+                      :r="hitRadius() * 0.72"
+                      class="rotate-handle"
+                    />
+                    <rect
+                      v-for="(corner, index) in corners"
+                      :key="`corner-${index}`"
+                      :x="corner.x - hitRadius() * 0.55"
+                      :y="corner.y - hitRadius() * 0.55"
+                      :width="hitRadius() * 1.1"
+                      :height="hitRadius() * 1.1"
+                      class="resize-handle"
+                    />
+                    <polyline
+                      v-if="selected?.kind === 'curve'"
+                      :points="editablePoints.map((point) => `${point.x},${point.y}`).join(' ')"
+                      class="curve-guide"
+                    />
+                    <circle
+                      v-for="point in editablePoints"
+                      :key="`point-${point.index}`"
+                      :cx="point.x"
+                      :cy="point.y"
+                      :r="hitRadius() * 0.68"
+                      class="point-handle"
+                      :class="{ active: point.index === pointIndex }"
+                    />
+                  </template>
                 </svg>
               </div>
               <output v-if="snapLabel" class="snap-status" role="status">{{ snapLabel }}</output>
@@ -2510,6 +2609,9 @@ onBeforeUnmount(() => {
             </p>
             <p class="muted help" v-else-if="tool === 'ellipse'">
               Потяните по диагонали для круга или эллипса. Shift сохраняет круглую форму.
+            </p>
+            <p class="muted help" v-else-if="tool === 'hand'">
+              Потяните за фигуру, чтобы переместить её по листу. Одно перемещение можно отменить.
             </p>
             <p class="muted help" v-else-if="tool === 'pan'">
               Двигайте лист мышью или пальцем. Масштаб меняется кнопками «−» и «+».
@@ -2653,8 +2755,8 @@ onBeforeUnmount(() => {
               <div v-if="editablePoints.length" class="joint-controls">
                 <label
                   >Точка<AppSelect v-model.number="pointIndex" class="select">
-                    <option v-for="(name, index) in pointNames" :key="index" :value="index">
-                      {{ name }}
+                    <option v-for="(point, index) in editablePoints" :key="point.index" :value="point.index">
+                      {{ selected.kind === 'pen' ? `Точка ${index + 1}` : pointNames[point.index] }}
                     </option>
                   </AppSelect></label
                 >
@@ -3029,13 +3131,6 @@ onBeforeUnmount(() => {
   border: 1px solid var(--line);
   border-radius: var(--field-radius);
   background-color: var(--surface-soft);
-  background-image:
-    linear-gradient(45deg, var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%),
-    linear-gradient(45deg, var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%);
-  background-position:
-    0 0,
-    8px 8px;
-  background-size: 16px 16px;
   touch-action: none;
 }
 .drawing-surface {

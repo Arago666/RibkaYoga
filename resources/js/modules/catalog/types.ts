@@ -54,6 +54,14 @@ export interface Asana {
   facet_values?: import('./facets').FacetValue[];
   favorite?: boolean;
 }
+export interface AsanaCopy {
+  id: string;
+  name: string;
+  workspace_id: string;
+  image_url: string;
+  drawing_source: DrawingDocument | null;
+  source?: Asana;
+}
 export type RelationKind = 'simpler' | 'harder' | 'preparation' | 'follow_up' | 'compensation' | 'variation';
 export interface AsanaRelation {
   asana_id: string;

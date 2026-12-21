@@ -17,6 +17,7 @@ import {
   Library,
   List,
   MoreHorizontal,
+  Pencil,
   Plus,
   Printer,
   Redo2,
@@ -34,7 +35,8 @@ import {
 } from '@lucide/vue';
 import AppShell from '@/shared/AppShell.vue';
 import Modal from '@/shared/Modal.vue';
-import { api } from '@/shared/api';
+import { api, ApiError } from '@/shared/api';
+import AsanaEditDialog from '@/modules/catalog/components/AsanaEditDialog.vue';
 import AsanaPalette from '../components/AsanaPalette.vue';
 import CellPicker from '../components/CellPicker.vue';
 import SequenceRow from '../components/SequenceRow.vue';
@@ -42,6 +44,7 @@ import ArrowSymbol from '../components/ArrowSymbol.vue';
 import ExecutionDialog from '../components/ExecutionDialog.vue';
 import SecondsControl from '../components/SecondsControl.vue';
 import { formatSequenceTime, practiceTiming } from '../sequenceTiming';
+import { joinCellNote, splitCellNote } from '../cellNotation';
 import ActionMenu from '@/shared/ActionMenu.vue';
 import FragmentPicker, {
   type FragmentSource,
@@ -81,7 +84,13 @@ import {
   type Snapshot,
   type TransitionRelation,
 } from '../types';
-import { relationLabels, type Asana, type AsanaRelation, type Page } from '@/modules/catalog/types';
+import {
+  relationLabels,
+  type Asana,
+  type AsanaCopy,
+  type AsanaRelation,
+  type Page,
+} from '@/modules/catalog/types';
 
 const props = withDefaults(defineProps<{ documentId: string; rowMode?: boolean }>(), { rowMode: false });
 const embedded = new URL(window.location.href).searchParams.get('embedded') === '1';
@@ -123,6 +132,10 @@ const {
 const activeCell = ref<string | null>(null),
   mobilePalette = ref(false),
   notice = ref('');
+const editingCard = ref<Asana | null>(null);
+const editingCopy = ref<AsanaCopy | null>(null);
+const loadingCellAsana = ref(false);
+let editingCell: { id: string; snapshotId: string } | null = null;
 // Keep the action target while its temporary focus highlight has already ended.
 const highlightedCell = ref<string | null>(null);
 const heldSelection = ref(false);
@@ -701,7 +714,10 @@ function addSequencePose(rowId: string) {
   target ??= row.cells.find((cell) => !occupied(cell));
   if (target) selectCell(target.id);
 }
-function sequenceCellAction(id: string, action: 'edit' | 'timing' | 'up' | 'down' | 'move' | 'clear') {
+function sequenceCellAction(
+  id: string,
+  action: 'edit' | 'edit-asana' | 'timing' | 'up' | 'down' | 'move' | 'clear',
+) {
   if (locked.value || annotationMode.value || pendingCells.value.has(id)) return;
   const found = findCell(id);
   if (!found || !cellFilled(found.cell)) return;
@@ -720,9 +736,72 @@ function sequenceCellAction(id: string, action: 'edit' | 'timing' | 'up' | 'down
       );
     }
   } else if (action === 'edit') openPicker(id);
+  else if (action === 'edit-asana') void editCellAsana(id);
   else if (action === 'timing') openExecution();
   else if (action === 'move') transfer.value = { mode: 'move', source: id };
   else clearCell(id);
+}
+async function editCellAsana(id: string) {
+  const saved = findCell(id)?.cell.card;
+  if (!saved || locked.value || annotationMode.value || pendingCells.value.has(id) || loadingCellAsana.value)
+    return;
+  closePicker();
+  mobilePalette.value = false;
+  loadingCellAsana.value = true;
+  try {
+    let source: Asana | undefined;
+    if (saved.source_asana_id) {
+      try {
+        source = (await api<{ data: Asana }>(`/api/asanas/${saved.source_asana_id}`)).data;
+      } catch (failure) {
+        if (!(failure instanceof ApiError) || ![403, 404].includes(failure.status)) throw failure;
+      }
+    }
+    const sameImage = source?.image_url === saved.image_url;
+    const editable =
+      sameImage && source?.can_edit && !source.archived_at && source.name === saved.name ? source : null;
+    let copy: AsanaCopy | null = null;
+    if (!editable) {
+      const context = await api<{ personal_workspace_id: string | null }>('/api/asanas/catalog-context');
+      if (!context.personal_workspace_id)
+        throw new Error('Создать личную копию может владелец рабочего пространства.');
+      const drawing =
+        sameImage && source?.drawing_source
+          ? source.drawing_source
+          : (await api<{ data: AsanaCopy['drawing_source'] }>(`/api/editor/snapshots/${saved.id}/drawing`))
+              .data;
+      copy = {
+        id: saved.id,
+        name: saved.name,
+        image_url: saved.image_url,
+        workspace_id: context.personal_workspace_id,
+        drawing_source: drawing,
+        source,
+      };
+    }
+    if (!alive || locked.value || findCell(id)?.cell.card_snapshot_id !== saved.id) return;
+    editingCell = { id, snapshotId: saved.id };
+    editingCard.value = editable;
+    editingCopy.value = copy;
+  } catch (failure) {
+    message(failure instanceof Error ? failure.message : 'Не удалось открыть асану для редактирования.');
+  } finally {
+    loadingCellAsana.value = false;
+  }
+}
+function closeCellAsana() {
+  editingCell = null;
+  editingCard.value = null;
+  editingCopy.value = null;
+}
+async function applyEditedAsana(card: Asana) {
+  const target = editingCell;
+  if (!target) return;
+  if (!(await insertAsana(card.id, target.id, target.snapshotId, card.revision))) {
+    message(
+      'Карточка сохранена в библиотеке. Чтобы обновить ячейку, выберите сохранённую карточку через «Заменить асану».',
+    );
+  }
 }
 function openPicker(id: string) {
   if (locked.value || annotationMode.value || !findCell(id)) return;
@@ -821,12 +900,18 @@ function moveContent(from: string, to: string, copy = false) {
     if (!copy) Object.assign(source, previous);
   });
 }
-async function insertAsana(asanaId: string, targetId = activeCell.value): Promise<boolean> {
+async function insertAsana(
+  asanaId: string,
+  targetId = activeCell.value,
+  editedSnapshot?: string,
+  asanaRevision?: number,
+): Promise<boolean> {
   if (!targetId || !findCell(targetId)) {
     message('Сначала выберите ячейку в последовательности.');
     return false;
   }
   if (locked.value) return false;
+  if (editedSnapshot && findCell(targetId)?.cell.card_snapshot_id !== editedSnapshot) return false;
   const token = uid();
   tokens.set(targetId, token);
   syncPending();
@@ -836,21 +921,22 @@ async function insertAsana(asanaId: string, targetId = activeCell.value): Promis
       method: 'POST',
       body: JSON.stringify({
         asana_ids: [asanaId],
+        expected_revision: asanaRevision,
       }),
       signal: AbortSignal.timeout(30000),
     });
     if (!alive || tokens.get(targetId) !== token || locked.value) return false;
+    if (editedSnapshot && findCell(targetId)?.cell.card_snapshot_id !== editedSnapshot) return false;
     const card = result.data[0];
     if (!card) throw new Error('Не удалось добавить карточку.');
     edit(() => {
       const found = findCell(targetId);
       if (found)
         Object.assign(found.cell, {
-          ...executionParameters(),
+          ...(editedSnapshot ? {} : { ...executionParameters(), note: null }),
           card: clone(card),
           card_snapshot_id: card.id,
           custom_name: null,
-          note: null,
         });
     });
     mobilePalette.value = false;
@@ -1198,10 +1284,14 @@ function cellNote() {
   const id = activeCell.value;
   const found = id ? findCell(id) : null;
   if (!found || !cellFilled(found.cell)) return;
-  prompt('Подпись к ячейке', found.cell.note, (value) =>
+  const { caption } = splitCellNote(found.cell.note);
+  prompt('Подпись к ячейке', caption, (value) =>
     edit(() => {
       const cell = findCell(id!)?.cell;
-      if (cell) cell.note = value.slice(0, 160) || null;
+      if (cell && value !== caption) {
+        const { transitions } = splitCellNote(cell.note);
+        cell.note = joinCellNote(value, transitions);
+      }
     }),
   );
 }
@@ -1602,6 +1692,7 @@ function refreshConflict() {
   );
 }
 function keydown(event: KeyboardEvent) {
+  if (event.defaultPrevented || editingCard.value || editingCopy.value) return;
   const target = event.target as HTMLElement;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
     event.preventDefault();
@@ -2074,8 +2165,22 @@ onBeforeUnmount(() => {
           aria-label="Действия с выбранной ячейкой"
         >
           <span class="selected-label">{{ cellLabel(selected.cell) }}</span>
+          <button
+            v-if="selected.cell.card"
+            class="btn btn-ghost"
+            :disabled="loadingCellAsana || pendingCells.has(selected.cell.id)"
+            @click="editCellAsana(selected.cell.id)"
+          >
+            <Pencil :size="15" />Редактировать асану
+          </button>
           <button class="btn btn-ghost" @click="openPicker(selected.cell.id)">
-            <Library :size="15" />{{ cellFilled(selected.cell) ? 'Изменить' : 'Заполнить ячейку' }}
+            <Library :size="15" />{{
+              selected.cell.card
+                ? 'Заменить асану'
+                : selected.cell.custom_name
+                  ? 'Изменить название'
+                  : 'Заполнить ячейку'
+            }}
           </button>
           <button v-if="cellFilled(selected.cell)" class="btn btn-ghost" @click="clearCell(selected.cell.id)">
             <Trash2 :size="15" />{{ selected.cell.card ? 'Удалить асану' : 'Удалить название' }}
@@ -2323,6 +2428,13 @@ onBeforeUnmount(() => {
       @custom="pickCustomName"
       @fragment="pickFragment"
       @remove="removePickedAsana"
+    />
+    <AsanaEditDialog
+      v-if="editingCard || editingCopy"
+      :card="editingCard"
+      :copy="editingCopy"
+      @close="closeCellAsana"
+      @saved="applyEditedAsana"
     />
     <Modal :open="!!modalKind" :title="modalTitle" @close="!modalBusy && (modalKind = '')">
       <div v-if="modalError" class="error-banner">{{ modalError }}</div>

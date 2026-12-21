@@ -7,6 +7,7 @@ import {
   Plus,
   GripVertical,
   MoreHorizontal,
+  Pencil,
   ArrowUp,
   ArrowDown,
   Copy,
@@ -26,6 +27,7 @@ import {
   type Cell,
 } from '../types';
 import { formatSequenceTime } from '../sequenceTiming';
+import { splitCellNote } from '../cellNotation';
 import CellArrow from './CellArrow.vue';
 import SecondsControl from './SecondsControl.vue';
 import { useCellLongPress } from '../composables/useCellLongPress';
@@ -61,13 +63,14 @@ const emit = defineEmits<{
   dropRow: [event: DragEvent];
   timing: [id: string, field: 'duration_seconds' | 'rest_seconds', value: number | null];
   addPose: [];
-  cellAction: [id: string, action: 'edit' | 'timing' | 'up' | 'down' | 'move' | 'clear'];
+  cellAction: [id: string, action: 'edit' | 'edit-asana' | 'timing' | 'up' | 'down' | 'move' | 'clear'];
 }>();
 const showEmpty = ref(false);
 const positions = computed(() =>
   props.row.cells.map((cell, index) => ({
     cell,
     index,
+    notation: splitCellNote(cell.note),
     visible:
       cellFilled(cell) || Boolean(cell.group_key || cell.arrow_direction) || props.pending.has(cell.id),
   })),
@@ -183,7 +186,7 @@ function closeMenu(event: MouseEvent) {
       <div class="cells-scroll">
         <div :class="['cells-grid', { 'timing-grid': timingMode }]">
           <div
-            v-for="{ cell, index } in shownPositions"
+            v-for="({ cell, index, notation }, visibleIndex) in shownPositions"
             :key="cell.id"
             :class="['cell-column', { 'timing-column': timingMode }]"
           >
@@ -208,7 +211,7 @@ function closeMenu(event: MouseEvent) {
                   :aria-disabled="disabled"
                   :aria-description="
                     list && cellFilled(cell)
-                      ? [poseDetails(cell), cell.note].filter(Boolean).join('. ')
+                      ? [poseDetails(cell), notation.caption].filter(Boolean).join('. ')
                       : undefined
                   "
                   :data-editor-cell="cell.id"
@@ -255,7 +258,7 @@ function closeMenu(event: MouseEvent) {
                       <small v-if="cellFilled(cell) && !pending.has(cell.id) && poseDetails(cell)">
                         {{ poseDetails(cell) }}
                       </small>
-                      <small v-if="cell.note && !pending.has(cell.id)">{{ cell.note }}</small>
+                      <small v-if="notation.caption && !pending.has(cell.id)">{{ notation.caption }}</small>
                     </span>
                   </template>
                   <template v-else>
@@ -272,7 +275,7 @@ function closeMenu(event: MouseEvent) {
                         >Асана</span
                       ></template
                     >
-                    <span v-if="cell.note" class="note-indicator"><StickyNote :size="11" /></span>
+                    <span v-if="notation.caption" class="note-indicator"><StickyNote :size="11" /></span>
                   </template>
                 </button>
               </TooltipTrigger>
@@ -286,7 +289,7 @@ function closeMenu(event: MouseEvent) {
                   position-strategy="fixed"
                 >
                   {{ cellLabel(cell) }}
-                  <span v-if="cell.note" class="cell-tooltip-note">{{ cell.note }}</span>
+                  <span v-if="notation.caption" class="cell-tooltip-note">{{ notation.caption }}</span>
                 </TooltipContent>
               </TooltipPortal>
             </TooltipRoot>
@@ -298,6 +301,9 @@ function closeMenu(event: MouseEvent) {
               data-cell-actions
               :label="`Действия: ${cellLabel(cell)}`"
             >
+              <button v-if="cell.card" @click="emit('cellAction', cell.id, 'edit-asana')">
+                <Pencil :size="16" />Редактировать асану
+              </button>
               <button @click="emit('cellAction', cell.id, 'edit')">
                 {{ cell.card ? 'Заменить асану' : 'Изменить название' }}
               </button>
@@ -346,6 +352,13 @@ function closeMenu(event: MouseEvent) {
                 Сейчас переход по дыханиям. Изменение времени включит таймер.
               </p>
             </div>
+            <span
+              v-if="notation.transitions.length && visibleIndex + 1 < shownPositions.length"
+              class="cell-transition-sign"
+              role="img"
+              :aria-label="`Обозначение между позами: ${notation.transitions.join(' ')}`"
+              >{{ notation.transitions.join(' ') }}</span
+            >
           </div>
           <button
             v-if="!list && !disabled && !groupMode && row.cells.length < 12"
@@ -430,6 +443,7 @@ function closeMenu(event: MouseEvent) {
   display: contents;
 }
 .timing-column {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -603,6 +617,32 @@ function closeMenu(event: MouseEvent) {
   right: 4px;
   top: 3px;
   color: var(--accent-dark);
+}
+.cell-transition-sign {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 14px;
+  min-height: 56px;
+  color: var(--text);
+  line-height: 1;
+  font-size: 15px;
+}
+.timing-column:has(.cell-transition-sign) {
+  margin-inline-end: 16px;
+}
+.timing-column .cell-transition-sign {
+  position: absolute;
+  inset-inline-start: calc(100% + 4px);
+  top: 0;
+  min-height: 72px;
+}
+.sequence-row-list .cell-transition-sign {
+  grid-column: 1 / -1;
+  position: static;
+  justify-self: start;
+  min-height: 15px;
+  margin-left: 34px;
 }
 .append-cell {
   align-self: center;

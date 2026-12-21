@@ -2,14 +2,21 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import Modal from '@/shared/Modal.vue';
 import { api } from '@/shared/api';
-import { errorText, libraryQuery, type Asana, type Category, type AsanaRelation } from '../types';
+import {
+  errorText,
+  libraryQuery,
+  type Asana,
+  type AsanaCopy,
+  type Category,
+  type AsanaRelation,
+} from '../types';
 import { emptyAssignments, emptyReference, referenceFromCard, appendReference } from '../facets';
 import type { DrawingDocument } from '../drawing';
 import AsanaFields from './AsanaFields.vue';
 import CollectionChoices from './CollectionChoices.vue';
 import RelationsEditor from './RelationsEditor.vue';
-const props = defineProps<{ card: Asana | null; categories: Category[] }>();
-const emit = defineEmits<{ close: []; saved: [] }>();
+const props = defineProps<{ card: Asana | null; categories?: Category[]; copy?: AsanaCopy | null }>();
+const emit = defineEmits<{ close: []; saved: [card: Asana] }>();
 const name = ref(''),
   aliases = ref(''),
   error = ref('');
@@ -30,6 +37,8 @@ const formCategories = ref<Category[]>([]);
 const fields = ref<InstanceType<typeof AsanaFields> | null>(null);
 const drawingDirty = ref(false);
 const baseline = ref('');
+const open = computed(() => Boolean(props.card || props.copy));
+const library = computed(() => (props.copy ? 'personal' : (currentCard.value || props.card)?.library));
 let loadVersion = 0;
 function formState(): string {
   return JSON.stringify({
@@ -46,7 +55,11 @@ const changed = computed(
   () => Boolean(replacement.value) || drawingDirty.value || formState() !== baseline.value,
 );
 const drawingSource = computed(() =>
-  replacement.value ? replacementDrawing.value : (currentCard.value?.drawing_source ?? null),
+  replacement.value
+    ? replacementDrawing.value
+    : props.copy
+      ? props.copy.drawing_source
+      : (currentCard.value?.drawing_source ?? null),
 );
 function clearReplacement() {
   if (replacementUrl.value) URL.revokeObjectURL(replacementUrl.value);
@@ -79,35 +92,37 @@ async function cancelReplacement() {
   clearReplacement();
 }
 watch(
-  () => props.card,
-  async (card) => {
+  () => [props.card, props.copy] as const,
+  async ([card, copy]) => {
     const version = ++loadVersion;
     clearReplacement();
     currentCard.value = card;
-    formCategories.value = props.categories;
+    formCategories.value = props.categories || [];
     drawingDirty.value = false;
     error.value = '';
     loading.value = false;
-    if (!card) return;
-    function populate(value: Asana) {
-      currentCard.value = value;
-      name.value = value.name;
-      reference.value = referenceFromCard(value);
-      facetAssignments.value = JSON.parse(JSON.stringify(value.facet_assignments ?? emptyAssignments()));
-      aliases.value = value.aliases?.join('\n') || '';
-      categoryIds.value = value.categories?.map((item) => item.id) || [];
-      collectionIds.value = [...(value.collection_ids || [])];
-      relations.value = JSON.parse(JSON.stringify(value.relations || []));
+    if (!card && !copy) return;
+    function populate(value?: Asana) {
+      currentCard.value = value ?? null;
+      name.value = copy?.name || value?.name || '';
+      reference.value = value ? referenceFromCard(value) : emptyReference();
+      facetAssignments.value = JSON.parse(
+        JSON.stringify((copy ? null : value?.facet_assignments) ?? emptyAssignments()),
+      );
+      aliases.value = value?.aliases?.join('\n') || '';
+      categoryIds.value = copy ? [] : value?.categories?.map((item) => item.id) || [];
+      collectionIds.value = copy ? [] : [...(value?.collection_ids || [])];
+      relations.value = copy ? [] : JSON.parse(JSON.stringify(value?.relations || []));
       baseline.value = formState();
     }
-    populate(card);
+    populate(copy?.source || card || undefined);
     loading.value = true;
     try {
-      const response = await api<{ data: Asana }>(`/api/asanas/${card.id}`);
-      if (version === loadVersion) populate(response.data);
-      if (response.data.workspace_id) {
+      const source = card ? (await api<{ data: Asana }>(`/api/asanas/${card.id}`)).data : null;
+      if (version === loadVersion && source) populate(source);
+      if (copy || source?.workspace_id) {
         const result = await api<{ data: Category[] }>(
-          `/api/categories?${libraryQuery(response.data.library, response.data.workspace_id)}`,
+          `/api/categories?${libraryQuery(copy ? 'personal' : source?.library, copy?.workspace_id || source?.workspace_id)}`,
         );
         if (version === loadVersion) formCategories.value = result.data;
       }
@@ -123,9 +138,10 @@ watch(
   { immediate: true },
 );
 async function save() {
-  if (!props.card || busy.value || preparing.value || loading.value || imageError.value) return;
+  if (!open.value || busy.value || preparing.value || loading.value || imageError.value) return;
   const card = currentCard.value;
-  if (!card) return;
+  const copy = props.copy;
+  if (!card && !copy) return;
   preparing.value = true;
   try {
     if (!(await fields.value?.guardBeforeSave())) return;
@@ -143,7 +159,10 @@ async function save() {
   busy.value = true;
   error.value = '';
   const data = new FormData();
-  data.set('_method', 'PATCH');
+  if (card && !copy) {
+    data.set('_method', 'PATCH');
+    data.set('expected_revision', String(card.revision));
+  }
   data.set('name', name.value.trim());
   data.set(
     'aliases',
@@ -158,15 +177,27 @@ async function save() {
   data.set('category_ids', JSON.stringify(categoryIds.value));
   data.set('collection_ids', JSON.stringify(collectionIds.value));
   data.set('relations', JSON.stringify(relations.value.map(({ asana_id, kind }) => ({ asana_id, kind }))));
-  data.set('expected_revision', String(card.revision));
   if (replacement.value) {
     data.set('image', replacement.value);
     data.set('drawing_source', JSON.stringify(replacementDrawing.value));
   }
   try {
-    await api(`/api/asanas/${card.id}`, { method: 'POST', body: data });
+    if (copy && !replacement.value) {
+      const response = await fetch(copy.image_url, { credentials: 'same-origin', redirect: 'error' });
+      if (!response.ok) throw new Error('Исходное изображение недоступно. Загрузите другое изображение.');
+      const image = await response.blob();
+      data.set('image', image, `asana.${image.type === 'image/jpeg' ? 'jpg' : image.type.split('/')[1]}`);
+      if (copy.drawing_source) data.set('drawing_source', JSON.stringify(copy.drawing_source));
+    }
+    const saved = await api<{ data: Asana }>(
+      copy ? '/api/asanas?library=personal' : `/api/asanas/${card?.id}`,
+      {
+        method: 'POST',
+        body: data,
+      },
+    );
     if (replacement.value && replacementDrawing.value) fields.value?.saved();
-    emit('saved');
+    emit('saved', saved.data);
     emit('close');
   } catch (failure) {
     error.value = errorText(failure);
@@ -188,7 +219,7 @@ function close() {
 onBeforeUnmount(clearReplacement);
 </script>
 <template>
-  <Modal :open="Boolean(card)" title="Изменить карточку" @close="close">
+  <Modal :open="open" :title="copy ? 'Личная копия асаны' : 'Изменить карточку'" @close="close">
     <form id="asana-edit-form" class="edit-form" @submit.prevent="save">
       <p v-if="loading" class="muted" role="status">Загружаем карточку…</p>
       <div v-if="error" class="error-banner" role="alert">{{ error }}</div>
@@ -199,9 +230,9 @@ onBeforeUnmount(clearReplacement);
         </button>
       </div>
       <AsanaFields
-        :library="currentCard?.library || card?.library"
-        :workspace-id="currentCard?.workspace_id"
-        :key="card?.id"
+        :library="library"
+        :workspace-id="copy?.workspace_id || currentCard?.workspace_id"
+        :key="copy?.id || card?.id"
         ref="fields"
         v-model:reference="reference"
         v-model:facet-assignments="facetAssignments"
@@ -210,11 +241,13 @@ onBeforeUnmount(clearReplacement);
         v-model:category-ids="categoryIds"
         prefix="asana-edit"
         :categories="formCategories"
-        :disabled="busy || loading || !currentCard"
-        :image-url="replacementUrl || currentCard?.image_url || currentCard?.thumbnail_url || ''"
+        :disabled="busy || loading || (!currentCard && !copy)"
+        :image-url="
+          replacementUrl || copy?.image_url || currentCard?.image_url || currentCard?.thumbnail_url || ''
+        "
         :image-name="replacement?.name"
         :drawing-source="drawingSource"
-        :draft-key="`card:${card?.id}`"
+        :draft-key="copy ? `snapshot:${copy.id}` : `card:${card?.id}`"
         @image="replaceImage"
         @dirty="drawingDirty = $event"
       >
@@ -229,23 +262,28 @@ onBeforeUnmount(clearReplacement);
             Отменить замену
           </button>
           <p class="muted replacement-help">
-            Ранее сохранённые практики сохранят прежнее изображение и название.
+            {{
+              copy
+                ? 'Копия сохранится в разделе «Мои» и появится в выбранной ячейке.'
+                : 'Ранее сохранённые практики сохранят прежнее изображение и название.'
+            }}
           </p>
         </template>
       </AsanaFields>
       <CollectionChoices
-        :library="currentCard?.library || card?.library"
-        :workspace-id="currentCard?.workspace_id"
+        :library="library"
+        :workspace-id="copy?.workspace_id || currentCard?.workspace_id"
         v-model="collectionIds"
-        :open="Boolean(card)"
-        :disabled="busy || loading || !currentCard"
+        :open="open"
+        :disabled="busy || loading || (!currentCard && !copy)"
       />
       <RelationsEditor
-        :library="currentCard?.library || card?.library"
-        v-if="card"
+        v-if="card || copy"
+        :key="card?.id || copy?.id"
+        :library="library"
         v-model="relations"
-        :asana-id="card.id"
-        :disabled="busy || loading || !currentCard"
+        :asana-id="card?.id || ''"
+        :disabled="busy || loading || (!currentCard && !copy)"
       />
     </form>
     <template #footer
@@ -255,7 +293,7 @@ onBeforeUnmount(clearReplacement);
         class="btn btn-primary"
         form="asana-edit-form"
         type="submit"
-        :disabled="busy || preparing || loading || !currentCard || !!imageError"
+        :disabled="busy || preparing || loading || (!currentCard && !copy) || !!imageError"
       >
         {{ busy ? 'Сохраняем…' : 'Сохранить' }}
       </button></template
