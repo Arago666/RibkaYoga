@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ListPlus } from '@lucide/vue';
+import { splitCellNote } from '../cellNotation';
 import { cellFilled, cellLabel, resolvedExecutionParameters, type Cell, type Practice } from '../types';
 
 const props = defineProps<{ practice: Practice }>();
@@ -10,7 +11,12 @@ const blocks = computed(() =>
       id: block.id,
       title: block.title,
       rows: block.rows
-        .map((row) => ({ ...row, cells: row.cells.filter(cellFilled) }))
+        .map((row) => ({
+          ...row,
+          cells: row.cells
+            .map((cell) => ({ ...cell, notation: splitCellNote(cell.note) }))
+            .filter((cell) => cellFilled(cell) || cell.notation.transitions.length),
+        }))
         .filter((row) => row.cells.length),
     }))
     .filter((block) => block.rows.length),
@@ -60,11 +66,23 @@ function details(cell: Cell) {
             />
             <span v-else class="pose-placeholder" aria-hidden="true"><ListPlus :size="20" /></span>
             <div>
-              <strong>{{ cellLabel(cell) }}</strong>
+              <strong>
+                <span v-if="cell.notation.marks.length" class="pose-marks">{{
+                  cell.notation.marks.join(' ')
+                }}</span>
+                {{ cellLabel(cell) }}
+              </strong>
               <small v-if="details(cell)">{{ details(cell) }}</small>
-              <p v-if="cell.note">{{ cell.note }}</p>
+              <p v-if="cell.notation.caption">{{ cell.notation.caption }}</p>
             </div>
             <span v-if="holdLabel(cell)" class="pose-hold">{{ holdLabel(cell) }}</span>
+            <span
+              v-if="cell.notation.transitions.length"
+              class="pose-transition"
+              role="img"
+              :aria-label="`Переход после ячейки: ${cell.notation.transitions.join(' ')}`"
+              >{{ cell.notation.transitions.join(' ') }}</span
+            >
           </li>
         </ol>
         <p v-if="row.note" class="row-note">{{ row.note }}</p>
@@ -107,6 +125,17 @@ ol {
 }
 .sequence-list-pose strong {
   overflow-wrap: anywhere;
+}
+.pose-marks {
+  margin-right: 3px;
+  color: #141414;
+}
+.pose-transition {
+  grid-column: 1 / -1;
+  margin-top: -6px;
+  padding-left: 16px;
+  color: #141414;
+  line-height: 1;
 }
 .sequence-list-pose img,
 .pose-placeholder {

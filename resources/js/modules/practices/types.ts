@@ -1,4 +1,5 @@
 import { uid } from '@/shared/uuid';
+import { noteAtPosition } from './cellNotation';
 export { uid } from '@/shared/uuid';
 
 export type ArrowDirection = 'cross' | 'both' | 'up' | 'down' | 'left' | 'right';
@@ -154,7 +155,7 @@ export function payload(document: Practice, rowMode = false) {
       group_key: cell.group_key || null,
       arrow_direction: cell.arrow_direction || null,
       custom_name: cell.card_snapshot_id ? null : cell.custom_name?.trim() || null,
-      note: cell.card_snapshot_id || cell.custom_name?.trim() ? cell.note || null : null,
+      note: cellFilled(cell) ? cell.note || null : noteAtPosition(cell.note),
     }));
   const common = {
     title: document.title.trim(),

@@ -5,6 +5,7 @@ import Modal from '@/shared/Modal.vue';
 import AsanaPalette from './AsanaPalette.vue';
 import type { Asana } from '@/modules/catalog/types';
 import { cellFilled, type Cell } from '../types';
+import { splitCellNote } from '../cellNotation';
 
 const props = defineProps<{
   open: boolean;
@@ -21,6 +22,7 @@ const emit = defineEmits<{
   remove: [];
 }>();
 const hasCurrent = computed(() => !!props.cell && cellFilled(props.cell));
+const currentNotation = computed(() => splitCellNote(props.cell?.note));
 const currentName = computed(() => props.cell?.card?.name || props.cell?.custom_name || 'Текущая асана');
 const mode = ref<'library' | 'custom'>('library');
 const customName = ref('');
@@ -61,7 +63,10 @@ function saveName() {
       <div v-else class="current-asana-text" aria-hidden="true"><Type :size="26" /></div>
       <div class="current-asana-caption">
         <p>В ячейке сейчас</p>
-        <h2>{{ currentName }}</h2>
+        <h2>{{ currentName }} {{ currentNotation.marks.join(' ') }}</h2>
+        <p v-if="currentNotation.transitions.length">
+          После ячейки сохранится {{ currentNotation.transitions.join(' ') }}
+        </p>
       </div>
     </section>
     <div class="tabs picker-modes" role="group" aria-label="Способ заполнения ячейки">

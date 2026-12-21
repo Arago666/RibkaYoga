@@ -74,6 +74,7 @@ const loading = ref(true),
   loadingMore = ref(false),
   error = ref(''),
   total = ref(0),
+  archiveUrl = ref(''),
   lastPage = ref(1);
 let timer: ReturnType<typeof setTimeout> | undefined;
 let request: AbortController | undefined;
@@ -152,6 +153,10 @@ async function loadResults(quiet: boolean) {
       if (current.signal.aborted) return;
       for (const card of result.data) found.set(card.id, card);
       total.value = result.total;
+      archiveUrl.value = result.archive_library
+        ? '/library?' +
+          new URLSearchParams({ library: result.archive_library, archive: 'archived', q: query.value })
+        : '';
       lastPage.value = result.last_page;
       nextPage++;
       loadingMore.value = !!props.continuous && nextPage <= result.last_page;
@@ -294,15 +299,25 @@ onBeforeUnmount(() => {
     </div>
     <div v-else-if="!cards.length && !error" class="palette-empty">
       <Library :size="30" />
-      <h3>{{ hasSearchFilter ? 'Асаны не найдены' : 'Здесь появятся ваши асаны' }}</h3>
-      <p>
-        {{
-          hasSearchFilter
-            ? 'Попробуйте другое название или выберите другую категорию.'
-            : 'Загрузите готовые изображения в библиотеку и соберите первую подборку.'
-        }}
-      </p>
-      <Link href="/library" class="btn btn-secondary">В библиотеку</Link>
+      <template v-if="archiveUrl">
+        <h3>Есть совпадение в архиве</h3>
+        <p v-if="context?.personal_workspace_id">
+          Откройте карточку в библиотеке, чтобы сохранить личную копию. Оригинал останется в архиве.
+        </p>
+        <p v-else>В сохранённых практиках рисунки остались на месте.</p>
+        <a :href="archiveUrl" target="_blank" rel="noopener" class="btn btn-secondary">Посмотреть в архиве</a>
+      </template>
+      <template v-else>
+        <h3>{{ hasSearchFilter ? 'Асаны не найдены' : 'Здесь появятся ваши асаны' }}</h3>
+        <p>
+          {{
+            hasSearchFilter
+              ? 'Попробуйте другое название или выберите другую категорию.'
+              : 'Загрузите готовые изображения в библиотеку и соберите первую подборку.'
+          }}
+        </p>
+        <Link href="/library" class="btn btn-secondary">В библиотеку</Link>
+      </template>
     </div>
     <div v-else-if="cards.length" class="palette-grid">
       <button

@@ -67,13 +67,18 @@ const emit = defineEmits<{
 }>();
 const showEmpty = ref(false);
 const positions = computed(() =>
-  props.row.cells.map((cell, index) => ({
-    cell,
-    index,
-    notation: splitCellNote(cell.note),
-    visible:
-      cellFilled(cell) || Boolean(cell.group_key || cell.arrow_direction) || props.pending.has(cell.id),
-  })),
+  props.row.cells.map((cell, index) => {
+    const notation = splitCellNote(cell.note);
+    return {
+      cell,
+      index,
+      notation,
+      visible:
+        cellFilled(cell) ||
+        Boolean(cell.group_key || cell.arrow_direction || notation.transitions.length) ||
+        props.pending.has(cell.id),
+    };
+  }),
 );
 const shownPositions = computed(() => {
   if (!props.list || props.showTargets || showEmpty.value) return positions.value;
@@ -184,9 +189,17 @@ function closeMenu(event: MouseEvent) {
     </div>
     <TooltipProvider :delay-duration="300" ignore-non-keyboard-focus>
       <div class="cells-scroll">
-        <div :class="['cells-grid', { 'timing-grid': timingMode }]">
+        <div
+          :class="[
+            'cells-grid',
+            {
+              'timing-grid': timingMode,
+              'has-transitions': shownPositions.some(({ notation }) => notation.transitions.length),
+            },
+          ]"
+        >
           <div
-            v-for="({ cell, index, notation }, visibleIndex) in shownPositions"
+            v-for="{ cell, index, notation } in shownPositions"
             :key="cell.id"
             :class="['cell-column', { 'timing-column': timingMode }]"
           >
@@ -199,6 +212,7 @@ function closeMenu(event: MouseEvent) {
                       selected: active === cell.id,
                       filled: cellFilled(cell),
                       'has-image': !list && !!cell.card && !pending.has(cell.id),
+                      'has-pose-marks': !list && !!notation.marks.length,
                       pending: pending.has(cell.id),
                       'pointer-cell-target': pointerCell === cell.id,
                       grouped: !!cell.group_key,
@@ -206,7 +220,7 @@ function closeMenu(event: MouseEvent) {
                       'group-range-invalid': groupMode && groupInvalid && groupRange?.has(cell.id),
                     },
                   ]"
-                  :aria-label="`${number}, ячейка ${index + 1}: ${cellLabel(cell) || 'пустая'}${cell.arrow_direction ? ', стрелка ' + arrowLabels[cell.arrow_direction].toLowerCase() : ''}${cell.group_key ? ', в группе со скобками' : ''}${groupMode && groupRange?.has(cell.id) ? ', выбрана для объединения' : ''}`"
+                  :aria-label="`${number}, ячейка ${index + 1}: ${cellLabel(cell) || 'пустая'}${notation.marks.length ? ', у позы ' + notation.marks.join(' ') : ''}${cell.arrow_direction ? ', стрелка ' + arrowLabels[cell.arrow_direction].toLowerCase() : ''}${cell.group_key ? ', в группе со скобками' : ''}${groupMode && groupRange?.has(cell.id) ? ', выбрана для объединения' : ''}`"
                   :aria-pressed="groupMode ? !!groupRange?.has(cell.id) : active === cell.id"
                   :aria-disabled="disabled"
                   :aria-description="
@@ -254,7 +268,12 @@ function closeMenu(event: MouseEvent) {
                       />
                     </span>
                     <span class="pose-copy">
-                      <strong>{{ pending.has(cell.id) ? 'Добавляем…' : cellLabel(cell) }}</strong>
+                      <strong>
+                        <span v-if="notation.marks.length && !pending.has(cell.id)" class="cell-pose-marks">{{
+                          notation.marks.join(' ')
+                        }}</span>
+                        {{ pending.has(cell.id) ? 'Добавляем…' : cellLabel(cell) }}
+                      </strong>
                       <small v-if="cellFilled(cell) && !pending.has(cell.id) && poseDetails(cell)">
                         {{ poseDetails(cell) }}
                       </small>
@@ -276,6 +295,9 @@ function closeMenu(event: MouseEvent) {
                       ></template
                     >
                     <span v-if="notation.caption" class="note-indicator"><StickyNote :size="11" /></span>
+                    <span v-if="notation.marks.length && !pending.has(cell.id)" class="cell-pose-marks">{{
+                      notation.marks.join(' ')
+                    }}</span>
                   </template>
                 </button>
               </TooltipTrigger>
@@ -353,12 +375,13 @@ function closeMenu(event: MouseEvent) {
               </p>
             </div>
             <span
-              v-if="notation.transitions.length && visibleIndex + 1 < shownPositions.length"
+              v-if="notation.transitions.length"
               class="cell-transition-sign"
               role="img"
-              :aria-label="`Обозначение между позами: ${notation.transitions.join(' ')}`"
-              >{{ notation.transitions.join(' ') }}</span
+              :aria-label="`Переход после ячейки ${index + 1}: ${notation.transitions.join(' ')}`"
             >
+              <span v-for="symbol in notation.transitions" :key="symbol">{{ symbol }}</span>
+            </span>
           </div>
           <button
             v-if="!list && !disabled && !groupMode && row.cells.length < 12"
@@ -574,6 +597,12 @@ function closeMenu(event: MouseEvent) {
   width: calc(100% - 8px);
   object-fit: contain;
 }
+.sequence-cell.has-pose-marks img {
+  height: calc(100% - 22px);
+}
+.sequence-cell.has-pose-marks .custom-name {
+  -webkit-line-clamp: 2;
+}
 .sequence-cell.has-image .cell-index,
 .sequence-cell.has-image .note-indicator {
   z-index: 2;
@@ -615,21 +644,43 @@ function closeMenu(event: MouseEvent) {
 .note-indicator {
   position: absolute;
   right: 4px;
-  top: 3px;
+  bottom: 3px;
   color: var(--accent-dark);
+}
+.cell-pose-marks {
+  position: absolute;
+  z-index: 2;
+  bottom: 3px;
+  left: 4px;
+  max-width: calc(100% - 23px);
+  padding: 1px 2px;
+  border-radius: 3px;
+  color: #141414;
+  background: #ffffffeb;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  pointer-events: none;
+}
+.pose-copy .cell-pose-marks {
+  position: static;
+  padding: 0;
+  margin-right: 3px;
+  background: none;
 }
 .cell-transition-sign {
   display: grid;
   place-items: center;
+  align-content: center;
+  align-self: center;
   flex: 0 0 auto;
-  min-width: 14px;
-  min-height: 56px;
-  color: var(--text);
+  min-width: 18px;
+  color: #141414;
   line-height: 1;
   font-size: 15px;
 }
 .timing-column:has(.cell-transition-sign) {
-  margin-inline-end: 16px;
+  margin-inline-end: 22px;
 }
 .timing-column .cell-transition-sign {
   position: absolute;
@@ -643,6 +694,9 @@ function closeMenu(event: MouseEvent) {
   justify-self: start;
   min-height: 15px;
   margin-left: 34px;
+}
+.sequence-row-list .timing-column {
+  margin-inline-end: 0;
 }
 .append-cell {
   align-self: center;

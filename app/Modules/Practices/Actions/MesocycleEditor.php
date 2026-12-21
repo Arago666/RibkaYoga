@@ -5,6 +5,7 @@ namespace App\Modules\Practices\Actions;
 use App\Modules\Access\PublicApi\WorkspaceContext;
 use App\Modules\Billing\PublicApi\Entitlements;
 use App\Modules\Catalog\PublicApi\AsanaReader;
+use App\Modules\Practices\Services\CellNotation;
 use App\Modules\Practices\Services\ExecutionParameters;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -194,7 +195,10 @@ class MesocycleEditor
                         abort_if(($cell['card_snapshot_id'] || $cell['custom_name']) && ! ($input['confirm_replace'] ?? false), 422, 'Подтвердите замену занятой ячейки.');
                         $before = $cell;
                         $snapshot = $this->practices->resolveCards([$input['asana_id']], [], ['style' => $document['illustration_style'] ?? 'original', 'character' => $document['illustration_character'] ?? 'neutral'])[0];
-                        $cell = array_replace($cell, ExecutionParameters::values([]), ['card_snapshot_id' => $snapshot['id'], 'custom_name' => null, 'note' => null]);
+                        $cell = array_replace($cell, ExecutionParameters::values([]), [
+                            'card_snapshot_id' => $snapshot['id'], 'custom_name' => null,
+                            'note' => CellNotation::positionNote($cell['note'] ?? null),
+                        ]);
                         $found = true;
                     }
                     unset($cell);

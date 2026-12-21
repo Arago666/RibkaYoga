@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { splitCellNote } from '../cellNotation';
 import { cellGroupEdges, type Practice } from '../types';
 import CellArrow from './CellArrow.vue';
 
@@ -16,30 +18,18 @@ function imageSource(url: string) {
     : url;
 }
 
-function noteParts(note?: string | null) {
-  return (note ?? '')
-    .split(/[·;]/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-}
-
-function transitionSign(note?: string | null) {
-  return noteParts(note).find((part) => /^(→|↔|=|\/)$/.test(part));
-}
-
-function poseSigns(note?: string | null) {
-  return [...new Set(noteParts(note).filter((part) => /^(S|★|СВ\*)$/.test(part)))];
-}
-
-function captionNote(note?: string | null) {
-  if (!props.showNames) return '';
-  const parts = noteParts(note);
-  if (!parts.some((part) => /^(S|★|→|↔|=|\/|СВ\*)$/.test(part))) return note;
-  return parts.filter((part) => !/^(S|★|→|↔|=|\/|СВ\*)$/.test(part)).join(' · ');
-}
+const blocks = computed(() =>
+  props.document.blocks.map((block) => ({
+    ...block,
+    rows: block.rows.map((row) => ({
+      ...row,
+      cells: row.cells.map((cell) => ({ ...cell, notation: splitCellNote(cell.note) })),
+    })),
+  })),
+);
 
 function rowNote(note?: string | null) {
-  return props.showNames ? note : poseSigns(note).join(' · ');
+  return props.showNames ? note : splitCellNote(note).marks.join(' · ');
 }
 
 function rowLabel(title: string, blockIndex: number, rowIndex: number) {
@@ -71,7 +61,7 @@ function underlined(note: string | null | undefined, position: number, cellCount
     </header>
 
     <section
-      v-for="(block, blockIndex) in document.blocks"
+      v-for="(block, blockIndex) in blocks"
       :key="block.id"
       class="sequence-block"
       :aria-label="block.title"
@@ -91,7 +81,10 @@ function underlined(note: string | null | undefined, position: number, cellCount
           }}</span>
           <div
             class="sequence-cells"
-            :class="{ 'has-transitions': row.cells.some((cell) => transitionSign(cell.note)) }"
+            :class="{
+              'has-transitions': row.cells.some((cell) => cell.notation.transitions.length),
+              'has-final-transition': row.cells[11]?.notation.transitions.length,
+            }"
           >
             <figure
               v-for="(cell, cellIndex) in row.cells"
@@ -118,15 +111,14 @@ function underlined(note: string | null | undefined, position: number, cellCount
                 aria-label="Конец группы асан"
               ></span>
               <CellArrow v-if="cell.arrow_direction" :direction="cell.arrow_direction" />
-              <span v-if="transitionSign(cell.note)" class="transition-sign">{{
-                transitionSign(cell.note)
-              }}</span>
+              <span v-if="cell.notation.transitions.length" class="transition-sign">
+                <span v-for="symbol in cell.notation.transitions" :key="symbol">{{ symbol }}</span>
+              </span>
               <span
-                v-for="sign in poseSigns(cell.note)"
-                :key="sign"
+                v-if="cell.notation.marks.length"
                 class="pose-sign"
-                :class="{ 'pose-sign-right': sign === '★' }"
-                >{{ sign }}</span
+                :class="{ 'pose-sign-with-arrow': cell.arrow_direction }"
+                >{{ cell.notation.marks.join(' ') }}</span
               >
               <template v-if="cell.card">
                 <div class="card-image-box">
@@ -140,13 +132,13 @@ function underlined(note: string | null | undefined, position: number, cellCount
                 </div>
                 <figcaption v-if="showNames">
                   <span v-if="showNames" class="asana-name">{{ cell.card.name }}</span>
-                  <span v-if="captionNote(cell.note)" class="cell-note">{{ captionNote(cell.note) }}</span>
+                  <span v-if="cell.notation.caption" class="cell-note">{{ cell.notation.caption }}</span>
                 </figcaption>
               </template>
               <template v-else-if="cell.custom_name">
                 <div class="custom-content">{{ cell.custom_name }}</div>
-                <figcaption v-if="captionNote(cell.note)">
-                  <span class="cell-note">{{ captionNote(cell.note) }}</span>
+                <figcaption v-if="showNames && cell.notation.caption">
+                  <span class="cell-note">{{ cell.notation.caption }}</span>
                 </figcaption>
               </template>
               <span v-else class="empty-space" aria-label="Пустая ячейка"></span>
@@ -243,14 +235,18 @@ function underlined(note: string | null | undefined, position: number, cellCount
   align-items: stretch;
 }
 .sequence-cells.has-transitions {
-  --sequence-gap: 16px;
+  --sequence-gap: 18px;
+}
+.sequence-cells.has-final-transition {
+  padding-inline-end: var(--sequence-gap);
 }
 .transition-sign {
+  display: grid;
   position: absolute;
   top: calc(var(--pose-height) / 2);
   left: calc(100% + var(--sequence-gap) / 2);
   transform: translate(-50%, -50%);
-  color: var(--text);
+  color: #141414;
   font-size: 15px;
   line-height: 1;
   white-space: nowrap;
@@ -259,13 +255,14 @@ function underlined(note: string | null | undefined, position: number, cellCount
   position: absolute;
   top: 0;
   left: 5px;
-  color: var(--text);
+  max-width: calc(100% - 10px);
+  color: #141414;
+  background: #ffffffeb;
   font-size: 13px;
   line-height: 1;
 }
-.pose-sign-right {
-  right: 5px;
-  left: auto;
+.pose-sign-with-arrow {
+  top: 20px;
 }
 .underlined::after {
   content: '';
@@ -372,7 +369,7 @@ function underlined(note: string | null | undefined, position: number, cellCount
     --pose-height: 46px;
   }
   .sequence-cells.has-transitions {
-    --sequence-gap: 12px;
+    --sequence-gap: 16px;
   }
   .sequence-line {
     grid-template-columns: 21px minmax(0, 1fr);
@@ -476,7 +473,7 @@ function underlined(note: string | null | undefined, position: number, cellCount
     gap: var(--sequence-gap);
   }
   .sequence-cells.has-transitions {
-    --sequence-gap: 2.5mm;
+    --sequence-gap: 3.5mm;
   }
   .transition-sign {
     font-size: 7pt;

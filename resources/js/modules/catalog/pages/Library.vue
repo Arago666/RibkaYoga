@@ -14,7 +14,15 @@ import UploadDialog from '../components/UploadDialog.vue';
 import TaxonomyDialog from '../components/TaxonomyDialog.vue';
 import AddToCollectionDialog from '../../collections/components/AddToCollectionDialog.vue';
 import CollectionsPanel from '../../collections/components/CollectionsPanel.vue';
-import { cardCount, errorText, type Asana, type AsanaLibrary, type Category, type Page } from '../types';
+import {
+  cardCount,
+  errorText,
+  type Asana,
+  type AsanaCopy,
+  type AsanaLibrary,
+  type Category,
+  type Page,
+} from '../types';
 import { useCatalogUpdates } from '../useCatalogUpdates';
 import { emptyFilters, filtersFromUrl, setFilterParams } from '../facets';
 import FacetFilters from '../components/FacetFilters.vue';
@@ -51,6 +59,7 @@ const uploadOpen = ref(false),
   taxonomyOpen = ref(false),
   addToCollection = ref(false),
   preview = ref<Asana | null>(null),
+  archiveCopy = ref<AsanaCopy | null>(null),
   editing = ref<Asana | null>(null);
 const collectionsPanel = ref<InstanceType<typeof CollectionsPanel> | null>(null);
 const context = useCatalogUpdates(
@@ -65,6 +74,7 @@ const context = useCatalogUpdates(
       busy.value ||
       uploadOpen.value ||
       editing.value ||
+      archiveCopy.value ||
       categoryCard.value ||
       taxonomyOpen.value ||
       classificationOpen.value ||
@@ -254,6 +264,25 @@ async function archiveCard(card: Asana) {
     busy.value = false;
   }
 }
+function copyFromArchive(card: Asana) {
+  const workspace = context.value?.personal_workspace_id;
+  if (!workspace || !card.archived_at) return;
+  preview.value = null;
+  archiveCopy.value = {
+    origin: 'archive',
+    id: card.id,
+    name: card.name,
+    workspace_id: workspace,
+    image_url: card.image_url,
+    drawing_source: card.drawing_source ?? null,
+    source: card,
+  };
+}
+function cardSaved(card: Asana) {
+  if (archiveCopy.value)
+    success.value = `Копия «${card.name}» сохранена в разделе «Мои». Оригинал остался в архиве.`;
+  void load();
+}
 async function duplicateCard(card: Asana) {
   const name = window.prompt('Название копии асаны', `${card.name} — копия`);
   if (!name?.trim() || busy.value) return;
@@ -416,18 +445,27 @@ async function taxonomyChanged() {
       ></template>
       <div v-else-if="!error" class="card empty-state library-empty">
         <div class="empty-icon"><Images :size="38" :stroke-width="1.5" /></div>
-        <h2>{{ hasFilters ? 'Подходящих карточек пока нет' : 'Здесь начинается ваша практика' }}</h2>
-        <p>
-          {{
-            hasFilters
-              ? 'Измените запрос или очистите фильтры, чтобы увидеть другие асаны.'
-              : 'Добавьте готовые изображения асан, чтобы собирать из них последовательности.'
-          }}
-        </p>
-        <button v-if="hasFilters" class="btn btn-secondary" @click="clearFilters">Сбросить фильтры</button
-        ><button v-else-if="canManage" class="btn btn-primary" @click="openUpload">
-          <Plus :size="18" /> Добавить первые асаны
-        </button>
+        <template v-if="result?.archive_library && archive === 'active' && query.trim() && !loading">
+          <h2>Есть совпадение в архиве</h2>
+          <p>В сохранённых практиках рисунки остались на месте.</p>
+          <button type="button" class="btn btn-secondary" @click="archive = 'archived'">
+            Посмотреть в архиве
+          </button>
+        </template>
+        <template v-else>
+          <h2>{{ hasFilters ? 'Подходящих карточек пока нет' : 'Здесь начинается ваша практика' }}</h2>
+          <p>
+            {{
+              hasFilters
+                ? 'Измените запрос или очистите фильтры, чтобы увидеть другие асаны.'
+                : 'Добавьте готовые изображения асан, чтобы собирать из них последовательности.'
+            }}
+          </p>
+          <button v-if="hasFilters" class="btn btn-secondary" @click="clearFilters">Сбросить фильтры</button
+          ><button v-else-if="canManage" class="btn btn-primary" @click="openUpload">
+            <Plus :size="18" /> Добавить первые асаны
+          </button>
+        </template>
       </div>
       <div v-if="result && result.last_page > 1" class="library-pagination">
         <button class="btn btn-secondary" :disabled="loading || page <= 1" @click="go(page - 1)">
@@ -466,10 +504,21 @@ async function taxonomyChanged() {
       @close="uploadOpen = false"
       @uploaded="uploaded"
     />
-    <AsanaEditDialog :card="editing" :categories="categories" @close="editing = null" @saved="load" />
+    <AsanaEditDialog
+      :card="editing"
+      :copy="archiveCopy"
+      :categories="categories"
+      @close="
+        editing = null;
+        archiveCopy = null;
+      "
+      @saved="cardSaved"
+    />
     <AsanaPreview
       :card="preview"
       :can-add-to-collection="canUsePersonal"
+      :can-copy-from-archive="canUsePersonal"
+      @personal-copy="copyFromArchive"
       @close="preview = null"
       @related="preview = $event"
       @created="

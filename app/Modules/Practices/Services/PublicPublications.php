@@ -131,8 +131,7 @@ class PublicPublications
 
     private function signs(?string $note): ?string
     {
-        $parts = array_map('trim', preg_split('/[·\n]+/u', $note ?? '') ?: []);
-        $signs = array_intersect($parts, ['S', '★', 'СВ*', '→', '↔', '=', '/']);
+        $signs = [...CellNotation::marks($note), ...CellNotation::transitions($note)];
 
         return $signs ? implode(' · ', $signs) : null;
     }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { cellFilled, cellGroupEdges, cellLabel, type Practice } from '../../practices/types';
+import { splitCellNote } from '../../practices/cellNotation';
 import CellArrow from '../../practices/components/CellArrow.vue';
 import { uid } from '@/shared/uuid';
 import type { ReviewAnnotations, ReviewArrow, ReviewGroup } from '../types';
@@ -39,6 +40,11 @@ interface ArrowGeometry {
   labelY: number;
 }
 const rows = computed(() => props.document.blocks.flatMap((block) => block.rows));
+const notation = computed(() =>
+  Object.fromEntries(
+    rows.value.flatMap((row) => row.cells.map((cell) => [cell.id, splitCellNote(cell.note)])),
+  ),
+);
 const columns = computed(() => Math.max(1, ...rows.value.map((row) => row.cells.length)));
 const sheetWidth = computed(() => Math.max(720, 176 + columns.value * 112 + (columns.value - 1) * 18));
 const selectedIds = computed(() => new Set(props.selected));
@@ -99,23 +105,6 @@ function highlight(id: string) {
   ]);
   return { backgroundImage: `linear-gradient(90deg, ${stops.join(', ')})` };
 }
-function noteParts(note?: string | null) {
-  return (note ?? '')
-    .split(/[·;]/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-}
-function transitionSign(note?: string | null) {
-  return noteParts(note).find((part) => /^(→|↔|=|\/)$/.test(part));
-}
-function poseSigns(note?: string | null) {
-  return [...new Set(noteParts(note).filter((part) => /^(S|★|СВ\*)$/.test(part)))];
-}
-function caption(note?: string | null) {
-  return noteParts(note)
-    .filter((part) => !/^(S|★|→|↔|=|\/|СВ\*)$/.test(part))
-    .join(' · ');
-}
 function underlined(note: string | null | undefined, position: number, count: number, continues = false) {
   const definition = note?.match(/^Подчёркнуто:\s*([\d\s–;]+)$/)?.[1];
   return (definition ?? '').split(';').some((range) => {
@@ -131,7 +120,7 @@ function underlined(note: string | null | undefined, position: number, count: nu
 }
 function rowNote(note?: string | null) {
   if (/^Подчёркнуто:/.test(note ?? '')) return '';
-  return props.showNames ? note : poseSigns(note).join(' · ');
+  return props.showNames ? note : splitCellNote(note).marks.join(' · ');
 }
 function groupPositions(group: ReviewGroup) {
   return group.cell_ids
@@ -297,15 +286,12 @@ onBeforeUnmount(() => {
                     aria-label="Конец исходной группы"
                   />
                   <CellArrow v-if="cell.arrow_direction" :direction="cell.arrow_direction" />
-                  <span v-if="transitionSign(cell.note)" class="source-transition">{{
-                    transitionSign(cell.note)
+                  <span v-if="notation[cell.id].transitions.length" class="source-transition">{{
+                    notation[cell.id].transitions.join('\n')
                   }}</span>
-                  <span
-                    v-for="sign in poseSigns(cell.note)"
-                    :key="sign"
-                    :class="['source-sign', { 'source-sign-right': sign === '★' }]"
-                    >{{ sign }}</span
-                  >
+                  <span v-if="notation[cell.id].marks.length" class="source-sign">{{
+                    notation[cell.id].marks.join(' ')
+                  }}</span>
                   <img
                     v-if="cell.card"
                     :src="cell.card.image_url"
@@ -327,8 +313,8 @@ onBeforeUnmount(() => {
                   >
                 </div>
                 <p v-if="showNames && cell.card" class="review-pose-name">{{ cell.card.name }}</p>
-                <p v-if="showNames && caption(cell.note)" class="review-source-note">
-                  {{ caption(cell.note) }}
+                <p v-if="showNames && notation[cell.id].caption" class="review-source-note">
+                  {{ notation[cell.id].caption }}
                 </p>
                 <div
                   v-for="comment in commentsByCell.get(cell.id)"
@@ -576,22 +562,23 @@ button.review-pose:hover {
 }
 .source-transition {
   position: absolute;
-  right: -15px;
-  top: 43px;
-  width: 13px;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: pre;
+  pointer-events: none;
+  line-height: 1.15;
+  width: 18px;
   font-size: 16px;
   text-align: center;
   z-index: 1;
 }
 .source-sign {
   position: absolute;
-  bottom: 4px;
-  left: 5px;
-  font-size: 12px;
-}
-.source-sign-right {
-  left: auto;
-  right: 5px;
+  top: 1px;
+  right: 7px;
+  font-size: 11px;
+  line-height: 1;
 }
 .review-pose.underlined::after {
   content: '';

@@ -247,7 +247,7 @@ onBeforeUnmount(clearReplacement);
         "
         :image-name="replacement?.name"
         :drawing-source="drawingSource"
-        :draft-key="copy ? `snapshot:${copy.id}` : `card:${card?.id}`"
+        :draft-key="copy ? `${copy.origin || 'snapshot'}:${copy.id}` : `card:${card?.id}`"
         @image="replaceImage"
         @dirty="drawingDirty = $event"
       >
@@ -263,9 +263,11 @@ onBeforeUnmount(clearReplacement);
           </button>
           <p class="muted replacement-help">
             {{
-              copy
-                ? 'Копия сохранится в разделе «Мои» и появится в выбранной ячейке.'
-                : 'Ранее сохранённые практики сохранят прежнее изображение и название.'
+              copy?.origin === 'archive'
+                ? 'Копия сохранится в разделе «Мои». Исходная карточка останется в архиве.'
+                : copy
+                  ? 'Копия сохранится в разделе «Мои» и появится в выбранной ячейке.'
+                  : 'Ранее сохранённые практики сохранят прежнее изображение и название.'
             }}
           </p>
         </template>

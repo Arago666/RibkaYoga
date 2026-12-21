@@ -93,7 +93,9 @@ const props = withDefaults(
   }>(),
   { disabled: false, initialDrawing: null, draftKey: '', active: true, sketchbook: false },
 );
-const propertiesOpen = ref(!window.matchMedia('(max-width: 760px)').matches);
+const propertiesOpen = ref(
+  (props.sketchbook || !props.initialDrawing) && !window.matchMedia('(max-width: 760px)').matches,
+);
 const emit = defineEmits<{
   image: [file: File, drawing: DrawingDocument];
   change: [drawing: DrawingDocument];

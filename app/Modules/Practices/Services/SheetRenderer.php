@@ -12,7 +12,7 @@ class SheetRenderer
         $landscape = ($options['orientation'] ?? 'landscape') === 'landscape';
         $escape = fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>'.$escape($document['title']).'</title><style>';
-        $html .= '@page{size:A4 '.($landscape ? 'landscape' : 'portrait').';margin:10mm}*{box-sizing:border-box}html,body{background:white;color:#111;font-family:"DejaVu Sans",Arial,sans-serif;font-size:10px}body{margin:0;padding:0}h1{font-size:18px;text-align:center;margin:0 0 6mm}h2{font-size:12px;margin:4mm 0 1mm;page-break-after:avoid}.theme{text-align:center}.sequence-row{page-break-inside:avoid;margin:0 0 4mm}.row-layout,.poses{border-collapse:separate;border-spacing:0;width:auto;max-width:100%}.number{width:10mm;vertical-align:middle;font-size:12px;padding-right:2mm}.pose{vertical-align:middle;padding:1.5mm 1mm;position:relative;text-align:center}.pose img.figure{display:block;margin:auto;object-fit:contain}.bracket{width:1.5mm;padding:0;vertical-align:middle}.bracket img{display:block;width:1.5mm}.underlined{border-bottom:1px solid #000}.transition{font-size:15px;width:3mm;text-align:center;vertical-align:middle}.marks{font-size:13px;height:4mm;text-align:right}.caption{font-size:8px;text-align:center;overflow-wrap:break-word;word-wrap:break-word;margin-top:1mm}.custom{font-size:10px;text-align:center;overflow-wrap:break-word;word-wrap:break-word}.arrow{width:6mm;height:6mm;display:inline-block;vertical-align:middle}.row-note{margin:1mm 0 0 10mm;font-size:8px}.execution{font-size:8px;margin-top:1mm}.empty{display:block}.block-purpose{font-size:9px;margin:0 0 2mm}@media print{body{margin:0;padding:0}.sequence-row{page-break-inside:avoid}}';
+        $html .= '@page{size:A4 '.($landscape ? 'landscape' : 'portrait').';margin:10mm}*{box-sizing:border-box}html,body{background:white;color:#111;font-family:"DejaVu Sans",Arial,sans-serif;font-size:10px}body{margin:0;padding:0}h1{font-size:18px;text-align:center;margin:0 0 6mm}h2{font-size:12px;margin:4mm 0 1mm;page-break-after:avoid}.theme{text-align:center}.sequence-row{page-break-inside:avoid;margin:0 0 4mm}.row-layout,.poses{border-collapse:separate;border-spacing:0;width:auto;max-width:100%}td{padding:0}.number{width:10mm;vertical-align:middle;font-size:12px;padding-right:2mm}.pose{vertical-align:middle;padding:1.5mm 1mm;position:relative;text-align:center}.pose img.figure{display:block;margin:auto;object-fit:contain}.bracket{width:1.5mm;padding:0;vertical-align:middle}.bracket img{display:block;width:1.5mm}.underlined{border-bottom:1px solid #000}.transition{text-align:center;vertical-align:middle}.marks{font-size:13px;line-height:5mm;min-height:5mm;padding-bottom:.5mm;text-align:right}.caption{font-size:8px;text-align:center;overflow-wrap:break-word;word-wrap:break-word;margin-top:1mm}.custom{font-size:10px;text-align:center;overflow-wrap:break-word;word-wrap:break-word}.arrow{width:6mm;height:6mm;display:inline-block;vertical-align:middle}.row-note{margin:1mm 0 0 10mm;font-size:8px}.execution{font-size:8px;margin-top:1mm}.empty{display:block}.block-purpose{font-size:9px;margin:0 0 2mm}@media print{body{margin:0;padding:0}.sequence-row{page-break-inside:avoid}}';
         $html .= '</style></head><body><h1>'.$escape($document['title']).'</h1>';
         if ($names && ! empty($document['theme'])) {
             $html .= '<p class="theme">'.$escape($document['theme']).'</p>';
@@ -32,23 +32,27 @@ class SheetRenderer
                     $boundaries += $key && ($row['cells'][$index - 1]['group_key'] ?? null) !== $key ? 1 : 0;
                     $boundaries += $key && ($row['cells'][$index + 1]['group_key'] ?? null) !== $key ? 1 : 0;
                 }
-                $width = min(23, (($landscape ? 277 : 190) - 16 - $boundaries * 1.5) / $count - 5);
-                $width = max(8, $width);
+                // Allow a transition even after the last pose. Narrow portrait rows
+                // keep at least 8 mm for the figure and 1 mm of padding on each side.
+                $slot = (($landscape ? 277 : 190) - 16 - $boundaries * 1.5) / $count;
+                $gap = max(3, min(5, $slot - 10));
+                $transitionStyle = 'width:'.$gap.'mm;font-size:'.floor($gap * 3).'px';
+                $width = max(8, min(23, $slot - 2 - $gap));
                 $html .= '<div class="sequence-row"><table class="row-layout"><tr><td class="number">'.($block['title'] === 'СВ' ? 'СВ' : ($blockIndex + 1).'.'.($rowIndex + 1)).'</td><td><table class="poses"><tr>';
                 foreach ($row['cells'] as $index => $cell) {
-                    $parts = $this->parts($cell['note'] ?? null);
-                    $transition = collect($parts)->first(fn ($part) => in_array($part, ['→', '↔', '=', '/'], true));
+                    $note = $cell['note'] ?? null;
+                    $transitions = CellNotation::transitions($note);
                     $key = $cell['group_key'] ?? null;
                     $classes = ['pose'];
                     if ($key && ($row['cells'][$index - 1]['group_key'] ?? null) !== $key) {
                         $html .= '<td class="bracket"><img src="'.$this->bracket(false).'" style="height:'.($width + 7).'mm" alt="["></td>';
                     }
-                    if ($this->underlined($row['note'] ?? '', $index + 1, $count)) {
+                    if (CellNotation::underlined($row['note'] ?? '', $index + 1, $count)) {
                         $classes[] = 'underlined';
                     }
                     $html .= '<td class="'.implode(' ', $classes).'" style="width:'.$width.'mm">';
-                    $marks = array_values(array_intersect($parts, ['S', '★', 'СВ*']));
-                    $html .= '<div class="marks">'.$escape(implode(' ', $marks)).'</div>';
+                    $marks = CellNotation::marks($note);
+                    $html .= '<div class="marks" style="width:'.$width.'mm">'.$escape(implode(' ', $marks)).'</div>';
                     if (! empty($cell['arrow_direction'])) {
                         $html .= '<img class="arrow" src="'.$this->arrow($cell['arrow_direction']).'" alt="Стрелка">';
                     }
@@ -59,15 +63,15 @@ class SheetRenderer
                         if ($names) {
                             $html .= '<div class="caption" style="width:'.$width.'mm">'.$escape($cell['card']['name']).'</div>';
                         }
-                    } elseif (! empty($cell['custom_name'])) {
+                    } elseif (($cell['custom_name'] ?? '') !== '') {
                         $html .= '<div class="custom" style="width:'.$width.'mm;min-height:'.$width.'mm">'.$escape($cell['custom_name']).'</div>';
                     } else {
                         $html .= '<span class="empty" style="width:'.$width.'mm;height:'.$width.'mm"></span>';
                     }
                     if ($names && $preset === 'names') {
-                        $caption = array_filter($parts, fn ($part) => ! in_array($part, ['S', '★', 'СВ*', '→', '↔', '=', '/'], true));
-                        if ($caption) {
-                            $html .= '<div class="caption" style="width:'.$width.'mm">'.$escape(implode(' · ', $caption)).'</div>';
+                        $caption = CellNotation::caption($note);
+                        if ($caption !== '') {
+                            $html .= '<div class="caption" style="width:'.$width.'mm">'.$escape($caption).'</div>';
                         }
                     }
                     if ($preset === 'teach') {
@@ -92,17 +96,17 @@ class SheetRenderer
                     if ($key && ($row['cells'][$index + 1]['group_key'] ?? null) !== $key) {
                         $html .= '<td class="bracket"><img src="'.$this->bracket(true).'" style="height:'.($width + 7).'mm" alt="]"></td>';
                     }
-                    if ($index < $count - 1) {
-                        $continues = $this->underlined($row['note'] ?? '', $index + 1, $count) && $this->underlined($row['note'] ?? '', $index + 2, $count);
-                        $html .= '<td class="transition'.($continues ? ' underlined' : '').'">'.$escape($transition ?? '').'</td>';
+                    if ($index < $count - 1 || $transitions) {
+                        $continues = CellNotation::underlined($row['note'] ?? '', $index + 1, $count, true);
+                        $html .= '<td class="transition'.($continues ? ' underlined' : '').'" style="'.$transitionStyle.'">'.implode('<br>', array_map($escape, $transitions)).'</td>';
                     }
                 }
                 $html .= '</tr></table></td></tr></table>';
                 $rowNote = $row['note'] ?? '';
                 if ($names && $preset === 'names' && ! str_starts_with($rowNote, 'Подчёркнуто:')) {
                     $html .= '<p class="row-note">'.$escape($rowNote).'</p>';
-                } elseif (! $names) {
-                    $marks = array_intersect($this->parts($rowNote), ['S', '★', 'СВ*']);
+                } else {
+                    $marks = CellNotation::marks($rowNote);
                     if ($marks) {
                         $html .= '<p class="row-note">'.$escape(implode(' ', $marks)).'</p>';
                     }
@@ -112,30 +116,6 @@ class SheetRenderer
         }
 
         return $html.'</body></html>';
-    }
-
-    private function parts(?string $note): array
-    {
-        return array_values(array_filter(array_map('trim', preg_split('/[·\n]+/u', $note ?? '') ?: [])));
-    }
-
-    private function underlined(string $note, int $position, int $count): bool
-    {
-        if (! preg_match('/^Подчёркнуто:\s*([\d\s–;]+)$/u', $note, $match)) {
-            return false;
-        }
-        foreach (explode(';', $match[1]) as $range) {
-            if (! preg_match('/^\s*(\d+)(?:\s*–\s*(\d+))?\s*$/u', $range, $bounds)) {
-                continue;
-            }
-            $first = (int) $bounds[1];
-            $last = (int) ($bounds[2] ?? $bounds[1]);
-            if ($first >= 1 && $last <= $count && $last >= $first && $position >= $first && $position <= $last) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private function bracket(bool $right): string

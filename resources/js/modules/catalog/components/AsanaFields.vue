@@ -112,7 +112,7 @@ async function openDrawing() {
   }
   drawingOpened.value = true;
   tool.value = 'draw';
-  if (!window.matchMedia('(max-width: 760px)').matches) return;
+  if (!props.drawingSource && !window.matchMedia('(max-width: 760px)').matches) return;
   await nextTick();
   drawingEditor.value?.expand();
 }

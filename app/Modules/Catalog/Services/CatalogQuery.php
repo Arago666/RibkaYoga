@@ -52,7 +52,19 @@ class CatalogQuery
                     $history[$snapshot->source_asana_id] = true;
                 }
             }
-            $input['_history_ids'] = array_keys($history);
+            $ids = array_keys($history);
+            $common = $this->workspace->commonId();
+            if ($ids && $common && $input['library'] !== 'personal') {
+                // Older sheets can still point to the owner's retired starter copy. Match by
+                // import key, never by an approximate title. The archive filter still applies.
+                $starterKeys = Asana::query()->where('workspace_id', $this->workspace->privateWorkspaceId())
+                    ->whereIn('id', $ids)->where('superseded_starter', true)
+                    ->whereNotNull('import_key')->select('import_key');
+                $shared = Asana::query()->where('workspace_id', $common)
+                    ->whereIn('import_key', $starterKeys)->pluck('id')->all();
+                $ids = array_unique([...$ids, ...$shared]);
+            }
+            $input['_history_ids'] = array_values($ids);
         }
         foreach (Facets::DIMENSIONS as $dimension) {
             if (empty($input[$dimension])) {
@@ -181,7 +193,16 @@ class CatalogQuery
             }
         }
 
-        return ['data' => array_values($cards), 'current_page' => $page->currentPage(),
+        $archiveLibrary = null;
+        if ($page->total() === 0 && ($input['q'] ?? '') !== '' && ($input['archive'] ?? 'active') === 'active') {
+            $archived = $this->query(array_replace($input, ['archive' => 'archived']))
+                ->orderBy('id')->value('workspace_id');
+            if ($archived !== null) {
+                $archiveLibrary = $archived === $this->workspace->commonId() ? 'common' : 'personal';
+            }
+        }
+
+        return ['data' => array_values($cards), 'archive_library' => $archiveLibrary, 'current_page' => $page->currentPage(),
             'last_page' => $page->lastPage(), 'total' => $page->total(), 'facets' => $this->counts($input)];
     }
 

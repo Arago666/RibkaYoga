@@ -55,6 +55,7 @@ export interface Asana {
   favorite?: boolean;
 }
 export interface AsanaCopy {
+  origin?: 'archive' | 'snapshot';
   id: string;
   name: string;
   workspace_id: string;
@@ -90,6 +91,7 @@ export function categoryColor(name: string): string {
 }
 export interface Page<T> {
   data: T[];
+  archive_library?: AsanaLibrary | null;
   current_page: number;
   last_page: number;
   total: number;

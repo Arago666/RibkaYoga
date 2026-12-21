@@ -6,7 +6,12 @@ import { relationLabels, errorText, type Asana, type LibraryImageStyle } from '.
 import { api } from '@/shared/api';
 import AddToCollectionDialog from '../../collections/components/AddToCollectionDialog.vue';
 const props = withDefaults(
-  defineProps<{ card: Asana | null; imageStyle?: LibraryImageStyle; canAddToCollection?: boolean }>(),
+  defineProps<{
+    card: Asana | null;
+    imageStyle?: LibraryImageStyle;
+    canAddToCollection?: boolean;
+    canCopyFromArchive?: boolean;
+  }>(),
   { imageStyle: 'original', canAddToCollection: true },
 );
 const emit = defineEmits<{
@@ -14,6 +19,7 @@ const emit = defineEmits<{
   related: [card: Asana];
   created: [card: Asana];
   insert: [card: Asana];
+  personalCopy: [card: Asana];
 }>();
 const detail = ref<Asana | null>(null),
   error = ref(''),
@@ -127,7 +133,16 @@ async function duplicate() {
         >
           Добавить в подборку</button
         ><button
-          v-if="detail.can_edit !== false"
+          v-if="canCopyFromArchive && detail.archived_at"
+          type="button"
+          class="btn btn-primary"
+          :disabled="busy || loading || !informationReady"
+          @click="emit('personalCopy', detail)"
+        >
+          Создать личную копию
+        </button>
+        <button
+          v-else-if="!detail.archived_at && detail.can_edit !== false"
           type="button"
           class="btn btn-secondary"
           :disabled="busy || loading"

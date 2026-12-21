@@ -9,6 +9,7 @@ use App\Modules\Catalog\PublicApi\CatalogUsage;
 use App\Modules\Media\PublicApi\AssetStore;
 use App\Modules\Practices\PublicApi\NativeImages;
 use App\Modules\Practices\PublicApi\SnapshotClassifications;
+use App\Modules\Practices\Services\CellNotation;
 use App\Modules\Practices\Services\ExecutionParameters;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -757,7 +758,9 @@ class PracticeEditor
             if ($cell['card_snapshot_id'] !== null && $customName !== null) {
                 throw ValidationException::withMessages(['cells' => 'В ячейке можно сохранить изображение асаны или своё название, но не оба одновременно.']);
             }
-            if ($cell['card_snapshot_id'] === null && $customName === null && ($cell['note'] ?? '') !== '') {
+            $note = $cell['note'] ?? null;
+            if ($cell['card_snapshot_id'] === null && $customName === null && ($note ?? '') !== ''
+                && (CellNotation::caption($note) !== '' || CellNotation::marks($note))) {
                 throw ValidationException::withMessages(['cells' => 'Пустая ячейка не может содержать подпись. Сначала добавьте асану или своё название.']);
             }
         }
@@ -788,7 +791,8 @@ class PracticeEditor
             'custom_name' => $customName,
             'group_key' => $this->groupKey($cell),
             'arrow_direction' => $this->arrowDirection($cell),
-            'note' => $cell['card_snapshot_id'] !== null || $customName !== null ? ($cell['note'] ?? null) : null,
+            'note' => $cell['card_snapshot_id'] !== null || $customName !== null
+                ? ($cell['note'] ?? null) : CellNotation::positionNote($cell['note'] ?? null),
         ];
     }
 

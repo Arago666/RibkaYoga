@@ -52,7 +52,7 @@ defineEmits<{
 
 <template>
   <article class="asana-card" :class="{ selected, archived: card.archived_at }">
-    <div v-if="actions" class="card-menu">
+    <div v-if="actions && (!card.archived_at || card.can_edit !== false)" class="card-menu">
       <ActionMenu :label="`Действия: ${accessibleName}`">
         <template v-if="!card.archived_at">
           <button v-if="card.can_edit !== false" @click="$emit('category', card)">

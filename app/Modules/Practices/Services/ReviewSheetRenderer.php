@@ -51,23 +51,35 @@ class ReviewSheetRenderer
         $annotations = $review['annotations'];
         $rows = [];
         $columns = 1;
+        $gap = 22;
         foreach ($document['blocks'] as $bi => $block) {
             foreach ($block['rows'] as $ri => $row) {
                 $label = ($bi + 1).'.'.($ri + 1);
                 $columns = max($columns, count($row['cells']));
+                $marks = [];
+                $transitions = [];
                 foreach ($row['cells'] as $ci => $cell) {
                     $this->references[$cell['id']] = $label.'.'.($ci + 1);
+                    $note = $cell['note'] ?? null;
+                    if ($signs = CellNotation::marks($note)) {
+                        $marks[$ci] = implode(' ', $signs);
+                    }
+                    if ($signs = CellNotation::transitions($note)) {
+                        // Reserve space for the glyph between two possible brackets.
+                        $gap = 32;
+                        $transitions[$ci] = $signs;
+                    }
                 }
-                $rows[] = ['row' => $row, 'label' => $label, 'block' => $block['title'], 'first' => $ri === 0];
+                $rows[] = ['row' => $row, 'label' => $label, 'block' => $block['title'], 'first' => $ri === 0, 'marks' => $marks, 'transitions' => $transitions];
             }
         }
         $slot = min(182, ($this->width - $this->margin * 2 - 74) / max(1, $columns));
-        $figure = min(124, $slot - 22);
+        $figure = min(124, $slot - $gap);
         $textWidth = $slot - 14;
         $this->prepareAnnotations($annotations, $textWidth);
         foreach ($rows as $entry) {
             foreach ($entry['row']['cells'] as $cell) {
-                if (! empty($cell['custom_name']) && count($this->wrap($cell['custom_name'], 16, $figure - 12)) > max(1, (int) floor(($figure - 20) / 21))) {
+                if (($cell['custom_name'] ?? '') !== '' && count($this->wrap($cell['custom_name'], 16, $figure - 12)) > max(1, (int) floor(($figure - 20) / 21))) {
                     $this->details[] = ['label' => 'Ячейка '.$this->references[$cell['id']], 'body' => $cell['custom_name'], 'color' => '#6b726d'];
                 }
             }
@@ -86,7 +98,8 @@ class ReviewSheetRenderer
                 $inlineHeight = max($inlineHeight, $height);
             }
             $nameHeight = ! empty($options['show_names']) ? 58 : 0;
-            $rowHeight = 86 + $figure + $nameHeight + $inlineHeight + 26;
+            $entry['markHeight'] = $entry['marks'] ? 24 : 0;
+            $rowHeight = 86 + $figure + $entry['markHeight'] + $nameHeight + $inlineHeight + 26;
             if ($y + $rowHeight > $this->bottom && $y > $this->top) {
                 $page = $this->newPage();
                 $y = $this->top;
@@ -264,7 +277,11 @@ class ReviewSheetRenderer
         $y = $entry['y'];
         $slot = $entry['slot'];
         $figure = $entry['figure'];
-        $this->text($canvas, $entry['label'], $this->margin, $y + 82, 19, '#151916', true);
+        $this->text($canvas, $entry['block'] === 'СВ' ? 'СВ' : $entry['label'], $this->margin, $y + 82, 19, '#151916', true);
+        $rowMarks = CellNotation::marks($row['note'] ?? null);
+        if ($rowMarks) {
+            $this->text($canvas, implode(' ', $rowMarks), $this->margin, $y + 106, 12, '#151916');
+        }
         if ($entry['first']) {
             $this->text($canvas, $this->short($entry['block'], 15, $this->width - $this->margin * 2 - 100), $this->margin + 74, $y + 18, 15, '#6b726d');
         }
@@ -293,7 +310,7 @@ class ReviewSheetRenderer
                 $h = imagesy($image) * $ratio;
                 imagecopyresampled($canvas, $image, (int) ($x + ($figure - $w) / 2), (int) ($fy + ($figure - $h) / 2), 0, 0, (int) $w, (int) $h, imagesx($image), imagesy($image));
                 unset($image);
-            } elseif (! empty($cell['custom_name'])) {
+            } elseif (($cell['custom_name'] ?? '') !== '') {
                 $lines = $this->wrap($cell['custom_name'], 16, $figure - 12);
                 $max = max(1, (int) floor(($figure - 20) / 21));
                 foreach (array_slice($lines, 0, $max) as $li => $line) {
@@ -315,33 +332,29 @@ class ReviewSheetRenderer
             if ($groupKey && ($row['cells'][$i + 1]['group_key'] ?? null) !== $groupKey) {
                 $this->bracket($canvas, $x + $figure + 7, $fy - 4, $figure + 8, true);
             }
-            $parts = preg_split('/[·\n]+/u', $cell['note'] ?? '') ?: [];
-            $parts = array_map('trim', $parts);
-            $signs = array_intersect($parts, ['S', '★', 'СВ*']);
-            if ($signs) {
-                $this->text($canvas, implode(' ', $signs), $x + $figure - 25, $fy + $figure - 3, 16, '#151916');
-            }
-            if ($i < count($row['cells']) - 1) {
-                $transition = array_values(array_intersect($parts, ['→', '↔', '=', '/']));
-                if ($transition) {
-                    $markSize = 18;
-                    while ($markSize > 10 && $this->width($transition[0], $markSize) > $slot - $figure - 3) {
-                        $markSize--;
-                    }
-                    $markX = $x + $figure + ($slot - $figure - $this->width($transition[0], $markSize)) / 2;
-                    $this->text($canvas, $transition[0], $markX, $fy + $figure / 2, $markSize, '#151916');
+            if (isset($entry['marks'][$i])) {
+                $marks = $entry['marks'][$i];
+                $size = 16;
+                while ($size > 10 && $this->width($marks, $size) > $slot - 14) {
+                    $size--;
                 }
+                $this->text($canvas, $marks, $x + ($figure - $this->width($marks, $size)) / 2, $fy + $figure + 32, $size, '#151916');
             }
-            if ($this->underlined($row['note'] ?? '', $i + 1, count($row['cells']))) {
-                imageline($canvas, (int) ($x - 4), (int) ($fy + $figure + 11), (int) ($x + $figure + 4), (int) ($fy + $figure + 11), $this->color($canvas, '#151916'));
+            if (isset($entry['transitions'][$i])) {
+                $this->drawTransitions($canvas, $entry['transitions'][$i], $x + $figure, $fy, $slot - $figure, $figure);
             }
-            $textY = $fy + $figure + 28;
+            if (CellNotation::underlined($row['note'] ?? '', $i + 1, count($row['cells']))) {
+                $continues = CellNotation::underlined($row['note'], $i + 1, count($row['cells']), true);
+                $end = $continues ? $x + $slot - 4 : $x + $figure + 4;
+                imageline($canvas, (int) ($x - 4), (int) ($fy + $figure + 11), (int) $end, (int) ($fy + $figure + 11), $this->color($canvas, '#151916'));
+            }
+            $textY = $fy + $figure + $entry['markHeight'] + 28;
             if ($entry['names'] && ! empty($cell['card'])) {
                 foreach (array_slice($this->wrap($cell['card']['name'], 14, $slot - 16), 0, 2) as $line) {
                     $this->text($canvas, $line, $x - ($slot - $figure) / 2 + 7, $textY, 14, '#6b726d');
                     $textY += 21;
                 }
-                $textY = max($textY, $fy + $figure + 67);
+                $textY = max($textY, $fy + $figure + $entry['markHeight'] + 67);
             }
             foreach ($this->inline[$cell['id']] ?? [] as $item) {
                 $left = $x - ($slot - $figure) / 2 + 7;
@@ -354,6 +367,22 @@ class ReviewSheetRenderer
             }
         }
         imageline($canvas, $this->margin, (int) ($y + $entry['height'] - 4), $this->width - $this->margin, (int) ($y + $entry['height'] - 4), $this->color($canvas, '#edf0ed'));
+    }
+
+    private function drawTransitions(\GdImage $canvas, array $signs, float $x, float $y, float $gap, float $height): void
+    {
+        $size = min(18, (int) ($height / (1.2 * count($signs))));
+        foreach ($signs as $sign) {
+            while ($size > 10 && $this->width($sign, $size) > $gap - 20) {
+                $size--;
+            }
+        }
+        $step = $size * 1.2;
+        $baseline = $y + ($height - $step * (count($signs) - 1)) / 2 + $size * 0.45;
+        foreach ($signs as $sign) {
+            $this->text($canvas, $sign, $x + ($gap - $this->width($sign, $size)) / 2, $baseline, $size, '#151916');
+            $baseline += $step;
+        }
     }
 
     private function drawConnection(\GdImage $canvas, array $arrow, int $index, int $page): void
@@ -538,24 +567,5 @@ class ReviewSheetRenderer
         $rgb = array_map(fn ($part) => (int) round(hexdec($part) * $opacity + 255 * (1 - $opacity)), str_split(substr($hex, 1), 2));
 
         return imagecolorallocate($canvas, ...$rgb);
-    }
-
-    private function underlined(string $note, int $position, int $count): bool
-    {
-        if (! preg_match('/^Подчёркнуто:\s*([\d\s–;]+)$/u', $note, $match)) {
-            return false;
-        }
-        foreach (explode(';', $match[1]) as $range) {
-            if (! preg_match('/^\s*(\d+)(?:\s*–\s*(\d+))?\s*$/u', $range, $bounds)) {
-                continue;
-            }
-            $first = (int) $bounds[1];
-            $last = (int) ($bounds[2] ?? $bounds[1]);
-            if ($first >= 1 && $last <= $count && $last >= $first && $position >= $first && $position <= $last) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

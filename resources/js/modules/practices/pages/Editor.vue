@@ -44,7 +44,16 @@ import ArrowSymbol from '../components/ArrowSymbol.vue';
 import ExecutionDialog from '../components/ExecutionDialog.vue';
 import SecondsControl from '../components/SecondsControl.vue';
 import { formatSequenceTime, practiceTiming } from '../sequenceTiming';
-import { joinCellNote, splitCellNote } from '../cellNotation';
+import {
+  joinCellNote,
+  noteAtPosition,
+  noteFits,
+  poseMarks,
+  poseTransitions,
+  splitCellNote,
+  type PoseMark,
+  type PoseTransition,
+} from '../cellNotation';
 import ActionMenu from '@/shared/ActionMenu.vue';
 import FragmentPicker, {
   type FragmentSource,
@@ -162,6 +171,7 @@ const pendingLibraryAsana = ref(new URL(window.location.href).searchParams.get('
 const pendingDrawingIds =
   new URL(window.location.href).searchParams.get('insert_snapshots')?.split(',').filter(Boolean) || [];
 const pendingDrawings = ref<Snapshot[]>([]);
+const tooLongNote = 'Подпись со знаками длиннее 160 символов. Сократите подпись и повторите действие.';
 async function loadPendingDrawings() {
   if (!pendingDrawingIds.length) return;
   try {
@@ -196,11 +206,12 @@ function insertDrawingQueue(id: string) {
     pendingDrawings.value.forEach((snapshot, offset) => {
       if (!target.row.cells[index + offset]) target.row.cells.push(emptyCell());
       const cell = target.row.cells[index + offset]!;
+      cancelInsertion(cell.id);
       Object.assign(cell, executionParameters(), {
         card_snapshot_id: snapshot.id,
         card: clone(snapshot),
         custom_name: null,
-        note: null,
+        note: noteAtPosition(cell.note),
       });
     }),
   );
@@ -281,6 +292,13 @@ function insertFragment(source: FragmentSource, placement: FragmentPlacement) {
         message('Для замены недостаточно целевых позиций. Добавьте ячейки или вставьте строкой.');
         return;
       }
+      for (const [offset, cell] of cells.entries()) {
+        cell.note = noteAtPosition(target.row.cells[index + offset]!.note, cell.note);
+        if (!noteFits(cell.note)) {
+          message(tooLongNote);
+          return;
+        }
+      }
       if (
         target.row.cells.slice(index, index + cells.length).some(cellFilled) &&
         !window.confirm('Заменить содержимое выбранных позиций? Скобки и стрелки целевых позиций сохранятся.')
@@ -289,6 +307,7 @@ function insertFragment(source: FragmentSource, placement: FragmentPlacement) {
       edit(() =>
         cells.forEach((cell, offset) => {
           const destination = target.row.cells[index + offset]!;
+          cancelInsertion(destination.id);
           Object.assign(destination, {
             ...clone(cell),
             id: destination.id,
@@ -727,8 +746,7 @@ function sequenceCellAction(
   if (action === 'up' || action === 'down') {
     const filled = found.row.cells.filter((cell) => cellFilled(cell) && !pendingCells.value.has(cell.id));
     const target = filled[filled.indexOf(found.cell) + (action === 'up' ? -1 : 1)];
-    if (target) {
-      moveContent(id, target.id);
+    if (target && moveContent(id, target.id)) {
       activeCell.value = target.id;
       highlightedCell.value = target.id;
       void nextTick(() =>
@@ -772,7 +790,7 @@ async function editCellAsana(id: string) {
               .data;
       copy = {
         id: saved.id,
-        name: saved.name,
+        name: saved.name.replace(/\s+\(уточнить\)$/iu, '') || saved.name,
         image_url: saved.image_url,
         workspace_id: context.personal_workspace_id,
         drawing_source: drawing,
@@ -870,35 +888,42 @@ function pickCustomName(name: string) {
         card: null,
         card_snapshot_id: null,
         custom_name: value,
-        note: cell.custom_name ? cell.note : null,
+        note: cell.custom_name ? cell.note : noteAtPosition(cell.note),
       });
   });
   closePicker();
 }
 function moveContent(from: string, to: string, copy = false) {
-  if (from === to || locked.value) return;
+  if (from === to || locked.value) return false;
+  const source = findCell(from)?.cell,
+    target = findCell(to)?.cell;
+  if (!source || !cellFilled(source) || !target) return false;
+  const targetNote = noteAtPosition(target.note, source.note);
+  const sourceNote = copy ? source.note : noteAtPosition(source.note, target.note);
+  if (!noteFits(targetNote) || !noteFits(sourceNote)) {
+    message(tooLongNote);
+    return false;
+  }
   cancelInsertion(from);
   cancelInsertion(to);
   edit(() => {
-    const source = findCell(from)?.cell,
-      target = findCell(to)?.cell;
-    if (!source || !cellFilled(source) || !target) return;
     const previous = {
       ...executionParameters(target),
       card: clone(target.card),
       card_snapshot_id: target.card_snapshot_id,
       custom_name: target.custom_name || null,
-      note: target.note,
+      note: sourceNote,
     };
     Object.assign(target, {
       ...executionParameters(source),
       card: clone(source.card),
       card_snapshot_id: source.card_snapshot_id,
       custom_name: source.custom_name || null,
-      note: source.note,
+      note: targetNote,
     });
     if (!copy) Object.assign(source, previous);
   });
+  return true;
 }
 async function insertAsana(
   asanaId: string,
@@ -933,7 +958,7 @@ async function insertAsana(
       const found = findCell(targetId);
       if (found)
         Object.assign(found.cell, {
-          ...(editedSnapshot ? {} : { ...executionParameters(), note: null }),
+          ...(editedSnapshot ? {} : { ...executionParameters(), note: noteAtPosition(found.cell.note) }),
           card: clone(card),
           card_snapshot_id: card.id,
           custom_name: null,
@@ -999,7 +1024,7 @@ function clearCell(id: string) {
         card: null,
         card_snapshot_id: null,
         custom_name: null,
-        note: null,
+        note: noteAtPosition(cell.note),
       });
   });
 }
@@ -1036,10 +1061,13 @@ async function applyModal() {
     modalBusy.value = false;
   }
 }
+function hasCellData(cell: Cell) {
+  return cellFilled(cell) || Boolean(cell.note || cell.group_key || cell.arrow_direction);
+}
 function resizeRow(id: string, count: number) {
   const found = findRow(id);
   if (!found || count < 1 || count > 12) return;
-  const removed = found.row.cells.slice(count).filter(cellFilled);
+  const removed = found.row.cells.slice(count).filter(hasCellData);
   const run = () =>
     edit(() => {
       const row = findRow(id)?.row;
@@ -1050,7 +1078,7 @@ function resizeRow(id: string, count: number) {
   if (removed.length)
     ask(
       'Уменьшить строку?',
-      `Будут удалены заполненные ячейки: ${removed.map(cellLabel).join(', ')}. Действие можно отменить.`,
+      `Будут удалены ячейки со всем содержимым и знаками (${removed.map(cellLabel).join(', ')}). Действие можно отменить.`,
       run,
     );
   else run();
@@ -1075,8 +1103,12 @@ function removeCell() {
     });
     activeCell.value = null;
   };
-  if (cellFilled(found.cell))
-    ask('Удалить ячейку?', `«${cellLabel(found.cell)}» и место в строке будут удалены.`, run);
+  if (hasCellData(found.cell))
+    ask(
+      'Удалить ячейку?',
+      `«${cellLabel(found.cell)}» будет удалена вместе со знаками и местом в строке.`,
+      run,
+    );
   else run();
 }
 function addRow(blockId: string, after?: string | null, source?: Row) {
@@ -1110,8 +1142,13 @@ function removeRow(id: string) {
           1,
         );
     });
-  const filled = found.row.cells.filter(cellFilled).length;
-  if (filled) ask('Удалить строку?', `В строке ${filled} заполненных ячеек. Удаление можно отменить.`, run);
+  const filled = found.row.cells.filter(hasCellData).length;
+  if (filled)
+    ask(
+      'Удалить строку?',
+      `В строке ${filled} ячеек с содержимым или знаками. Удаление можно отменить.`,
+      run,
+    );
   else run();
 }
 function moveRow(id: string, direction: number) {
@@ -1193,7 +1230,7 @@ function removeBlock(block: Block) {
     message('В практике должен остаться хотя бы один блок.');
     return;
   }
-  const count = block.rows.reduce((n, row) => n + row.cells.filter(cellFilled).length, 0);
+  const count = block.rows.reduce((n, row) => n + row.cells.filter(hasCellData).length, 0);
   const run = () =>
     edit((document) =>
       document.blocks.splice(
@@ -1202,7 +1239,11 @@ function removeBlock(block: Block) {
       ),
     );
   if (count)
-    ask('Удалить блок?', `«${block.title}»: ${block.rows.length} строк, ${count} заполненных ячеек.`, run);
+    ask(
+      'Удалить блок?',
+      `В блоке «${block.title}» ${block.rows.length} строк и ${count} ячеек с содержимым или знаками.`,
+      run,
+    );
   else run();
 }
 function dropData(event: DragEvent): { kind: string; id: string } | null {
@@ -1280,20 +1321,39 @@ function dropBlock(event: DragEvent, id: string) {
     document.blocks.splice(to, 0, block);
   });
 }
+const noteMarks = ref<PoseMark[]>([]);
+const noteTransitions = ref<PoseTransition[]>([]);
+function toggleMark(mark: PoseMark) {
+  const index = noteMarks.value.indexOf(mark);
+  if (index < 0) noteMarks.value.push(mark);
+  else noteMarks.value.splice(index, 1);
+}
 function cellNote() {
   const id = activeCell.value;
-  const found = id ? findCell(id) : null;
-  if (!found || !cellFilled(found.cell)) return;
-  const { caption } = splitCellNote(found.cell.note);
-  prompt('Подпись к ячейке', caption, (value) =>
+  if (!id || pendingCells.value.has(id)) return;
+  const cell = findCell(id)?.cell;
+  if (!cell) return;
+  const { caption, marks, transitions } = splitCellNote(cell.note);
+  noteMarks.value = [...marks];
+  noteTransitions.value = [...transitions];
+  prompt(cellFilled(cell) ? 'Подпись к ячейке' : 'Переход после ячейки', caption, (value) => {
+    if (
+      value === caption &&
+      noteMarks.value.join('') === marks.join('') &&
+      noteTransitions.value.join('') === transitions.join('')
+    )
+      return;
+    const entered = splitCellNote(value);
+    if (entered.transitions.length || entered.marks.length)
+      throw new Error('Для отдельных знаков используйте кнопки под подписью.');
+    const note = joinCellNote(value, noteTransitions.value, noteMarks.value);
+    if (!noteFits(note)) throw new Error(tooLongNote);
     edit(() => {
-      const cell = findCell(id!)?.cell;
-      if (cell && value !== caption) {
-        const { transitions } = splitCellNote(cell.note);
-        cell.note = joinCellNote(value, transitions);
-      }
-    }),
-  );
+      const current = findCell(id)?.cell;
+      if (current) current.note = note;
+    });
+  });
+  modalKind.value = 'cell-note';
 }
 function rowNote(row: Row) {
   prompt(
@@ -1599,13 +1659,14 @@ async function insertSaved(id: string) {
         return;
       const position = target.row.cells.indexOf(target.cell),
         key = uid();
-      edit(() =>
-        target.row.cells.splice(
-          position,
-          1,
-          ...data.cells.map((cell) => ({ ...clone(cell), id: uid(), group_key: key })),
-        ),
-      );
+      const inserted = data.cells.map((cell) => ({ ...clone(cell), id: uid(), group_key: key }));
+      if (!inserted.length) throw new Error('В связке нет ячеек.');
+      // Keep the link to the next position after the whole sequence, without changing its internal links.
+      const last = inserted[inserted.length - 1]!;
+      if (noteAtPosition(target.cell.note)) last.note = noteAtPosition(target.cell.note, last.note);
+      if (!noteFits(last.note)) throw new Error(tooLongNote);
+      if (target.cell.arrow_direction) inserted[0]!.arrow_direction = target.cell.arrow_direction;
+      edit(() => target.row.cells.splice(position, 1, ...inserted));
       activeCell.value = null;
       modalKind.value = '';
       return;
@@ -2201,8 +2262,14 @@ onBeforeUnmount(() => {
             @click="cancelInsertion(selected.cell.id)"
           >
             Отменить вставку</button
+          ><button
+            v-if="cellFilled(selected.cell) || noteAtPosition(selected.cell.note)"
+            class="btn btn-ghost"
+            :disabled="pendingCells.has(selected.cell.id)"
+            @click="cellNote"
+          >
+            <StickyNote :size="15" />{{ cellFilled(selected.cell) ? 'Подпись' : 'Переход' }}</button
           ><template v-if="cellFilled(selected.cell)"
-            ><button class="btn btn-ghost" @click="cellNote"><StickyNote :size="15" />Подпись</button
             ><button class="btn btn-ghost" @click="openExecution">Выполнение</button
             ><button class="btn btn-ghost" @click="transfer = { mode: 'move', source: activeCell! }">
               <ArrowRight :size="15" />Переместить</button
@@ -2439,7 +2506,13 @@ onBeforeUnmount(() => {
     <Modal :open="!!modalKind" :title="modalTitle" @close="!modalBusy && (modalKind = '')">
       <div v-if="modalError" class="error-banner">{{ modalError }}</div>
       <p v-if="modalKind === 'confirm'" class="confirm-copy">{{ modalText }}</p>
-      <label v-if="modalKind === 'text' || modalKind === 'note'" class="field"
+      <label
+        v-if="
+          modalKind === 'text' ||
+          modalKind === 'note' ||
+          (modalKind === 'cell-note' && selected && cellFilled(selected.cell))
+        "
+        class="field"
         ><span class="label">{{ modalTitle }}</span
         ><textarea
           v-if="modalKind === 'note'"
@@ -2453,6 +2526,37 @@ onBeforeUnmount(() => {
           maxlength="160"
           @keyup.enter="applyModal"
       /></label>
+      <template v-if="modalKind === 'cell-note'">
+        <div
+          v-if="selected && cellFilled(selected.cell)"
+          role="group"
+          aria-label="Знаки у позы"
+          class="note-symbols"
+        >
+          <span class="label">У позы</span>
+          <button
+            v-for="mark in poseMarks"
+            :key="mark"
+            class="btn btn-secondary"
+            :aria-pressed="noteMarks.includes(mark)"
+            @click="toggleMark(mark)"
+          >
+            {{ mark }}
+          </button>
+        </div>
+        <div role="group" aria-label="Переход после ячейки" class="note-symbols">
+          <span class="label">После ячейки</span>
+          <button
+            v-for="symbol in poseTransitions"
+            :key="symbol"
+            class="btn btn-secondary"
+            :aria-pressed="noteTransitions.includes(symbol)"
+            @click="noteTransitions = noteTransitions.includes(symbol) ? [] : [symbol]"
+          >
+            {{ symbol }}
+          </button>
+        </div>
+      </template>
       <template v-if="rowModal"
         ><form
           class="saved-row-search"
@@ -2812,6 +2916,20 @@ onBeforeUnmount(() => {
   width: 100%;
   gap: 5px;
 }
+.embedded-editor :deep(.cells-grid.has-transitions:not(.timing-grid)) {
+  column-gap: 22px;
+  padding-inline-end: 22px;
+}
+.embedded-editor :deep(.cells-grid.has-transitions:not(.timing-grid) .cell-column) {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.embedded-editor :deep(.cells-grid:not(.timing-grid) .cell-transition-sign) {
+  position: absolute;
+  inset-inline-start: calc(100% + 2px);
+  inset-block: 0;
+}
 .embedded-editor :deep(.cell-index) {
   left: 2px;
   top: 1px;
@@ -2898,6 +3016,27 @@ onBeforeUnmount(() => {
 .arrow-banner {
   border-color: #b4d5f5;
   background: #f2f8ff;
+}
+.note-symbols {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.note-symbols .label {
+  flex: 1 0 110px;
+}
+.note-symbols .btn {
+  font-size: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+}
+.note-symbols button[aria-pressed='true'] {
+  color: var(--accent-dark);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .arrow-banner button[aria-pressed='true'] {
   color: #125eae;
